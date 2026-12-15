@@ -1,0 +1,205 @@
+name: "每日：主管派工 → 工程師立即執行 → 主管審閱"
+
+# 09:00（台北）主管派工完成後，同一條流水線立刻讓 5 位工程師 agent 開工，最後主管審閱。
+on:
+  schedule:
+    - cron: "0 1 * * 1-5"      # 台北 09:00（UTC+8），週一到週五；GitHub 排程可能延遲數分鐘
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "模擬日期 YYYY-MM-DD（空白 = 今天，台北時間）"
+        required: false
+      force:
+        description: "假日也執行"
+        type: boolean
+        default: false
+      mock:
+        description: "Dry-run：不呼叫 LLM API"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: mtk-state
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Taipei
+  PYTHONPATH: src
+  MTK_MODEL: ${{ vars.MTK_MODEL || 'openai/gpt-oss-120b' }}
+  MTK_TPM_LIMIT: ${{ vars.MTK_TPM_LIMIT || '8000' }}   # Groq 免費層 8000；升級 Dev tier 後把 repo variable 設為 0
+
+jobs:
+  # ───────────── 1) 主管派工 ─────────────
+  assign:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      workday: ${{ steps.chk.outputs.workday }}
+      date: ${{ steps.chk.outputs.date }}
+      friday: ${{ steps.chk.outputs.friday }}
+      projects: ${{ steps.proj.outputs.projects }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Workday check
+        id: chk
+        env:
+          IN_DATE: ${{ inputs.date }}
+          IN_FORCE: ${{ inputs.force }}
+        run: |
+          args=()
+          [ -n "$IN_DATE" ] && args+=(--date "$IN_DATE")
+          [ "$IN_FORCE" = "true" ] && args+=(--force)
+          python -m mtkagents check "${args[@]}"
+
+      - name: Project list (matrix)
+        id: proj
+        run: python -m mtkagents projects
+
+      - name: Manager assigns today's work
+        if: steps.chk.outputs.workday == 'true'
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          IN_MOCK: ${{ inputs.mock }}
+          DAY: ${{ steps.chk.outputs.date }}
+        run: |
+          args=(--date "$DAY" --force)
+          [ "$IN_MOCK" = "true" ] && args+=(--mock)
+          python -m mtkagents assign "${args[@]}"
+
+      - name: Commit assignment (engineers pick it up from the repo)
+        if: steps.chk.outputs.workday == 'true'
+        env:
+          DAY: ${{ steps.chk.outputs.date }}
+        run: |
+          git config user.name "mtk-agents[bot]"
+          git config user.email "mtk-agents@users.noreply.github.com"
+          git add -A state reports evidence
+          git diff --cached --quiet && exit 0
+          git commit -m "manager: 派工 $DAY"
+          for i in 1 2 3; do git pull --rebase -q && git push && break || sleep 5; done
+
+      - name: Open the daily issue
+        if: steps.chk.outputs.workday == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAY: ${{ steps.chk.outputs.date }}
+        run: python scripts/gh_post.py issue --date "$DAY" --file "reports/$DAY/01_manager_assignment.md"
+
+  # ───────────── 2) 工程師收到派工後立刻開工（每專案一個實例） ─────────────
+  engineers:
+    needs: assign
+    if: always() && needs.assign.outputs.workday == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 1          # Groq TPM 是整個 org 共用；有額度（MTK_TPM_LIMIT=0）可自行調高
+      matrix:
+        project: ${{ fromJson(needs.assign.outputs.projects) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}      # 取最新 tip，才拿得到剛 push 的派工
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install ngspice (真工具：工程師可呼叫)
+        run: sudo apt-get update -q && sudo apt-get install -y -q ngspice
+      - run: pip install -r requirements.txt
+      - name: Engineer works the day and reports
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          IN_MOCK: ${{ inputs.mock }}
+          DAY: ${{ needs.assign.outputs.date }}
+          PRJ: ${{ matrix.project }}
+        run: |
+          args=(--date "$DAY" --project "$PRJ" --out out)
+          [ "$IN_MOCK" = "true" ] && args+=(--mock)
+          python -m mtkagents engineer "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eng-${{ matrix.project }}
+          path: out/
+          retention-days: 3
+
+  # ───────────── 3) 套用進度（程式把關）→ 主管審閱 → 週報 → 發佈 ─────────────
+  review:
+    needs: [assign, engineers]
+    if: always() && needs.assign.outputs.workday == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: eng-*
+          path: out
+          merge-multiple: true
+      - name: Manager reviews (applies reports → state → review)
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          IN_MOCK: ${{ inputs.mock }}
+          DAY: ${{ needs.assign.outputs.date }}
+        run: |
+          args=(--date "$DAY" --force --in out)
+          [ "$IN_MOCK" = "true" ] && args+=(--mock)
+          python -m mtkagents review "${args[@]}"
+      - name: Weekly report to director (Fridays)
+        if: needs.assign.outputs.friday == 'true'
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          IN_MOCK: ${{ inputs.mock }}
+          DAY: ${{ needs.assign.outputs.date }}
+        run: |
+          args=(--date "$DAY")
+          [ "$IN_MOCK" = "true" ] && args+=(--mock)
+          python -m mtkagents weekly "${args[@]}"
+      - name: Commit state and reports
+        env:
+          DAY: ${{ needs.assign.outputs.date }}
+        run: |
+          git config user.name "mtk-agents[bot]"
+          git config user.email "mtk-agents@users.noreply.github.com"
+          git add -A state reports evidence
+          git diff --cached --quiet && exit 0
+          git commit -m "engineers+manager: 回報與審閱 $DAY"
+          for i in 1 2 3; do git pull --rebase -q && git push && break || sleep 5; done
+      - name: Post to the daily issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAY: ${{ needs.assign.outputs.date }}
+          FRIDAY: ${{ needs.assign.outputs.friday }}
+        run: |
+          d="reports/$DAY"
+          python scripts/gh_post.py comment --date "$DAY" --file "$d/00_DAILY_SUMMARY.md" --title "🗓️ 每日總覽"
+          for f in "$d"/10_eng_*.md; do
+            [ -e "$f" ] || continue
+            python scripts/gh_post.py comment --date "$DAY" --file "$f" --title "🛠️ $(basename "$f" .md)"
+          done
+          python scripts/gh_post.py comment --date "$DAY" --file "$d/20_manager_review.md" --title "🔍 主管審閱"
+          if [ "$FRIDAY" = "true" ]; then
+            w="$(ls -1 reports/weekly/*.md | tail -n1)"
+            python scripts/gh_post.py comment --date "$DAY" --file "$w" --title "📈 週報"
+          fi
+      - name: Step summary
+        env:
+          DAY: ${{ needs.assign.outputs.date }}
+        run: cat "reports/$DAY/00_DAILY_SUMMARY.md" reports/DASHBOARD.md >> "$GITHUB_STEP_SUMMARY"
