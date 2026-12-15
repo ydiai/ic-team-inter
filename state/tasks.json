@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-16",
   "projects": {
     "PRJ-A1": {
       "tasks": {
@@ -116,8 +116,8 @@
               "log_path": "/proj/PRJ-A1/analog/logs/enob_calc.txt"
             }
           },
-          "priority": "P2",
-          "today_goal": "",
+          "priority": "P1",
+          "today_goal": "[mock] 推進 C-DAC post-layout（xACT RC）重跑：SNDR/ENOB/INL/DNL，優先處理未達標 spec",
           "history": [
             {
               "date": "2026-12-15",
@@ -309,8 +309,8 @@
               "log_path": "/proj/PRJ-A1/analog/logs/psrr_calc.txt"
             }
           },
-          "priority": "P2",
-          "today_goal": "",
+          "priority": "P0",
+          "today_goal": "[mock] 推進 Bandgap + Reference buffer：TC / PSRR / settling（-40~125C），優先處理未達標 spec",
           "history": [
             {
               "date": "2026-12-15",
@@ -375,8 +375,8 @@
               "log_path": ""
             }
           },
-          "priority": "P2",
-          "today_goal": "",
+          "priority": "P1",
+          "today_goal": "[mock] 推進 Layout review R2：C-DAC common-centroid、shielding、VREF 線 EM/IR，優先處理未達標 spec",
           "history": [],
           "rework_count": 0
         },
@@ -560,8 +560,8 @@
               "log_path": ""
             }
           },
-          "priority": "P2",
-          "today_goal": "",
+          "priority": "P1",
+          "today_goal": "[mock] 推進 UVM regression 與 coverage closure（nightly 1,200 tests），優先處理未達標 spec",
           "history": [],
           "rework_count": 0
         },
@@ -627,8 +627,8 @@
               "log_path": ""
             }
           },
-          "priority": "P2",
-          "today_goal": "",
+          "priority": "P1",
+          "today_goal": "[mock] 推進 CDC / RDC sign-off（Spyglass），優先處理未達標 spec",
           "history": [],
           "rework_count": 0
         },
@@ -811,8 +811,8 @@
               "log_path": ""
             }
           },
-          "priority": "P2",
-          "today_goal": "",
+          "priority": "P0",
+          "today_goal": "[mock] 推進 Innovus route-stage timing closure（setup/hold/DRV/congestion），優先處理未達標 spec",
           "history": [],
           "rework_count": 0
         },
@@ -1212,8 +1212,8 @@
               "log_path": ""
             }
           },
-          "priority": "P2",
-          "today_goal": "",
+          "priority": "P1",
+          "today_goal": "[mock] 推進 效率 / Iq（FPWM、PFM、ULP 模式），Dead-time 與 ZCD 調校，優先處理未達標 spec",
           "history": [],
           "rework_count": 0
         },
@@ -1404,8 +1404,8 @@
               "log_path": ""
             }
           },
-          "priority": "P2",
-          "today_goal": "",
+          "priority": "P1",
+          "today_goal": "[mock] 推進 Power stage layout：LDMOS Rdson/寄生、SW node ringing、EM、SOA、HV ESD，優先處理未達標 spec",
           "history": [],
           "rework_count": 0
         },
@@ -1471,8 +1471,8 @@
               "log_path": ""
             }
           },
-          "priority": "P2",
-          "today_goal": "",
+          "priority": "P0",
+          "today_goal": "[mock] 推進 SPMI slave / DVS controller / OTP trim readback 驗證（SV+UVM-lite），優先處理未達標 spec",
           "history": [],
           "rework_count": 0
         }
@@ -1558,8 +1558,8 @@
               "log_path": ""
             }
           },
-          "priority": "P2",
-          "today_goal": "",
+          "priority": "P1",
+          "today_goal": "[mock] 推進 DFT：scan ATPG（stuck-at / transition）與 OCC、compression，優先處理未達標 spec",
           "history": [],
           "rework_count": 0
         },
@@ -1710,8 +1710,8 @@
               "log_path": ""
             }
           },
-          "priority": "P2",
-          "today_goal": "",
+          "priority": "P0",
+          "today_goal": "[mock] 推進 MCMM STA signoff（PrimeTime，14 scenarios，PBA + SI），優先處理未達標 spec",
           "history": [],
           "rework_count": 0
         },
@@ -1869,8 +1869,8 @@
               "log_path": ""
             }
           },
-          "priority": "P2",
-          "today_goal": "",
+          "priority": "P1",
+          "today_goal": "[mock] 推進 Physical signoff：Calibre DRC/LVS/ERC/antenna/density/DFM，優先處理未達標 spec",
           "history": [],
           "rework_count": 0
         },
@@ -2059,8 +2059,8 @@
               "log_path": ""
             }
           },
-          "priority": "P2",
-          "today_goal": "",
+          "priority": "P1",
+          "today_goal": "[mock] 推進 LNA post-layout（EMX）：NF / Gain / S11 / IIP3（高增益模式），優先處理未達標 spec",
           "history": [],
           "rework_count": 0
         },
@@ -2158,8 +2158,8 @@
               "log_path": ""
             }
           },
-          "priority": "P2",
-          "today_goal": "",
+          "priority": "P0",
+          "today_goal": "[mock] 推進 VCO（6.6–8.4GHz，÷2 → LO 3.3–4.2GHz）：相位雜訊 / 調頻範圍 / KVCO / FoM，優先處理未達標 spec",
           "history": [],
           "rework_count": 0
         },
@@ -2328,8 +2328,8 @@
               "log_path": ""
             }
           },
-          "priority": "P2",
-          "today_goal": "",
+          "priority": "P1",
+          "today_goal": "[mock] 推進 TX chain（DAC→BBF→upconv→PA driver）+ 系統 EVM budget（NR 100MHz, 256QAM），優先處理未達標 spec",
           "history": [],
           "rework_count": 0
         },

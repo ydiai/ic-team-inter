@@ -1,0 +1,512 @@
+{
+  "date": "2026-12-16",
+  "manager_assignment": {
+    "morning_brief": "【PRJ-A1】[mock] 今日重點：依程式餘裕排序。\n\n【PRJ-D1】[mock] 今日重點：依程式餘裕排序。\n\n【PRJ-P1】[mock] 今日重點：依程式餘裕排序。\n\n【PRJ-S1】[mock] 今日重點：依程式餘裕排序。\n\n【PRJ-R1】[mock] 今日重點：依程式餘裕排序。",
+    "projects": [
+      {
+        "project_id": "PRJ-A1",
+        "rag": "Y",
+        "rag_reason": "[mock] 程式餘裕 +1.9 人天",
+        "yesterday_feedback": "[mock] 請補 corner 與 evidence。",
+        "assignments": [
+          {
+            "task_id": "A-103",
+            "priority": "P0",
+            "today_goal": "[mock] 推進 Bandgap + Reference buffer：TC / PSRR / settling（-40~125C），優先處理未達標 spec",
+            "acceptance_criteria": [
+              "TC <= 25 ppm/C @ box method, trim 後",
+              "PSRR_1MHz >= 50 dB @ VBG 節點, TT/25C",
+              "Ref_settle_0p5LSB <= 4.0 ns @ VREFP 到 0.5LSB(=146uV) 內, SS/125C"
+            ],
+            "technical_guidance": [
+              "[mock] 先看最差 corner，再回頭看 typical",
+              "附 run ID 與 log 路徑"
+            ],
+            "deliverables": [
+              "run_20261216_a103_*",
+              "Confluence evidence page"
+            ],
+            "eod_checkpoint": "今日 EOD 前貼 spec 對照表",
+            "support": [
+              "CAD: license 狀態"
+            ],
+            "risk_if_slip": "A-103 due 2026-12-30，slip 會壓縮後續 task"
+          },
+          {
+            "task_id": "A-101",
+            "priority": "P1",
+            "today_goal": "[mock] 推進 C-DAC post-layout（xACT RC）重跑：SNDR/ENOB/INL/DNL，優先處理未達標 spec",
+            "acceptance_criteria": [
+              "SNDR >= 66.0 dB @ fin=49.9MHz fs=100MS/s, TT/25C, post-layout RCC",
+              "ENOB >= 10.6 bit @ 同上"
+            ],
+            "technical_guidance": [
+              "[mock] 先看最差 corner，再回頭看 typical",
+              "附 run ID 與 log 路徑"
+            ],
+            "deliverables": [
+              "run_20261216_a101_*",
+              "Confluence evidence page"
+            ],
+            "eod_checkpoint": "今日 EOD 前貼 spec 對照表",
+            "support": [
+              "CAD: license 狀態"
+            ],
+            "risk_if_slip": "A-101 due 2027-01-06，slip 會壓縮後續 task"
+          },
+          {
+            "task_id": "A-104",
+            "priority": "P1",
+            "today_goal": "[mock] 推進 Layout review R2：C-DAC common-centroid、shielding、VREF 線 EM/IR，優先處理未達標 spec",
+            "acceptance_criteria": [
+              "VREFP_IR_drop <= 100 uV @ Voltus-Fi, 平均+峰值電流",
+              "EM_margin_VREF >= 20 % @ 110C Black's eq., 10yr",
+              "DAC_mismatch_layout_parasitic <= 0.5 % @ 單位電容寄生差 (xACT)"
+            ],
+            "technical_guidance": [
+              "[mock] 先看最差 corner，再回頭看 typical",
+              "附 run ID 與 log 路徑"
+            ],
+            "deliverables": [
+              "run_20261216_a104_*",
+              "Confluence evidence page"
+            ],
+            "eod_checkpoint": "今日 EOD 前貼 spec 對照表",
+            "support": [
+              "CAD: license 狀態"
+            ],
+            "risk_if_slip": "A-104 due 2027-01-08，slip 會壓縮後續 task"
+          }
+        ],
+        "meetings": [
+          {
+            "time": "14:00",
+            "title": "Design Review",
+            "attendees": [
+              "張志豪 (Kevin Chang)"
+            ],
+            "agenda": "[mock]"
+          }
+        ],
+        "manager_actions": [
+          "[mock] 向 CAD 確認 license"
+        ],
+        "budget_allocation": {
+          "effort": "medium",
+          "reason": "[mock] 依燈號"
+        }
+      },
+      {
+        "project_id": "PRJ-D1",
+        "rag": "G",
+        "rag_reason": "[mock] 程式餘裕 +18.8 人天",
+        "yesterday_feedback": "[mock] 請補 corner 與 evidence。",
+        "assignments": [
+          {
+            "task_id": "D-204",
+            "priority": "P0",
+            "today_goal": "[mock] 推進 Innovus route-stage timing closure（setup/hold/DRV/congestion），優先處理未達標 spec",
+            "acceptance_criteria": [
+              "Setup_WNS >= 0 ps @ SSGNP_0p675v_m40c_cworst_CCworst_T",
+              "Setup_TNS >= 0 ps @ 同上",
+              "Hold_WNS >= 0 ps @ FFGNP_0p825v_125c_cbest_CCbest"
+            ],
+            "technical_guidance": [
+              "[mock] 先看最差 corner，再回頭看 typical",
+              "附 run ID 與 log 路徑"
+            ],
+            "deliverables": [
+              "run_20261216_d204_*",
+              "Confluence evidence page"
+            ],
+            "eod_checkpoint": "今日 EOD 前貼 spec 對照表",
+            "support": [
+              "CAD: license 狀態"
+            ],
+            "risk_if_slip": "D-204 due 2027-01-29，slip 會壓縮後續 task"
+          },
+          {
+            "task_id": "D-202",
+            "priority": "P1",
+            "today_goal": "[mock] 推進 CDC / RDC sign-off（Spyglass），優先處理未達標 spec",
+            "acceptance_criteria": [
+              "CDC_unwaived <= 0 count @ 含 convergence/glitch/reconvergence",
+              "RDC_unwaived <= 0 count @ async reset crossing",
+              "Waiver_without_owner_signoff <= 0 count @ 每條 waiver 需 CDC owner 簽核"
+            ],
+            "technical_guidance": [
+              "[mock] 先看最差 corner，再回頭看 typical",
+              "附 run ID 與 log 路徑"
+            ],
+            "deliverables": [
+              "run_20261216_d202_*",
+              "Confluence evidence page"
+            ],
+            "eod_checkpoint": "今日 EOD 前貼 spec 對照表",
+            "support": [
+              "CAD: license 狀態"
+            ],
+            "risk_if_slip": "D-202 due 2026-12-21，slip 會壓縮後續 task"
+          },
+          {
+            "task_id": "D-201",
+            "priority": "P1",
+            "today_goal": "[mock] 推進 UVM regression 與 coverage closure（nightly 1,200 tests），優先處理未達標 spec",
+            "acceptance_criteria": [
+              "Func_coverage >= 99.0 % @ covergroup 全域，排除已核准 exclusion",
+              "Regression_pass_rate >= 99.5 % @ nightly 1,200 tests, 3 seeds",
+              "Open_P0P1_bugs <= 0 count @ Jira"
+            ],
+            "technical_guidance": [
+              "[mock] 先看最差 corner，再回頭看 typical",
+              "附 run ID 與 log 路徑"
+            ],
+            "deliverables": [
+              "run_20261216_d201_*",
+              "Confluence evidence page"
+            ],
+            "eod_checkpoint": "今日 EOD 前貼 spec 對照表",
+            "support": [
+              "CAD: license 狀態"
+            ],
+            "risk_if_slip": "D-201 due 2026-12-23，slip 會壓縮後續 task"
+          }
+        ],
+        "meetings": [
+          {
+            "time": "14:00",
+            "title": "Design Review",
+            "attendees": [
+              "吳宜庭 (Ting Wu)"
+            ],
+            "agenda": "[mock]"
+          }
+        ],
+        "manager_actions": [
+          "[mock] 向 CAD 確認 license"
+        ],
+        "budget_allocation": {
+          "effort": "medium",
+          "reason": "[mock] 依燈號"
+        }
+      },
+      {
+        "project_id": "PRJ-P1",
+        "rag": "Y",
+        "rag_reason": "[mock] 程式餘裕 +2.3 人天",
+        "yesterday_feedback": "[mock] 請補 corner 與 evidence。",
+        "assignments": [
+          {
+            "task_id": "P-306",
+            "priority": "P0",
+            "today_goal": "[mock] 推進 SPMI slave / DVS controller / OTP trim readback 驗證（SV+UVM-lite），優先處理未達標 spec",
+            "acceptance_criteria": [
+              "Reg_access_tests_pass >= 100 % @ SPMI R/W/ext-R/W/ARB",
+              "Reg_coverage >= 95 % @ uvm_reg",
+              "DVS_step_timing_violations <= 0 count @ 6.25mV/step, 10mV/us slew config"
+            ],
+            "technical_guidance": [
+              "[mock] 先看最差 corner，再回頭看 typical",
+              "附 run ID 與 log 路徑"
+            ],
+            "deliverables": [
+              "run_20261216_p306_*",
+              "Confluence evidence page"
+            ],
+            "eod_checkpoint": "今日 EOD 前貼 spec 對照表",
+            "support": [
+              "CAD: license 狀態"
+            ],
+            "risk_if_slip": "P-306 due 2026-12-24，slip 會壓縮後續 task"
+          },
+          {
+            "task_id": "P-303",
+            "priority": "P1",
+            "today_goal": "[mock] 推進 效率 / Iq（FPWM、PFM、ULP 模式），Dead-time 與 ZCD 調校，優先處理未達標 spec",
+            "acceptance_criteria": [
+              "Eff_full_load_8A >= 88.0 % @ 同上 IOUT=8A",
+              "Eff_10mA_PFM >= 78.0 % @ VIN=3.8V VOUT=0.9V",
+              "Iq_PFM <= 28 uA @ no load, VIN=3.8V"
+            ],
+            "technical_guidance": [
+              "[mock] 先看最差 corner，再回頭看 typical",
+              "附 run ID 與 log 路徑"
+            ],
+            "deliverables": [
+              "run_20261216_p303_*",
+              "Confluence evidence page"
+            ],
+            "eod_checkpoint": "今日 EOD 前貼 spec 對照表",
+            "support": [
+              "CAD: license 狀態"
+            ],
+            "risk_if_slip": "P-303 due 2026-12-30，slip 會壓縮後續 task"
+          },
+          {
+            "task_id": "P-305",
+            "priority": "P1",
+            "today_goal": "[mock] 推進 Power stage layout：LDMOS Rdson/寄生、SW node ringing、EM、SOA、HV ESD，優先處理未達標 spec",
+            "acceptance_criteria": [
+              "Rdson_HS_125C <= 24 mΩ @ post-layout 擷取，含 metal+bond 路徑",
+              "EM_margin_power_metal >= 15 % @ 125C, 10 yr, Totem",
+              "ESD_HBM >= 2000 V @ TLP/ESD sim, HV pin 與 SW"
+            ],
+            "technical_guidance": [
+              "[mock] 先看最差 corner，再回頭看 typical",
+              "附 run ID 與 log 路徑"
+            ],
+            "deliverables": [
+              "run_20261216_p305_*",
+              "Confluence evidence page"
+            ],
+            "eod_checkpoint": "今日 EOD 前貼 spec 對照表",
+            "support": [
+              "CAD: license 狀態"
+            ],
+            "risk_if_slip": "P-305 due 2027-01-19，slip 會壓縮後續 task"
+          }
+        ],
+        "meetings": [
+          {
+            "time": "14:00",
+            "title": "Design Review",
+            "attendees": [
+              "陳冠宇 (Eric Chen)"
+            ],
+            "agenda": "[mock]"
+          }
+        ],
+        "manager_actions": [
+          "[mock] 向 CAD 確認 license"
+        ],
+        "budget_allocation": {
+          "effort": "medium",
+          "reason": "[mock] 依燈號"
+        }
+      },
+      {
+        "project_id": "PRJ-S1",
+        "rag": "R",
+        "rag_reason": "[mock] 程式餘裕 -3.3 人天",
+        "yesterday_feedback": "[mock] 請補 corner 與 evidence。",
+        "assignments": [
+          {
+            "task_id": "S-403",
+            "priority": "P0",
+            "today_goal": "[mock] 推進 MCMM STA signoff（PrimeTime，14 scenarios，PBA + SI），優先處理未達標 spec",
+            "acceptance_criteria": [
+              "Setup_WNS_PBA >= 0 ps @ 所有 setup scenarios",
+              "Hold_WNS >= 0 ps @ 所有 hold scenarios",
+              "DRV_violations <= 0 count @ max_tran/cap"
+            ],
+            "technical_guidance": [
+              "[mock] 先看最差 corner，再回頭看 typical",
+              "附 run ID 與 log 路徑"
+            ],
+            "deliverables": [
+              "run_20261216_s403_*",
+              "Confluence evidence page"
+            ],
+            "eod_checkpoint": "今日 EOD 前貼 spec 對照表",
+            "support": [
+              "CAD: license 狀態"
+            ],
+            "risk_if_slip": "S-403 due 2027-01-06，slip 會壓縮後續 task"
+          },
+          {
+            "task_id": "S-401",
+            "priority": "P1",
+            "today_goal": "[mock] 推進 DFT：scan ATPG（stuck-at / transition）與 OCC、compression，優先處理未達標 spec",
+            "acceptance_criteria": [
+              "TDF_coverage >= 97.5 % @ transition delay, OCC 啟用",
+              "Pattern_count <= 18000 count @ SA+TDF 合計",
+              "Compression_ratio >= 60 x @ XOR compressor"
+            ],
+            "technical_guidance": [
+              "[mock] 先看最差 corner，再回頭看 typical",
+              "附 run ID 與 log 路徑"
+            ],
+            "deliverables": [
+              "run_20261216_s401_*",
+              "Confluence evidence page"
+            ],
+            "eod_checkpoint": "今日 EOD 前貼 spec 對照表",
+            "support": [
+              "CAD: license 狀態"
+            ],
+            "risk_if_slip": "S-401 due 2026-12-22，slip 會壓縮後續 task"
+          },
+          {
+            "task_id": "S-405",
+            "priority": "P1",
+            "today_goal": "[mock] 推進 Physical signoff：Calibre DRC/LVS/ERC/antenna/density/DFM，優先處理未達標 spec",
+            "acceptance_criteria": [
+              "DRC_violations <= 0 count @ waiver 需 foundry 核可",
+              "Antenna_violations <= 0 count @ 含 ECO 後",
+              "Density_violations <= 0 count @ metal density window"
+            ],
+            "technical_guidance": [
+              "[mock] 先看最差 corner，再回頭看 typical",
+              "附 run ID 與 log 路徑"
+            ],
+            "deliverables": [
+              "run_20261216_s405_*",
+              "Confluence evidence page"
+            ],
+            "eod_checkpoint": "今日 EOD 前貼 spec 對照表",
+            "support": [
+              "CAD: license 狀態"
+            ],
+            "risk_if_slip": "S-405 due 2027-01-12，slip 會壓縮後續 task"
+          }
+        ],
+        "meetings": [
+          {
+            "time": "14:00",
+            "title": "Design Review",
+            "attendees": [
+              "黃柏翰 (Brian Huang)"
+            ],
+            "agenda": "[mock]"
+          }
+        ],
+        "manager_actions": [
+          "[mock] 向 CAD 確認 license"
+        ],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "[mock] 依燈號"
+        }
+      },
+      {
+        "project_id": "PRJ-R1",
+        "rag": "Y",
+        "rag_reason": "[mock] 程式餘裕 +2.2 人天",
+        "yesterday_feedback": "[mock] 請補 corner 與 evidence。",
+        "assignments": [
+          {
+            "task_id": "R-502",
+            "priority": "P0",
+            "today_goal": "[mock] 推進 VCO（6.6–8.4GHz，÷2 → LO 3.3–4.2GHz）：相位雜訊 / 調頻範圍 / KVCO / FoM，優先處理未達標 spec",
+            "acceptance_criteria": [
+              "PN_1MHz_LO3p7G <= -119 dBc/Hz @ ÷2 後 LO=3.7GHz, PSS/PNOISE, TT/25C",
+              "Tuning_range >= 26 % @ 6.6~8.4GHz + margin, 全 corner",
+              "KVCO_variation <= 15 % @ ±, 整段頻率"
+            ],
+            "technical_guidance": [
+              "[mock] 先看最差 corner，再回頭看 typical",
+              "附 run ID 與 log 路徑"
+            ],
+            "deliverables": [
+              "run_20261216_r502_*",
+              "Confluence evidence page"
+            ],
+            "eod_checkpoint": "今日 EOD 前貼 spec 對照表",
+            "support": [
+              "CAD: license 狀態"
+            ],
+            "risk_if_slip": "R-502 due 2027-01-08，slip 會壓縮後續 task"
+          },
+          {
+            "task_id": "R-501",
+            "priority": "P1",
+            "today_goal": "[mock] 推進 LNA post-layout（EMX）：NF / Gain / S11 / IIP3（高增益模式），優先處理未達標 spec",
+            "acceptance_criteria": [
+              "NF_worst <= 2.0 dB @ 3.3~4.2GHz, 含 ESD+bond, SS/125C",
+              "Gain_HG >= 22 dB @ TT/25C 中心頻",
+              "S11_worst <= -10 dB @ 3.3~4.2GHz"
+            ],
+            "technical_guidance": [
+              "[mock] 先看最差 corner，再回頭看 typical",
+              "附 run ID 與 log 路徑"
+            ],
+            "deliverables": [
+              "run_20261216_r501_*",
+              "Confluence evidence page"
+            ],
+            "eod_checkpoint": "今日 EOD 前貼 spec 對照表",
+            "support": [
+              "CAD: license 狀態"
+            ],
+            "risk_if_slip": "R-501 due 2027-01-12，slip 會壓縮後續 task"
+          },
+          {
+            "task_id": "R-504",
+            "priority": "P1",
+            "today_goal": "[mock] 推進 TX chain（DAC→BBF→upconv→PA driver）+ 系統 EVM budget（NR 100MHz, 256QAM），優先處理未達標 spec",
+            "acceptance_criteria": [
+              "EVM_rms_256QAM <= -38 dB @ NR 100MHz, 30kHz SCS, TRX 自身 budget",
+              "ACLR_adj >= 47 dBc @ 含 PA driver 非線性 (AM-AM/AM-PM)",
+              "Image_rejection >= 40 dBc @ IQ calibration 後"
+            ],
+            "technical_guidance": [
+              "[mock] 先看最差 corner，再回頭看 typical",
+              "附 run ID 與 log 路徑"
+            ],
+            "deliverables": [
+              "run_20261216_r504_*",
+              "Confluence evidence page"
+            ],
+            "eod_checkpoint": "今日 EOD 前貼 spec 對照表",
+            "support": [
+              "CAD: license 狀態"
+            ],
+            "risk_if_slip": "R-504 due 2027-01-22，slip 會壓縮後續 task"
+          }
+        ],
+        "meetings": [
+          {
+            "time": "14:00",
+            "title": "Design Review",
+            "attendees": [
+              "劉雅婷 (Tina Liu)"
+            ],
+            "agenda": "[mock]"
+          }
+        ],
+        "manager_actions": [
+          "[mock] 向 CAD 確認 license"
+        ],
+        "budget_allocation": {
+          "effort": "medium",
+          "reason": "[mock] 依燈號"
+        }
+      }
+    ],
+    "cross_project_notes": [
+      "[mock] license 峰值：避免同時開大量 job",
+      "[mock] license 峰值：避免同時開大量 job",
+      "[mock] license 峰值：避免同時開大量 job",
+      "[mock] license 峰值：避免同時開大量 job",
+      "[mock] license 峰值：避免同時開大量 job"
+    ]
+  },
+  "assignment_notes": [],
+  "usage_manager_assign": {
+    "PRJ-A1": {
+      "input": 0,
+      "output": 0,
+      "cache_read": 0
+    },
+    "PRJ-D1": {
+      "input": 0,
+      "output": 0,
+      "cache_read": 0
+    },
+    "PRJ-P1": {
+      "input": 0,
+      "output": 0,
+      "cache_read": 0
+    },
+    "PRJ-S1": {
+      "input": 0,
+      "output": 0,
+      "cache_read": 0
+    },
+    "PRJ-R1": {
+      "input": 0,
+      "output": 0,
+      "cache_read": 0
+    }
+  }
+}
