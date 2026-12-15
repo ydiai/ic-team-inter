@@ -1,4 +1,4 @@
-"""LLM 後端：Groq（真實）與 Mock（無 API key 的 dry-run / CI 測試）。
+"""LLM 後端：Groq -> OpenRouter -> Mistral -> Gemini 依序自動切換 + Mock。
 
 Agent 以「工具迴圈」運作：可多次呼叫 run_ngspice / python_calc，最後必須呼叫 submit_* 工具交付
 結構化結果（以 JSON Schema 驗證，不合格會把錯誤回給模型重做）。
@@ -11,7 +11,7 @@ import os
 import re
 import time
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from typing import Any
 
 from jsonschema import Draft202012Validator
 
@@ -19,6 +19,16 @@ from .schemas import FINAL_TOOLS
 from .tools import HANDLERS, TOOL_DEFS
 
 DEFAULT_MODEL = os.environ.get("MTK_MODEL", "openai/gpt-oss-120b")
+DEFAULT_OPENROUTER_MODEL = os.environ.get("MTK_OPENROUTER_MODEL", "openrouter/free")
+DEFAULT_MISTRAL_MODEL = os.environ.get("MTK_MISTRAL_MODEL", "mistral-small-latest")
+DEFAULT_GEMINI_MODEL = os.environ.get("MTK_GEMINI_MODEL", "gemini-2.5-flash")
+
+OPENROUTER_BASE_URL = os.environ.get("MTK_OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
+MISTRAL_BASE_URL = os.environ.get("MTK_MISTRAL_BASE_URL", "https://api.mistral.ai/v1")
+GEMINI_BASE_URL = os.environ.get(
+    "MTK_GEMINI_BASE_URL",
+    "https://generativelanguage.googleapis.com/v1beta/openai/",
+)
 
 
 @dataclass
@@ -27,7 +37,6 @@ class AgentResult:
     tool_log: list[dict] = field(default_factory=list)
     usage: dict = field(default_factory=dict)
     turns: int = 0
-
 
 
 _CJK = re.compile(r"[\u3000-\u9fff\uff00-\uffef]")
@@ -53,6 +62,7 @@ COMPACT_TOOL_DESC = {
     "python_calc": "執行 Python（numpy/scipy/math，無網路）做公式/預算計算，用 print 輸出；結果可標 provenance=calc。",
 }
 
+
 def _final_tool_def(name: str) -> dict:
     desc, schema = FINAL_TOOLS[name]
     return {"name": name, "description": desc, "input_schema": schema}
@@ -63,13 +73,31 @@ def _clip(obj: Any, n: int = 6000) -> str:
     return s if len(s) <= n else s[:n] + f"...[截斷 {len(s) - n} 字]"
 
 
+def _is_quota_or_rate_error(exc: Exception) -> bool:
+    """判斷是否屬於額度用盡、TPD/TPM 上限或 429 速率限制。"""
+    status = getattr(exc, "status_code", None)
+    if status in (429, 503):
+        return True
+    msg = str(exc).lower()
+    markers = (
+        "429",
+        "rate limit",
+        "rate_limit",
+        "quota",
+        "insufficient_quota",
+        "tokens per day",
+        "tokens per minute",
+        "resource_exhausted",
+        "too many requests",
+        "exceeded",
+    )
+    return any(m in msg for m in markers)
+
+
 class GroqLLM:
-    """Groq（OpenAI 相容 chat.completions + function calling）。"""
+    """依序支援 groq -> openrouter -> mistral -> gemini 自動切換的 Agent 執行器。"""
 
     def __init__(self, model: str = DEFAULT_MODEL, max_tokens: int = 16000):
-        from groq import Groq  # 延遲 import：mock 模式不需要
-
-        self.client = Groq(max_retries=8, timeout=300.0)  # SDK 會依 429 的 retry-after 退避重試
         self.model = model
         self.max_tokens = max_tokens
         self.reasoning = os.environ.get("MTK_REASONING", "medium")
@@ -78,6 +106,77 @@ class GroqLLM:
         if self.tpm:
             self.reasoning = os.environ.get("MTK_REASONING", "low")
 
+        from openai import OpenAI
+
+        # 依序建立可用後端清單：groq -> openrouter -> mistral -> gemini
+        self.providers: list[dict[str, Any]] = []
+
+        groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+        if groq_key:
+            from groq import Groq
+            self.providers.append({
+                "name": "groq",
+                "model": self.model,
+                "client": Groq(api_key=groq_key, max_retries=3, timeout=300.0),
+                "exhausted": False,
+                "supports_reasoning_effort": True,
+            })
+
+        openrouter_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+        if openrouter_key:
+            self.providers.append({
+                "name": "openrouter",
+                "model": DEFAULT_OPENROUTER_MODEL,
+                "client": OpenAI(
+                    api_key=openrouter_key,
+                    base_url=OPENROUTER_BASE_URL,
+                    max_retries=2,
+                    timeout=300.0,
+                ),
+                "exhausted": False,
+                "supports_reasoning_effort": False,
+            })
+
+        mistral_key = os.environ.get("MISTRAL_API_KEY", "").strip()
+        if mistral_key:
+            self.providers.append({
+                "name": "mistral",
+                "model": DEFAULT_MISTRAL_MODEL,
+                "client": OpenAI(
+                    api_key=mistral_key,
+                    base_url=MISTRAL_BASE_URL,
+                    max_retries=2,
+                    timeout=300.0,
+                ),
+                "exhausted": False,
+                "supports_reasoning_effort": False,
+            })
+
+        gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+        if gemini_key:
+            self.providers.append({
+                "name": "gemini",
+                "model": DEFAULT_GEMINI_MODEL,
+                "client": OpenAI(
+                    api_key=gemini_key,
+                    base_url=GEMINI_BASE_URL,
+                    max_retries=2,
+                    timeout=300.0,
+                ),
+                "exhausted": False,
+                "supports_reasoning_effort": False,
+            })
+
+        if not self.providers:
+            raise RuntimeError("未設定任何可用的 API Key（GROQ_API_KEY / OPENROUTER_API_KEY / MISTRAL_API_KEY / GEMINI_API_KEY）。")
+
+    @property
+    def active_provider(self) -> dict[str, Any] | None:
+        for p in self.providers:
+            if not p["exhausted"]:
+                return p
+        return None
+
     def _tools(self, defs: list[dict]) -> list[dict]:
         out = []
         for d in defs:
@@ -85,7 +184,14 @@ class GroqLLM:
             if self.tpm:
                 desc = COMPACT_TOOL_DESC.get(d["name"], desc[:60])
                 params = _strip_desc(copy.deepcopy(params))
-            out.append({"type": "function", "function": {"name": d["name"], "description": desc, "parameters": params}})
+            out.append({
+                "type": "function",
+                "function": {
+                    "name": d["name"],
+                    "description": desc,
+                    "parameters": params,
+                },
+            })
         return out
 
     def _pace(self, need: int) -> None:
@@ -95,57 +201,172 @@ class GroqLLM:
             now = time.time()
             self.window = [(t, n) for t, n in self.window if now - t < 60]
             used = sum(n for _, n in self.window)
-            if used + need <= limit or not self.window:   # 視窗已空仍超過 → 不可能更好，直接送
+            if used + need <= limit or not self.window:
                 return
             wait = 60 - (now - self.window[0][0]) + 1 if self.window else 1
             print(f"[pace] TPM {used}+{need}>{limit}，等待 {wait:.0f}s", flush=True)
             time.sleep(max(wait, 1))
 
-    def run(self, *, role: str, system: str, user: str, final: str, use_tools: bool,
-            max_turns: int = 12, context: dict | None = None, effort: str | None = None,
-            token_cap: int | None = None) -> AgentResult:
+    def _build_kwargs(
+        self,
+        *,
+        provider_cfg: dict[str, Any],
+        messages: list[dict],
+        tools: list[dict],
+        max_out: int,
+        final: str,
+        turn: int,
+        max_turns: int,
+        over_cap: bool,
+        effort: str | None,
+    ) -> dict[str, Any]:
+        target_model = provider_cfg["model"]
+        kwargs: dict[str, Any] = {
+            "model": target_model,
+            "messages": messages,
+            "tools": tools,
+            "max_completion_tokens": max_out,
+            "temperature": 0.6,
+        }
+        kwargs["tool_choice"] = (
+            {"type": "function", "function": {"name": final}}
+            if (turn == max_turns or over_cap)
+            else "auto"
+        )
+        if over_cap:
+            kwargs["tools"] = [t for t in tools if t["function"]["name"] == final]
+
+        eff = effort or self.reasoning
+        if (
+            provider_cfg.get("supports_reasoning_effort")
+            and target_model.startswith(("openai/gpt-oss", "qwen/"))
+            and eff
+        ):
+            kwargs["reasoning_effort"] = eff
+        return kwargs
+
+    def _call_chain(
+        self,
+        *,
+        role: str,
+        messages: list[dict],
+        tools: list[dict],
+        max_out: int,
+        final: str,
+        turn: int,
+        max_turns: int,
+        over_cap: bool,
+        effort: str | None,
+    ) -> tuple[Any, str]:
+        """依序嘗試 groq -> openrouter -> mistral -> gemini；遇到額度/限流則切下一個。"""
+        last_exc: Exception | None = None
+
+        for p in self.providers:
+            if p["exhausted"]:
+                continue
+
+            kwargs = self._build_kwargs(
+                provider_cfg=p,
+                messages=messages,
+                tools=tools,
+                max_out=max_out,
+                final=final,
+                turn=turn,
+                max_turns=max_turns,
+                over_cap=over_cap,
+                effort=effort,
+            )
+            try:
+                resp = p["client"].chat.completions.create(**kwargs)
+                return resp, p["name"]
+            except Exception as exc:
+                last_exc = exc
+                if _is_quota_or_rate_error(exc):
+                    p["exhausted"] = True
+                    next_p = self.active_provider
+                    next_desc = f"{next_p['name']} ({next_p['model']})" if next_p else "無剩餘可用後端"
+                    print(
+                        f"[fallback] {role}: {p['name']} ({p['model']}) 觸發限流/額度限制（{type(exc).__name__}），"
+                        f"切換至 -> {next_desc}",
+                        flush=True,
+                    )
+                    continue
+                raise
+
+        if last_exc is not None:
+            raise RuntimeError(f"{role}: 所有已設定後端皆額度/頻率受限或失敗：{last_exc}") from last_exc
+        raise RuntimeError(f"{role}: 沒有可用的 LLM 後端。")
+
+    def run(
+        self,
+        *,
+        role: str,
+        system: str,
+        user: str,
+        final: str,
+        use_tools: bool,
+        max_turns: int = 12,
+        context: dict | None = None,
+        effort: str | None = None,
+        token_cap: int | None = None,
+    ) -> AgentResult:
         defs = (TOOL_DEFS if use_tools else []) + [_final_tool_def(final)]
         tools = self._tools(defs)
         validator = Draft202012Validator(FINAL_TOOLS[final][1])
         messages: list[dict] = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         log: list[dict] = []
-        usage = {"input": 0, "output": 0, "cache_read": 0}
+        usage = {"input": 0, "output": 0, "cache_read": 0, "providers": []}
 
         for turn in range(1, max_turns + 1):
             max_out = self.max_tokens
             need = 0
-            if self.tpm:
+            cur = self.active_provider
+            use_groq_pacing = bool(cur and cur["name"] == "groq" and self.tpm)
+            if use_groq_pacing:
                 prompt_est = est_tokens(json.dumps(messages, ensure_ascii=False)) + est_tokens(json.dumps(tools, ensure_ascii=False))
                 max_out = min(self.max_tokens, 4500, int(self.tpm * 0.92) - prompt_est - 100)
                 if max_out < 1200:
-                    raise RuntimeError(f"{role}: 預估 prompt {prompt_est} tokens，扣掉輸出後超過 TPM={self.tpm}。"
-                                       "請升級方案（調高 MTK_TPM_LIMIT）或精簡 prompts。")
+                    raise RuntimeError(
+                        f"{role}: 預估 prompt {prompt_est} tokens，扣掉輸出後超過 TPM={self.tpm}。"
+                        "請升級方案（調高 MTK_TPM_LIMIT）或精簡 prompts。"
+                    )
                 need = prompt_est + max_out
                 self._pace(need)
-            kwargs: dict[str, Any] = dict(model=self.model, messages=messages, tools=tools,
-                                          max_completion_tokens=max_out, temperature=0.6)
+
             over_cap = token_cap is not None and (usage["input"] + usage["output"]) >= token_cap * 0.6
-            kwargs["tool_choice"] = ({"type": "function", "function": {"name": final}}
-                                     if (turn == max_turns or over_cap) else "auto")
-            if over_cap:  # 預算將盡：不再開放其他工具，強制交付
-                kwargs["tools"] = [t for t in tools if t["function"]["name"] == final]
-            eff = effort or self.reasoning
-            if self.model.startswith(("openai/gpt-oss", "qwen/")) and eff:
-                kwargs["reasoning_effort"] = eff
-            resp = self.client.chat.completions.create(**kwargs)
+            resp, provider_name = self._call_chain(
+                role=role,
+                messages=messages,
+                tools=tools,
+                max_out=max_out,
+                final=final,
+                turn=turn,
+                max_turns=max_turns,
+                over_cap=over_cap,
+                effort=effort,
+            )
+            if provider_name not in usage["providers"]:
+                usage["providers"].append(provider_name)
+
             u = getattr(resp, "usage", None)
-            if self.tpm:
+            if provider_name == "groq" and self.tpm:
                 self.window.append((time.time(), getattr(u, "total_tokens", None) or need))
             if u:
                 usage["input"] += getattr(u, "prompt_tokens", 0) or 0
                 usage["output"] += getattr(u, "completion_tokens", 0) or 0
+
             msg = resp.choices[0].message
             calls = list(getattr(msg, "tool_calls", None) or [])
             amsg: dict[str, Any] = {"role": "assistant", "content": msg.content or ""}
             if calls:
-                amsg["tool_calls"] = [{"id": c.id, "type": "function",
-                                       "function": {"name": c.function.name, "arguments": c.function.arguments or "{}"}}
-                                      for c in calls]
+                amsg["tool_calls"] = [
+                    {
+                        "id": c.id,
+                        "type": "function",
+                        "function": {"name": c.function.name, "arguments": c.function.arguments or "{}"},
+                    }
+                    for c in calls
+                ]
             messages.append(amsg)
 
             if not calls:
@@ -164,7 +385,8 @@ class GroqLLM:
                     errs = sorted(validator.iter_errors(args), key=lambda e: list(e.path))
                     if errs:
                         txt = "Schema 驗證失敗，請修正後重新呼叫：\n" + "\n".join(
-                            f"- {'/'.join(map(str, e.path)) or '(root)'}: {e.message[:200]}" for e in errs[:10])
+                            f"- {'/'.join(map(str, e.path)) or '(root)'}: {e.message[:200]}" for e in errs[:10]
+                        )
                         messages.append({"role": "tool", "tool_call_id": c.id, "content": txt})
                     else:
                         done_payload = args
@@ -184,12 +406,21 @@ class GroqLLM:
 
 
 def get_llm(mock: bool | None = None):
-    """明確指定 mock 或 MTK_MOCK=1 才使用 mock；否則必須有 GROQ_API_KEY（避免 CI 靜默產出假資料）。"""
+    """明確指定 mock 或 MTK_MOCK=1 才使用 mock；否則需至少設定一組 API Key。"""
     if mock is None:
         mock = os.environ.get("MTK_MOCK") == "1"
     if mock:
         from .mock import MockLLM
         return MockLLM()
-    if not os.environ.get("GROQ_API_KEY"):
-        raise SystemExit("缺少 GROQ_API_KEY（請設定 repo secret），或加 --mock 做 dry-run。")
+    keys = (
+        os.environ.get("GROQ_API_KEY", "").strip(),
+        os.environ.get("OPENROUTER_API_KEY", "").strip(),
+        os.environ.get("MISTRAL_API_KEY", "").strip(),
+        os.environ.get("GEMINI_API_KEY", "").strip(),
+    )
+    if not any(keys):
+        raise SystemExit(
+            "缺少任何 LLM API Key（GROQ_API_KEY / OPENROUTER_API_KEY / MISTRAL_API_KEY / GEMINI_API_KEY），"
+            "或加 --mock 做 dry-run。"
+        )
     return GroqLLM()
