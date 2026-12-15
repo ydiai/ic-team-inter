@@ -1,0 +1,4 @@
+name,value,unit,condition,provenance,run_id,log_path
+Eff_full_load_8A,87.4814,%,同上 IOUT=8A,roleplay,run_20261216_p303_mock,/proj/prj-p1/run/P-303/mock.log
+Eff_10mA_PFM,77.2702,%,VIN=3.8V VOUT=0.9V,roleplay,run_20261216_p303_mock,/proj/prj-p1/run/P-303/mock.log
+Iq_PFM,29.8209,uA,"no load, VIN=3.8V",roleplay,run_20261216_p303_mock,/proj/prj-p1/run/P-303/mock.log

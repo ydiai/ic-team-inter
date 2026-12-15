@@ -1,0 +1,4 @@
+name,value,unit,condition,provenance,run_id,log_path
+EVM_rms_256QAM,-36.4383,dB,"NR 100MHz, 30kHz SCS, TRX 自身 budget",roleplay,run_20261216_r504_mock,/proj/prj-r1/run/R-504/mock.log
+ACLR_adj,45.4705,dBc,含 PA driver 非線性 (AM-AM/AM-PM),roleplay,run_20261216_r504_mock,/proj/prj-r1/run/R-504/mock.log
+Image_rejection,38.4647,dBc,IQ calibration 後,roleplay,run_20261216_r504_mock,/proj/prj-r1/run/R-504/mock.log

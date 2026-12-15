@@ -1,0 +1,4 @@
+name,value,unit,condition,provenance,run_id,log_path
+VREFP_IR_drop,125.8522,uV,"Voltus-Fi, 平均+峰值電流",roleplay,run_20261216_a104_mock,/proj/prj-a1/run/A-104/mock.log
+EM_margin_VREF,15.8198,%,"110C Black's eq., 10yr",roleplay,run_20261216_a104_mock,/proj/prj-a1/run/A-104/mock.log
+DAC_mismatch_layout_parasitic,0.485,%,單位電容寄生差 (xACT),roleplay,run_20261216_a104_mock,/proj/prj-a1/run/A-104/mock.log

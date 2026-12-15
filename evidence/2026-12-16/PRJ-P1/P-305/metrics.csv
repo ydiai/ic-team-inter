@@ -1,0 +1,4 @@
+name,value,unit,condition,provenance,run_id,log_path
+Rdson_HS_125C,25.1774,mΩ,post-layout 擷取，含 metal+bond 路徑,roleplay,run_20261216_p305_mock,/proj/prj-p1/run/P-305/mock.log
+EM_margin_power_metal,12.4303,%,"125C, 10 yr, Totem",roleplay,run_20261216_p305_mock,/proj/prj-p1/run/P-305/mock.log
+ESD_HBM,2060.0,V,"TLP/ESD sim, HV pin 與 SW",roleplay,run_20261216_p305_mock,/proj/prj-p1/run/P-305/mock.log

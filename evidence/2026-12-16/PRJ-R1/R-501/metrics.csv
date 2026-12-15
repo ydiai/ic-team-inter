@@ -1,0 +1,5 @@
+name,value,unit,condition,provenance,run_id,log_path
+NF_worst,2.1038,dB,"3.3~4.2GHz, 含 ESD+bond, SS/125C",roleplay,run_20261216_r501_mock,/proj/prj-r1/run/R-501/mock.log
+Gain_HG,21.7142,dB,TT/25C 中心頻,roleplay,run_20261216_r501_mock,/proj/prj-r1/run/R-501/mock.log
+S11_worst,-9.248,dB,3.3~4.2GHz,roleplay,run_20261216_r501_mock,/proj/prj-r1/run/R-501/mock.log
+IIP3_HG,-6.7763,dBm,"two-tone 100kHz 間隔, 中心頻",roleplay,run_20261216_r501_mock,/proj/prj-r1/run/R-501/mock.log

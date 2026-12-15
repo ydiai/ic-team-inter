@@ -1,0 +1,4 @@
+name,value,unit,condition,provenance,run_id,log_path
+DRC_violations,181.8633,count,waiver 需 foundry 核可,roleplay,run_20261216_s405_mock,/proj/prj-s1/run/S-405/mock.log
+Antenna_violations,11.2323,count,含 ECO 後,roleplay,run_20261216_s405_mock,/proj/prj-s1/run/S-405/mock.log
+Density_violations,30.0701,count,metal density window,roleplay,run_20261216_s405_mock,/proj/prj-s1/run/S-405/mock.log

@@ -1,0 +1,5 @@
+name,value,unit,condition,provenance,run_id,log_path
+TC,30.171,ppm/C,"box method, trim 後",roleplay,run_20261216_a103_mock,/proj/prj-a1/run/A-103/mock.log
+PSRR_1MHz,47.8957,dB,"VBG 節點, TT/25C",roleplay,run_20261216_a103_mock,/proj/prj-a1/run/A-103/mock.log
+Ref_settle_0p5LSB,4.4605,ns,"VREFP 到 0.5LSB(=146uV) 內, SS/125C",roleplay,run_20261216_a103_mock,/proj/prj-a1/run/A-103/mock.log
+RC_tau_sanity,1.0,us,"ngspice behavioral RC, ideal",ngspice,,

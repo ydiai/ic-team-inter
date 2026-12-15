@@ -1,0 +1,7 @@
+name,value,unit,condition,provenance,run_id,log_path
+Setup_WNS,-25.2157,ps,SSGNP_0p675v_m40c_cworst_CCworst_T,roleplay,run_20261216_d204_mock,/proj/prj-d1/run/D-204/mock.log
+Setup_TNS,-3185.1497,ps,同上,roleplay,run_20261216_d204_mock,/proj/prj-d1/run/D-204/mock.log
+Hold_WNS,-7.2685,ps,FFGNP_0p825v_125c_cbest_CCbest,roleplay,run_20261216_d204_mock,/proj/prj-d1/run/D-204/mock.log
+DRV_violations,87.2406,count,max_tran/max_cap/max_fanout,roleplay,run_20261216_d204_mock,/proj/prj-d1/run/D-204/mock.log
+Congestion_overflow,0.0928,%,H+V GRC overflow,roleplay,run_20261216_d204_mock,/proj/prj-d1/run/D-204/mock.log
+RC_tau_sanity,1.0,us,"ngspice behavioral RC, ideal",ngspice,,

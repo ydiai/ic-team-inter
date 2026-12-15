@@ -1,0 +1,4 @@
+name,value,unit,condition,provenance,run_id,log_path
+Func_coverage,96.9473,%,covergroup 全域，排除已核准 exclusion,roleplay,run_20261216_d201_mock,/proj/prj-d1/run/D-201/mock.log
+Regression_pass_rate,98.8228,%,"nightly 1,200 tests, 3 seeds",roleplay,run_20261216_d201_mock,/proj/prj-d1/run/D-201/mock.log
+Open_P0P1_bugs,2.346,count,Jira,roleplay,run_20261216_d201_mock,/proj/prj-d1/run/D-201/mock.log

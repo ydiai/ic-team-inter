@@ -23,3 +23,23 @@
 {"date": "2026-12-16", "kind": "assignment", "project_id": "PRJ-S1", "summary": "S-403(P0) [mock] 推進 MCMM STA signoff（PrimeTime，14 scenarios，PBA + SI），優先處理未達標 spec；S-401(P1) [mock] 推進 DFT：scan ATPG（stuck-at / transition）與 OCC、compression，優先處理未達標 spec；S-405(P1) [mock] 推進 Physical signoff：Calibre DRC/LVS/ERC/antenna/density/DFM，優先處理未達標 spec"}
 {"date": "2026-12-16", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=medium", "detail": "[mock] 依燈號"}
 {"date": "2026-12-16", "kind": "assignment", "project_id": "PRJ-R1", "summary": "R-502(P0) [mock] 推進 VCO（6.6–8.4GHz，÷2 → LO 3.3–4.2GHz）：相位雜訊 / 調頻範圍 / KVCO / FoM，優先處理未達標 spec；R-501(P1) [mock] 推進 LNA post-layout（EMX）：NF / Gain / S11 / IIP3（高增益模式），優先處理未達標 spec；R-504(P1) [mock] 推進 TX chain（DAC→BBF→upconv→PA driver）+ 系統 EVM budget（NR 100MHz, 256QAM），優先處理未達標 spec"}
+{"date": "2026-12-16", "kind": "change_request", "project_id": "PRJ-A1", "summary": "CR-20261216-A1-1 approve：[mock] 放寬 TC", "detail": "[mock]"}
+{"date": "2026-12-16", "kind": "issue", "project_id": "PRJ-A1", "summary": "I-A1-02 → escalate", "detail": "[mock]"}
+{"date": "2026-12-16", "kind": "next_round", "project_id": "PRJ-A1", "summary": "A-103 P0：[mock] 補 corner"}
+{"date": "2026-12-16", "kind": "change_request", "project_id": "PRJ-D1", "summary": "CR-20261216-D1-1 approve：[mock] 放寬 Setup_WNS", "detail": "[mock]"}
+{"date": "2026-12-16", "kind": "issue", "project_id": "PRJ-D1", "summary": "I-D1-01 → escalate", "detail": "[mock]"}
+{"date": "2026-12-16", "kind": "next_round", "project_id": "PRJ-D1", "summary": "D-204 P0：[mock] 補 corner"}
+{"date": "2026-12-16", "kind": "change_request", "project_id": "PRJ-P1", "summary": "CR-20261216-P1-1 approve：[mock] 放寬 Reg_access_tests_pass", "detail": "[mock]"}
+{"date": "2026-12-16", "kind": "issue", "project_id": "PRJ-P1", "summary": "I-P1-01 → escalate", "detail": "[mock]"}
+{"date": "2026-12-16", "kind": "next_round", "project_id": "PRJ-P1", "summary": "P-306 P0：[mock] 補 corner"}
+{"date": "2026-12-16", "kind": "change_request", "project_id": "PRJ-S1", "summary": "CR-20261216-S1-1 approve：[mock] 放寬 Setup_WNS_PBA", "detail": "[mock]"}
+{"date": "2026-12-16", "kind": "issue", "project_id": "PRJ-S1", "summary": "I-S1-01 → escalate", "detail": "[mock]"}
+{"date": "2026-12-16", "kind": "next_round", "project_id": "PRJ-S1", "summary": "S-403 P0：[mock] 補 corner"}
+{"date": "2026-12-16", "kind": "change_request", "project_id": "PRJ-R1", "summary": "CR-20261216-R1-1 approve：[mock] 放寬 PN_1MHz_LO3p7G", "detail": "[mock]"}
+{"date": "2026-12-16", "kind": "issue", "project_id": "PRJ-R1", "summary": "I-R1-01 → escalate", "detail": "[mock]"}
+{"date": "2026-12-16", "kind": "next_round", "project_id": "PRJ-R1", "summary": "R-502 P0：[mock] 補 corner"}
+{"date": "2026-12-16", "kind": "budget", "project_id": "PRJ-A1", "summary": "effort=medium", "detail": "[mock] 依燈號"}
+{"date": "2026-12-16", "kind": "budget", "project_id": "PRJ-D1", "summary": "effort=medium", "detail": "[mock] 依燈號"}
+{"date": "2026-12-16", "kind": "budget", "project_id": "PRJ-P1", "summary": "effort=medium", "detail": "[mock] 依燈號"}
+{"date": "2026-12-16", "kind": "budget", "project_id": "PRJ-S1", "summary": "effort=high", "detail": "[mock] 依燈號"}
+{"date": "2026-12-16", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=medium", "detail": "[mock] 依燈號"}

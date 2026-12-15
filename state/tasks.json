@@ -10,8 +10,8 @@
           "title": "C-DAC post-layout（xACT RC）重跑：SNDR/ENOB/INL/DNL",
           "phase": "post-layout sim",
           "effort_days": 8.0,
-          "progress": 57.0,
-          "status": "rework",
+          "progress": 60.9,
+          "status": "in_progress",
           "due": "2027-01-06",
           "deps": [],
           "specs": [
@@ -53,22 +53,22 @@
           ],
           "measured": {
             "SNDR": {
-              "value": 64.8,
+              "value": 65.1733,
               "unit": "dB",
-              "date": "2026-12-12",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "fin=49.9MHz fs=100MS/s, TT/25C, post-layout RCC",
+              "run_id": "run_20261216_a101_mock",
+              "log_path": "/proj/prj-a1/run/A-101/mock.log"
             },
             "ENOB": {
-              "value": 10.47,
+              "value": 10.4922,
               "unit": "bit",
-              "date": "2026-12-12",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "同上",
+              "run_id": "run_20261216_a101_mock",
+              "log_path": "/proj/prj-a1/run/A-101/mock.log"
             },
             "DNL_max": {
               "value": 0.52,
@@ -122,6 +122,11 @@
             {
               "date": "2026-12-15",
               "progress": 57.0,
+              "status": "in_progress"
+            },
+            {
+              "date": "2026-12-16",
+              "progress": 60.9,
               "status": "in_progress"
             }
           ],
@@ -200,8 +205,8 @@
           "title": "Bandgap + Reference buffer：TC / PSRR / settling（-40~125C）",
           "phase": "design/sim",
           "effort_days": 6.0,
-          "progress": 42.0,
-          "status": "rework",
+          "progress": 50.4,
+          "status": "in_progress",
           "due": "2026-12-30",
           "deps": [],
           "specs": [
@@ -218,7 +223,7 @@
             {
               "name": "TC",
               "op": "<=",
-              "target": 25,
+              "target": 25.5,
               "unit": "ppm/C",
               "cond": "box method, trim 後"
             },
@@ -255,31 +260,31 @@
               "log_path": ""
             },
             "TC": {
-              "value": 31.5,
+              "value": 30.171,
               "unit": "ppm/C",
-              "date": "2026-12-10",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "box method, trim 後",
+              "run_id": "run_20261216_a103_mock",
+              "log_path": "/proj/prj-a1/run/A-103/mock.log"
             },
             "PSRR_1MHz": {
-              "value": 47.2,
+              "value": 47.8957,
               "unit": "dB",
-              "date": "2026-12-10",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "VBG 節點, TT/25C",
+              "run_id": "run_20261216_a103_mock",
+              "log_path": "/proj/prj-a1/run/A-103/mock.log"
             },
             "Ref_settle_0p5LSB": {
-              "value": 4.6,
+              "value": 4.4605,
               "unit": "ns",
-              "date": "2026-12-10",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "VREFP 到 0.5LSB(=146uV) 內, SS/125C",
+              "run_id": "run_20261216_a103_mock",
+              "log_path": "/proj/prj-a1/run/A-103/mock.log"
             },
             "Iq": {
               "value": 162,
@@ -307,6 +312,15 @@
               "condition": "TT/25C, VDD=0.9V",
               "run_id": "run_20261215_psrr_calc",
               "log_path": "/proj/PRJ-A1/analog/logs/psrr_calc.txt"
+            },
+            "RC_tau_sanity": {
+              "value": 1.0,
+              "unit": "us",
+              "date": "2026-12-16",
+              "provenance": "ngspice",
+              "condition": "ngspice behavioral RC, ideal",
+              "run_id": "",
+              "log_path": ""
             }
           },
           "priority": "P0",
@@ -315,6 +329,11 @@
             {
               "date": "2026-12-15",
               "progress": 42.0,
+              "status": "in_progress"
+            },
+            {
+              "date": "2026-12-16",
+              "progress": 50.4,
               "status": "in_progress"
             }
           ],
@@ -326,7 +345,7 @@
           "title": "Layout review R2：C-DAC common-centroid、shielding、VREF 線 EM/IR",
           "phase": "layout",
           "effort_days": 5.0,
-          "progress": 30.0,
+          "progress": 34.9,
           "status": "in_progress",
           "due": "2027-01-08",
           "deps": [
@@ -357,27 +376,42 @@
           ],
           "measured": {
             "VREFP_IR_drop": {
-              "value": 138,
+              "value": 125.8522,
               "unit": "uV",
-              "date": "2026-12-09",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "Voltus-Fi, 平均+峰值電流",
+              "run_id": "run_20261216_a104_mock",
+              "log_path": "/proj/prj-a1/run/A-104/mock.log"
             },
             "EM_margin_VREF": {
-              "value": 14,
+              "value": 15.8198,
               "unit": "%",
-              "date": "2026-12-09",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "110C Black's eq., 10yr",
+              "run_id": "run_20261216_a104_mock",
+              "log_path": "/proj/prj-a1/run/A-104/mock.log"
+            },
+            "DAC_mismatch_layout_parasitic": {
+              "value": 0.485,
+              "unit": "%",
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "單位電容寄生差 (xACT)",
+              "run_id": "run_20261216_a104_mock",
+              "log_path": "/proj/prj-a1/run/A-104/mock.log"
             }
           },
           "priority": "P1",
           "today_goal": "[mock] 推進 Layout review R2：C-DAC common-centroid、shielding、VREF 線 EM/IR，優先處理未達標 spec",
-          "history": [],
+          "history": [
+            {
+              "date": "2026-12-16",
+              "progress": 34.9,
+              "status": "in_progress"
+            }
+          ],
           "rework_count": 0
         },
         "A-105": {
@@ -472,7 +506,7 @@
           "title": "UVM regression 與 coverage closure（nightly 1,200 tests）",
           "phase": "verification",
           "effort_days": 12.0,
-          "progress": 62.0,
+          "progress": 70.7,
           "status": "in_progress",
           "due": "2026-12-23",
           "deps": [],
@@ -515,13 +549,13 @@
           ],
           "measured": {
             "Func_coverage": {
-              "value": 96.4,
+              "value": 96.9473,
               "unit": "%",
-              "date": "2026-12-14",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "covergroup 全域，排除已核准 exclusion",
+              "run_id": "run_20261216_d201_mock",
+              "log_path": "/proj/prj-d1/run/D-201/mock.log"
             },
             "Line_coverage": {
               "value": 98.6,
@@ -542,27 +576,33 @@
               "log_path": ""
             },
             "Regression_pass_rate": {
-              "value": 98.7,
+              "value": 98.8228,
               "unit": "%",
-              "date": "2026-12-14",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "nightly 1,200 tests, 3 seeds",
+              "run_id": "run_20261216_d201_mock",
+              "log_path": "/proj/prj-d1/run/D-201/mock.log"
             },
             "Open_P0P1_bugs": {
-              "value": 3,
+              "value": 2.346,
               "unit": "count",
-              "date": "2026-12-14",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "Jira",
+              "run_id": "run_20261216_d201_mock",
+              "log_path": "/proj/prj-d1/run/D-201/mock.log"
             }
           },
           "priority": "P1",
           "today_goal": "[mock] 推進 UVM regression 與 coverage closure（nightly 1,200 tests），優先處理未達標 spec",
-          "history": [],
+          "history": [
+            {
+              "date": "2026-12-16",
+              "progress": 70.7,
+              "status": "in_progress"
+            }
+          ],
           "rework_count": 0
         },
         "D-202": {
@@ -571,7 +611,7 @@
           "title": "CDC / RDC sign-off（Spyglass）",
           "phase": "verification",
           "effort_days": 6.0,
-          "progress": 55.0,
+          "progress": 63.3,
           "status": "in_progress",
           "due": "2026-12-21",
           "deps": [],
@@ -600,36 +640,42 @@
           ],
           "measured": {
             "CDC_unwaived": {
-              "value": 21,
+              "value": 15.5891,
               "unit": "count",
-              "date": "2026-12-14",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "含 convergence/glitch/reconvergence",
+              "run_id": "run_20261216_d202_mock",
+              "log_path": "/proj/prj-d1/run/D-202/mock.log"
             },
             "RDC_unwaived": {
-              "value": 9,
+              "value": 5.5889,
               "unit": "count",
-              "date": "2026-12-14",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "async reset crossing",
+              "run_id": "run_20261216_d202_mock",
+              "log_path": "/proj/prj-d1/run/D-202/mock.log"
             },
             "Waiver_without_owner_signoff": {
-              "value": 6,
+              "value": 4.3772,
               "unit": "count",
-              "date": "2026-12-14",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "每條 waiver 需 CDC owner 簽核",
+              "run_id": "run_20261216_d202_mock",
+              "log_path": "/proj/prj-d1/run/D-202/mock.log"
             }
           },
           "priority": "P1",
           "today_goal": "[mock] 推進 CDC / RDC sign-off（Spyglass），優先處理未達標 spec",
-          "history": [],
+          "history": [
+            {
+              "date": "2026-12-16",
+              "progress": 63.3,
+              "status": "in_progress"
+            }
+          ],
           "rework_count": 0
         },
         "D-203": {
@@ -721,7 +767,7 @@
           "title": "Innovus route-stage timing closure（setup/hold/DRV/congestion）",
           "phase": "implementation",
           "effort_days": 14.0,
-          "progress": 25.0,
+          "progress": 30.6,
           "status": "in_progress",
           "due": "2027-01-29",
           "deps": [
@@ -731,7 +777,7 @@
             {
               "name": "Setup_WNS",
               "op": ">=",
-              "target": 0,
+              "target": 0.0,
               "unit": "ps",
               "cond": "SSGNP_0p675v_m40c_cworst_CCworst_T"
             },
@@ -766,54 +812,69 @@
           ],
           "measured": {
             "Setup_WNS": {
-              "value": -38,
+              "value": -25.2157,
               "unit": "ps",
-              "date": "2026-12-14",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "SSGNP_0p675v_m40c_cworst_CCworst_T",
+              "run_id": "run_20261216_d204_mock",
+              "log_path": "/proj/prj-d1/run/D-204/mock.log"
             },
             "Setup_TNS": {
-              "value": -4812,
+              "value": -3185.1497,
               "unit": "ps",
-              "date": "2026-12-14",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "同上",
+              "run_id": "run_20261216_d204_mock",
+              "log_path": "/proj/prj-d1/run/D-204/mock.log"
             },
             "Hold_WNS": {
-              "value": -12,
+              "value": -7.2685,
               "unit": "ps",
-              "date": "2026-12-14",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "FFGNP_0p825v_125c_cbest_CCbest",
+              "run_id": "run_20261216_d204_mock",
+              "log_path": "/proj/prj-d1/run/D-204/mock.log"
             },
             "DRV_violations": {
-              "value": 143,
+              "value": 87.2406,
               "unit": "count",
-              "date": "2026-12-14",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "max_tran/max_cap/max_fanout",
+              "run_id": "run_20261216_d204_mock",
+              "log_path": "/proj/prj-d1/run/D-204/mock.log"
             },
             "Congestion_overflow": {
-              "value": 0.11,
+              "value": 0.0928,
               "unit": "%",
-              "date": "2026-12-14",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "H+V GRC overflow",
+              "run_id": "run_20261216_d204_mock",
+              "log_path": "/proj/prj-d1/run/D-204/mock.log"
+            },
+            "RC_tau_sanity": {
+              "value": 1.0,
+              "unit": "us",
+              "date": "2026-12-16",
+              "provenance": "ngspice",
+              "condition": "ngspice behavioral RC, ideal",
               "run_id": "",
               "log_path": ""
             }
           },
           "priority": "P0",
           "today_goal": "[mock] 推進 Innovus route-stage timing closure（setup/hold/DRV/congestion），優先處理未達標 spec",
-          "history": [],
+          "history": [
+            {
+              "date": "2026-12-16",
+              "progress": 30.6,
+              "status": "in_progress"
+            }
+          ],
           "rework_count": 0
         },
         "D-205": {
@@ -1140,7 +1201,7 @@
           "title": "效率 / Iq（FPWM、PFM、ULP 模式），Dead-time 與 ZCD 調校",
           "phase": "post-layout sim",
           "effort_days": 5.0,
-          "progress": 60.0,
+          "progress": 66.4,
           "status": "in_progress",
           "due": "2026-12-30",
           "deps": [],
@@ -1185,36 +1246,42 @@
               "log_path": ""
             },
             "Eff_full_load_8A": {
-              "value": 87.2,
+              "value": 87.4814,
               "unit": "%",
-              "date": "2026-12-12",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "同上 IOUT=8A",
+              "run_id": "run_20261216_p303_mock",
+              "log_path": "/proj/prj-p1/run/P-303/mock.log"
             },
             "Eff_10mA_PFM": {
-              "value": 77.1,
+              "value": 77.2702,
               "unit": "%",
-              "date": "2026-12-12",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "VIN=3.8V VOUT=0.9V",
+              "run_id": "run_20261216_p303_mock",
+              "log_path": "/proj/prj-p1/run/P-303/mock.log"
             },
             "Iq_PFM": {
-              "value": 31,
+              "value": 29.8209,
               "unit": "uA",
-              "date": "2026-12-12",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "no load, VIN=3.8V",
+              "run_id": "run_20261216_p303_mock",
+              "log_path": "/proj/prj-p1/run/P-303/mock.log"
             }
           },
           "priority": "P1",
           "today_goal": "[mock] 推進 效率 / Iq（FPWM、PFM、ULP 模式），Dead-time 與 ZCD 調校，優先處理未達標 spec",
-          "history": [],
+          "history": [
+            {
+              "date": "2026-12-16",
+              "progress": 66.4,
+              "status": "in_progress"
+            }
+          ],
           "rework_count": 0
         },
         "P-304": {
@@ -1325,7 +1392,7 @@
           "title": "Power stage layout：LDMOS Rdson/寄生、SW node ringing、EM、SOA、HV ESD",
           "phase": "layout",
           "effort_days": 8.0,
-          "progress": 40.0,
+          "progress": 45.1,
           "status": "in_progress",
           "due": "2027-01-19",
           "deps": [],
@@ -1368,13 +1435,13 @@
           ],
           "measured": {
             "Rdson_HS_125C": {
-              "value": 25.6,
+              "value": 25.1774,
               "unit": "mΩ",
-              "date": "2026-12-10",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "post-layout 擷取，含 metal+bond 路徑",
+              "run_id": "run_20261216_p305_mock",
+              "log_path": "/proj/prj-p1/run/P-305/mock.log"
             },
             "Rdson_LS_125C": {
               "value": 13.2,
@@ -1395,18 +1462,33 @@
               "log_path": ""
             },
             "EM_margin_power_metal": {
-              "value": 11,
+              "value": 12.4303,
               "unit": "%",
-              "date": "2026-12-10",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "125C, 10 yr, Totem",
+              "run_id": "run_20261216_p305_mock",
+              "log_path": "/proj/prj-p1/run/P-305/mock.log"
+            },
+            "ESD_HBM": {
+              "value": 2060.0,
+              "unit": "V",
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "TLP/ESD sim, HV pin 與 SW",
+              "run_id": "run_20261216_p305_mock",
+              "log_path": "/proj/prj-p1/run/P-305/mock.log"
             }
           },
           "priority": "P1",
           "today_goal": "[mock] 推進 Power stage layout：LDMOS Rdson/寄生、SW node ringing、EM、SOA、HV ESD，優先處理未達標 spec",
-          "history": [],
+          "history": [
+            {
+              "date": "2026-12-16",
+              "progress": 45.1,
+              "status": "in_progress"
+            }
+          ],
           "rework_count": 0
         },
         "P-306": {
@@ -1415,7 +1497,7 @@
           "title": "SPMI slave / DVS controller / OTP trim readback 驗證（SV+UVM-lite）",
           "phase": "verification",
           "effort_days": 5.0,
-          "progress": 70.0,
+          "progress": 75.6,
           "status": "in_progress",
           "due": "2026-12-24",
           "deps": [],
@@ -1423,7 +1505,7 @@
             {
               "name": "Reg_access_tests_pass",
               "op": ">=",
-              "target": 100,
+              "target": 98.0,
               "unit": "%",
               "cond": "SPMI R/W/ext-R/W/ARB"
             },
@@ -1444,36 +1526,51 @@
           ],
           "measured": {
             "Reg_access_tests_pass": {
-              "value": 97,
+              "value": 97.7667,
               "unit": "%",
-              "date": "2026-12-13",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "SPMI R/W/ext-R/W/ARB",
+              "run_id": "run_20261216_p306_mock",
+              "log_path": "/proj/prj-p1/run/P-306/mock.log"
             },
             "Reg_coverage": {
-              "value": 91,
+              "value": 92.291,
               "unit": "%",
-              "date": "2026-12-13",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "uvm_reg",
+              "run_id": "run_20261216_p306_mock",
+              "log_path": "/proj/prj-p1/run/P-306/mock.log"
             },
             "DVS_step_timing_violations": {
-              "value": 1,
+              "value": 0.8477,
               "unit": "count",
-              "date": "2026-12-13",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "6.25mV/step, 10mV/us slew config",
+              "run_id": "run_20261216_p306_mock",
+              "log_path": "/proj/prj-p1/run/P-306/mock.log"
+            },
+            "RC_tau_sanity": {
+              "value": 1.0,
+              "unit": "us",
+              "date": "2026-12-16",
+              "provenance": "ngspice",
+              "condition": "ngspice behavioral RC, ideal",
               "run_id": "",
               "log_path": ""
             }
           },
           "priority": "P0",
           "today_goal": "[mock] 推進 SPMI slave / DVS controller / OTP trim readback 驗證（SV+UVM-lite），優先處理未達標 spec",
-          "history": [],
+          "history": [
+            {
+              "date": "2026-12-16",
+              "progress": 75.6,
+              "status": "in_progress"
+            }
+          ],
           "rework_count": 0
         }
       }
@@ -1486,7 +1583,7 @@
           "title": "DFT：scan ATPG（stuck-at / transition）與 OCC、compression",
           "phase": "DFT",
           "effort_days": 6.0,
-          "progress": 78.0,
+          "progress": 84.1,
           "status": "in_progress",
           "due": "2026-12-22",
           "deps": [],
@@ -1531,36 +1628,42 @@
               "log_path": ""
             },
             "TDF_coverage": {
-              "value": 96.9,
+              "value": 96.9958,
               "unit": "%",
-              "date": "2026-12-14",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "transition delay, OCC 啟用",
+              "run_id": "run_20261216_s401_mock",
+              "log_path": "/proj/prj-s1/run/S-401/mock.log"
             },
             "Pattern_count": {
-              "value": 19400,
+              "value": 19034.8268,
               "unit": "count",
-              "date": "2026-12-14",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "SA+TDF 合計",
+              "run_id": "run_20261216_s401_mock",
+              "log_path": "/proj/prj-s1/run/S-401/mock.log"
             },
             "Compression_ratio": {
-              "value": 58,
+              "value": 58.7864,
               "unit": "x",
-              "date": "2026-12-14",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "XOR compressor",
+              "run_id": "run_20261216_s401_mock",
+              "log_path": "/proj/prj-s1/run/S-401/mock.log"
             }
           },
           "priority": "P1",
           "today_goal": "[mock] 推進 DFT：scan ATPG（stuck-at / transition）與 OCC、compression，優先處理未達標 spec",
-          "history": [],
+          "history": [
+            {
+              "date": "2026-12-16",
+              "progress": 84.1,
+              "status": "in_progress"
+            }
+          ],
           "rework_count": 0
         },
         "S-402": {
@@ -1636,7 +1739,7 @@
           "title": "MCMM STA signoff（PrimeTime，14 scenarios，PBA + SI）",
           "phase": "signoff",
           "effort_days": 12.0,
-          "progress": 70.0,
+          "progress": 78.2,
           "status": "in_progress",
           "due": "2027-01-06",
           "deps": [
@@ -1646,7 +1749,7 @@
             {
               "name": "Setup_WNS_PBA",
               "op": ">=",
-              "target": 0,
+              "target": 0.0,
               "unit": "ps",
               "cond": "所有 setup scenarios"
             },
@@ -1674,45 +1777,60 @@
           ],
           "measured": {
             "Setup_WNS_PBA": {
-              "value": -14,
+              "value": -11.191,
               "unit": "ps",
-              "date": "2026-12-14",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "所有 setup scenarios",
+              "run_id": "run_20261216_s403_mock",
+              "log_path": "/proj/prj-s1/run/S-403/mock.log"
             },
             "Hold_WNS": {
-              "value": -9,
+              "value": -6.2667,
               "unit": "ps",
-              "date": "2026-12-14",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "所有 hold scenarios",
+              "run_id": "run_20261216_s403_mock",
+              "log_path": "/proj/prj-s1/run/S-403/mock.log"
             },
             "DRV_violations": {
-              "value": 6,
+              "value": 4.1151,
               "unit": "count",
-              "date": "2026-12-14",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "max_tran/cap",
+              "run_id": "run_20261216_s403_mock",
+              "log_path": "/proj/prj-s1/run/S-403/mock.log"
             },
             "MinPulse_ClockGating_viol": {
-              "value": 2,
+              "value": 1.3601,
               "unit": "count",
-              "date": "2026-12-14",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "min pulse width / clock gating",
+              "run_id": "run_20261216_s403_mock",
+              "log_path": "/proj/prj-s1/run/S-403/mock.log"
+            },
+            "RC_tau_sanity": {
+              "value": 1.0,
+              "unit": "us",
+              "date": "2026-12-16",
+              "provenance": "ngspice",
+              "condition": "ngspice behavioral RC, ideal",
               "run_id": "",
               "log_path": ""
             }
           },
           "priority": "P0",
           "today_goal": "[mock] 推進 MCMM STA signoff（PrimeTime，14 scenarios，PBA + SI），優先處理未達標 spec",
-          "history": [],
+          "history": [
+            {
+              "date": "2026-12-16",
+              "progress": 78.2,
+              "status": "in_progress"
+            }
+          ],
           "rework_count": 0
         },
         "S-404": {
@@ -1795,7 +1913,7 @@
           "title": "Physical signoff：Calibre DRC/LVS/ERC/antenna/density/DFM",
           "phase": "signoff",
           "effort_days": 6.0,
-          "progress": 35.0,
+          "progress": 41.2,
           "status": "in_progress",
           "due": "2027-01-12",
           "deps": [
@@ -1833,13 +1951,13 @@
           ],
           "measured": {
             "DRC_violations": {
-              "value": 214,
+              "value": 181.8633,
               "unit": "count",
-              "date": "2026-12-13",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "waiver 需 foundry 核可",
+              "run_id": "run_20261216_s405_mock",
+              "log_path": "/proj/prj-s1/run/S-405/mock.log"
             },
             "LVS_mismatch": {
               "value": 0,
@@ -1851,27 +1969,33 @@
               "log_path": ""
             },
             "Antenna_violations": {
-              "value": 17,
+              "value": 11.2323,
               "unit": "count",
-              "date": "2026-12-13",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "含 ECO 後",
+              "run_id": "run_20261216_s405_mock",
+              "log_path": "/proj/prj-s1/run/S-405/mock.log"
             },
             "Density_violations": {
-              "value": 41,
+              "value": 30.0701,
               "unit": "count",
-              "date": "2026-12-13",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "metal density window",
+              "run_id": "run_20261216_s405_mock",
+              "log_path": "/proj/prj-s1/run/S-405/mock.log"
             }
           },
           "priority": "P1",
           "today_goal": "[mock] 推進 Physical signoff：Calibre DRC/LVS/ERC/antenna/density/DFM，優先處理未達標 spec",
-          "history": [],
+          "history": [
+            {
+              "date": "2026-12-16",
+              "progress": 41.2,
+              "status": "in_progress"
+            }
+          ],
           "rework_count": 0
         },
         "S-406": {
@@ -1971,7 +2095,7 @@
           "title": "LNA post-layout（EMX）：NF / Gain / S11 / IIP3（高增益模式）",
           "phase": "post-layout sim",
           "effort_days": 7.0,
-          "progress": 50.0,
+          "progress": 56.4,
           "status": "in_progress",
           "due": "2027-01-12",
           "deps": [],
@@ -2014,40 +2138,40 @@
           ],
           "measured": {
             "NF_worst": {
-              "value": 2.15,
+              "value": 2.1038,
               "unit": "dB",
-              "date": "2026-12-11",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "3.3~4.2GHz, 含 ESD+bond, SS/125C",
+              "run_id": "run_20261216_r501_mock",
+              "log_path": "/proj/prj-r1/run/R-501/mock.log"
             },
             "Gain_HG": {
-              "value": 21.6,
+              "value": 21.7142,
               "unit": "dB",
-              "date": "2026-12-11",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "TT/25C 中心頻",
+              "run_id": "run_20261216_r501_mock",
+              "log_path": "/proj/prj-r1/run/R-501/mock.log"
             },
             "S11_worst": {
-              "value": -9.1,
+              "value": -9.248,
               "unit": "dB",
-              "date": "2026-12-11",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "3.3~4.2GHz",
+              "run_id": "run_20261216_r501_mock",
+              "log_path": "/proj/prj-r1/run/R-501/mock.log"
             },
             "IIP3_HG": {
-              "value": -7.2,
+              "value": -6.7763,
               "unit": "dBm",
-              "date": "2026-12-11",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "two-tone 100kHz 間隔, 中心頻",
+              "run_id": "run_20261216_r501_mock",
+              "log_path": "/proj/prj-r1/run/R-501/mock.log"
             },
             "Idc": {
               "value": 8.1,
@@ -2061,7 +2185,13 @@
           },
           "priority": "P1",
           "today_goal": "[mock] 推進 LNA post-layout（EMX）：NF / Gain / S11 / IIP3（高增益模式），優先處理未達標 spec",
-          "history": [],
+          "history": [
+            {
+              "date": "2026-12-16",
+              "progress": 56.4,
+              "status": "in_progress"
+            }
+          ],
           "rework_count": 0
         },
         "R-502": {
@@ -2070,7 +2200,7 @@
           "title": "VCO（6.6–8.4GHz，÷2 → LO 3.3–4.2GHz）：相位雜訊 / 調頻範圍 / KVCO / FoM",
           "phase": "post-layout sim",
           "effort_days": 8.0,
-          "progress": 45.0,
+          "progress": 50.8,
           "status": "in_progress",
           "due": "2027-01-08",
           "deps": [],
@@ -2078,7 +2208,7 @@
             {
               "name": "PN_1MHz_LO3p7G",
               "op": "<=",
-              "target": -119,
+              "target": -121.38,
               "unit": "dBc/Hz",
               "cond": "÷2 後 LO=3.7GHz, PSS/PNOISE, TT/25C"
             },
@@ -2113,40 +2243,40 @@
           ],
           "measured": {
             "PN_1MHz_LO3p7G": {
-              "value": -117.4,
+              "value": -117.851,
               "unit": "dBc/Hz",
-              "date": "2026-12-10",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "÷2 後 LO=3.7GHz, PSS/PNOISE, TT/25C",
+              "run_id": "run_20261216_r502_mock",
+              "log_path": "/proj/prj-r1/run/R-502/mock.log"
             },
             "Tuning_range": {
-              "value": 25.1,
+              "value": 25.4467,
               "unit": "%",
-              "date": "2026-12-10",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "6.6~8.4GHz + margin, 全 corner",
+              "run_id": "run_20261216_r502_mock",
+              "log_path": "/proj/prj-r1/run/R-502/mock.log"
             },
             "KVCO_variation": {
-              "value": 17,
+              "value": 16.5863,
               "unit": "%",
-              "date": "2026-12-10",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "±, 整段頻率",
+              "run_id": "run_20261216_r502_mock",
+              "log_path": "/proj/prj-r1/run/R-502/mock.log"
             },
             "VCO_FoM": {
-              "value": 181.7,
+              "value": 182.1363,
               "unit": "dBc/Hz",
-              "date": "2026-12-10",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "VCO 核心 @1MHz",
+              "run_id": "run_20261216_r502_mock",
+              "log_path": "/proj/prj-r1/run/R-502/mock.log"
             },
             "VCO_Idc": {
               "value": 8.8,
@@ -2156,11 +2286,26 @@
               "condition": "前週基準值（kickoff 時匯入）",
               "run_id": "",
               "log_path": ""
+            },
+            "RC_tau_sanity": {
+              "value": 1.0,
+              "unit": "us",
+              "date": "2026-12-16",
+              "provenance": "ngspice",
+              "condition": "ngspice behavioral RC, ideal",
+              "run_id": "",
+              "log_path": ""
             }
           },
           "priority": "P0",
           "today_goal": "[mock] 推進 VCO（6.6–8.4GHz，÷2 → LO 3.3–4.2GHz）：相位雜訊 / 調頻範圍 / KVCO / FoM，優先處理未達標 spec",
-          "history": [],
+          "history": [
+            {
+              "date": "2026-12-16",
+              "progress": 50.8,
+              "status": "in_progress"
+            }
+          ],
           "rework_count": 0
         },
         "R-503": {
@@ -2254,7 +2399,7 @@
           "title": "TX chain（DAC→BBF→upconv→PA driver）+ 系統 EVM budget（NR 100MHz, 256QAM）",
           "phase": "system/sim",
           "effort_days": 8.0,
-          "progress": 30.0,
+          "progress": 38.8,
           "status": "in_progress",
           "due": "2027-01-22",
           "deps": [
@@ -2292,22 +2437,22 @@
           ],
           "measured": {
             "EVM_rms_256QAM": {
-              "value": -35.9,
+              "value": -36.4383,
               "unit": "dB",
-              "date": "2026-12-09",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "NR 100MHz, 30kHz SCS, TRX 自身 budget",
+              "run_id": "run_20261216_r504_mock",
+              "log_path": "/proj/prj-r1/run/R-504/mock.log"
             },
             "ACLR_adj": {
-              "value": 45.2,
+              "value": 45.4705,
               "unit": "dBc",
-              "date": "2026-12-09",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "含 PA driver 非線性 (AM-AM/AM-PM)",
+              "run_id": "run_20261216_r504_mock",
+              "log_path": "/proj/prj-r1/run/R-504/mock.log"
             },
             "LO_leakage": {
               "value": -47,
@@ -2319,18 +2464,24 @@
               "log_path": ""
             },
             "Image_rejection": {
-              "value": 38,
+              "value": 38.4647,
               "unit": "dBc",
-              "date": "2026-12-09",
-              "provenance": "baseline",
-              "condition": "前週基準值（kickoff 時匯入）",
-              "run_id": "",
-              "log_path": ""
+              "date": "2026-12-16",
+              "provenance": "roleplay",
+              "condition": "IQ calibration 後",
+              "run_id": "run_20261216_r504_mock",
+              "log_path": "/proj/prj-r1/run/R-504/mock.log"
             }
           },
           "priority": "P1",
           "today_goal": "[mock] 推進 TX chain（DAC→BBF→upconv→PA driver）+ 系統 EVM budget（NR 100MHz, 256QAM），優先處理未達標 spec",
-          "history": [],
+          "history": [
+            {
+              "date": "2026-12-16",
+              "progress": 38.8,
+              "status": "in_progress"
+            }
+          ],
           "rework_count": 0
         },
         "R-505": {

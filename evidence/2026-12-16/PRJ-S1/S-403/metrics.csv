@@ -1,0 +1,6 @@
+name,value,unit,condition,provenance,run_id,log_path
+Setup_WNS_PBA,-11.191,ps,所有 setup scenarios,roleplay,run_20261216_s403_mock,/proj/prj-s1/run/S-403/mock.log
+Hold_WNS,-6.2667,ps,所有 hold scenarios,roleplay,run_20261216_s403_mock,/proj/prj-s1/run/S-403/mock.log
+DRV_violations,4.1151,count,max_tran/cap,roleplay,run_20261216_s403_mock,/proj/prj-s1/run/S-403/mock.log
+MinPulse_ClockGating_viol,1.3601,count,min pulse width / clock gating,roleplay,run_20261216_s403_mock,/proj/prj-s1/run/S-403/mock.log
+RC_tau_sanity,1.0,us,"ngspice behavioral RC, ideal",ngspice,,

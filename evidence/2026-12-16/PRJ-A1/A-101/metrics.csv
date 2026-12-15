@@ -1,0 +1,3 @@
+name,value,unit,condition,provenance,run_id,log_path
+SNDR,65.1733,dB,"fin=49.9MHz fs=100MS/s, TT/25C, post-layout RCC",roleplay,run_20261216_a101_mock,/proj/prj-a1/run/A-101/mock.log
+ENOB,10.4922,bit,同上,roleplay,run_20261216_a101_mock,/proj/prj-a1/run/A-101/mock.log

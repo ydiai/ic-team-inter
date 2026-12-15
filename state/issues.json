@@ -13,6 +13,84 @@
       "notes": [
         "2026-12-15 assign: Assign to layout team lead to coordinate with foundry PDK contact; target acquisition by 2026-12-28."
       ]
+    },
+    {
+      "id": "I-A1-02",
+      "title": "[mock] license 排隊",
+      "impact": "跑 corner 延後",
+      "needs_from": "CAD",
+      "workaround": "",
+      "needed_by": "明天",
+      "status": "escalated",
+      "opened": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "notes": [
+        "2026-12-16 escalate: [mock]"
+      ]
+    }
+  ],
+  "PRJ-D1": [
+    {
+      "id": "I-D1-01",
+      "title": "[mock] license 排隊",
+      "impact": "跑 corner 延後",
+      "needs_from": "CAD",
+      "workaround": "",
+      "needed_by": "明天",
+      "status": "escalated",
+      "opened": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "notes": [
+        "2026-12-16 escalate: [mock]"
+      ]
+    }
+  ],
+  "PRJ-P1": [
+    {
+      "id": "I-P1-01",
+      "title": "[mock] license 排隊",
+      "impact": "跑 corner 延後",
+      "needs_from": "CAD",
+      "workaround": "",
+      "needed_by": "明天",
+      "status": "escalated",
+      "opened": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "notes": [
+        "2026-12-16 escalate: [mock]"
+      ]
+    }
+  ],
+  "PRJ-R1": [
+    {
+      "id": "I-R1-01",
+      "title": "[mock] license 排隊",
+      "impact": "跑 corner 延後",
+      "needs_from": "CAD",
+      "workaround": "",
+      "needed_by": "明天",
+      "status": "escalated",
+      "opened": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "notes": [
+        "2026-12-16 escalate: [mock]"
+      ]
+    }
+  ],
+  "PRJ-S1": [
+    {
+      "id": "I-S1-01",
+      "title": "[mock] license 排隊",
+      "impact": "跑 corner 延後",
+      "needs_from": "CAD",
+      "workaround": "",
+      "needed_by": "明天",
+      "status": "escalated",
+      "opened": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "notes": [
+        "2026-12-16 escalate: [mock]"
+      ]
     }
   ]
 }

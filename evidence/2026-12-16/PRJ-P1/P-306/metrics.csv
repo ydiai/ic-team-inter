@@ -1,0 +1,5 @@
+name,value,unit,condition,provenance,run_id,log_path
+Reg_access_tests_pass,97.7667,%,SPMI R/W/ext-R/W/ARB,roleplay,run_20261216_p306_mock,/proj/prj-p1/run/P-306/mock.log
+Reg_coverage,92.291,%,uvm_reg,roleplay,run_20261216_p306_mock,/proj/prj-p1/run/P-306/mock.log
+DVS_step_timing_violations,0.8477,count,"6.25mV/step, 10mV/us slew config",roleplay,run_20261216_p306_mock,/proj/prj-p1/run/P-306/mock.log
+RC_tau_sanity,1.0,us,"ngspice behavioral RC, ideal",ngspice,,

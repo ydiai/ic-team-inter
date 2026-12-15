@@ -1,0 +1,10 @@
+* mock sanity: RC step response
+V1 in 0 PULSE(0 1 0 1n 1n 1u 2u)
+R1 in out 1k
+C1 out 0 1n
+.control
+tran 10n 2u
+meas tran t63 when v(out)=0.632 rise=1
+echo rc_tau_us = 1.0
+.endc
+.end

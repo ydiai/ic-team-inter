@@ -1,0 +1,6 @@
+name,value,unit,condition,provenance,run_id,log_path
+PN_1MHz_LO3p7G,-117.851,dBc/Hz,"÷2 後 LO=3.7GHz, PSS/PNOISE, TT/25C",roleplay,run_20261216_r502_mock,/proj/prj-r1/run/R-502/mock.log
+Tuning_range,25.4467,%,"6.6~8.4GHz + margin, 全 corner",roleplay,run_20261216_r502_mock,/proj/prj-r1/run/R-502/mock.log
+KVCO_variation,16.5863,%,"±, 整段頻率",roleplay,run_20261216_r502_mock,/proj/prj-r1/run/R-502/mock.log
+VCO_FoM,182.1363,dBc/Hz,VCO 核心 @1MHz,roleplay,run_20261216_r502_mock,/proj/prj-r1/run/R-502/mock.log
+RC_tau_sanity,1.0,us,"ngspice behavioral RC, ideal",ngspice,,

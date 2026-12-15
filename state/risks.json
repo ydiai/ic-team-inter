@@ -10,18 +10,29 @@
       "title": "Bandgap TC >25 ppm at -40C",
       "updated": "2026-12-15",
       "opened": "2026-12-15"
+    },
+    {
+      "id": "R-A1-01",
+      "title": "[mock] 排程餘裕不足",
+      "probability": "M",
+      "impact": "H",
+      "mitigation": "[mock] 加人力",
+      "owner": "張志豪 (Kevin Chang)",
+      "status": "open",
+      "updated": "2026-12-16",
+      "opened": "2026-12-16"
     }
   ],
   "PRJ-D1": [
     {
       "id": "R-D1-01",
       "impact": "H",
-      "mitigation": "Enforce daily reporting compliance; if repeat, re‑allocate resources from layout team to assist timing closure.",
-      "owner": "Jason Lin",
+      "mitigation": "[mock] 加人力",
+      "owner": "吳宜庭 (Ting Wu)",
       "probability": "M",
       "status": "open",
-      "title": "Missing daily reports causing schedule blind spot",
-      "updated": "2026-12-15",
+      "title": "[mock] 排程餘裕不足",
+      "updated": "2026-12-16",
       "opened": "2026-12-15"
     }
   ],
@@ -36,6 +47,17 @@
       "title": "Post-layout loop verification delay due to missing simulation data",
       "updated": "2026-12-15",
       "opened": "2026-12-15"
+    },
+    {
+      "id": "R-P1-01",
+      "title": "[mock] 排程餘裕不足",
+      "probability": "M",
+      "impact": "H",
+      "mitigation": "[mock] 加人力",
+      "owner": "陳冠宇 (Eric Chen)",
+      "status": "open",
+      "updated": "2026-12-16",
+      "opened": "2026-12-16"
     }
   ],
   "PRJ-S1": [
@@ -49,6 +71,17 @@
       "title": "Missing daily report causing schedule uncertainty",
       "updated": "2026-12-15",
       "opened": "2026-12-15"
+    },
+    {
+      "id": "R-S1-01",
+      "title": "[mock] 排程餘裕不足",
+      "probability": "M",
+      "impact": "H",
+      "mitigation": "[mock] 加人力",
+      "owner": "黃柏翰 (Brian Huang)",
+      "status": "open",
+      "updated": "2026-12-16",
+      "opened": "2026-12-16"
     }
   ],
   "PRJ-R1": [
@@ -62,6 +95,17 @@
       "title": "Missing daily report may delay post‑layout signoff",
       "updated": "2026-12-15",
       "opened": "2026-12-15"
+    },
+    {
+      "id": "R-R1-01",
+      "title": "[mock] 排程餘裕不足",
+      "probability": "M",
+      "impact": "H",
+      "mitigation": "[mock] 加人力",
+      "owner": "劉雅婷 (Tina Liu)",
+      "status": "open",
+      "updated": "2026-12-16",
+      "opened": "2026-12-16"
     }
   ]
 }

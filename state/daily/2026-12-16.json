@@ -482,31 +482,2012 @@
     ]
   },
   "assignment_notes": [],
-  "usage_manager_assign": {
+  "evidence": {
+    "PRJ-A1": [
+      "evidence/2026-12-16/PRJ-A1/A-103/metrics.csv",
+      "evidence/2026-12-16/PRJ-A1/A-103/A-103_notes.txt",
+      "evidence/2026-12-16/PRJ-A1/A-101/metrics.csv",
+      "evidence/2026-12-16/PRJ-A1/A-101/A-101_notes.txt",
+      "evidence/2026-12-16/PRJ-A1/A-104/metrics.csv",
+      "evidence/2026-12-16/PRJ-A1/A-104/A-104_notes.txt",
+      "evidence/2026-12-16/PRJ-A1/tool1_run_ngspice.cir",
+      "evidence/2026-12-16/PRJ-A1/tool1_run_ngspice.out.txt",
+      "evidence/2026-12-16/PRJ-A1/tool2_python_calc.py",
+      "evidence/2026-12-16/PRJ-A1/tool2_python_calc.out.txt"
+    ],
+    "PRJ-D1": [
+      "evidence/2026-12-16/PRJ-D1/D-204/metrics.csv",
+      "evidence/2026-12-16/PRJ-D1/D-204/D-204_notes.txt",
+      "evidence/2026-12-16/PRJ-D1/D-202/metrics.csv",
+      "evidence/2026-12-16/PRJ-D1/D-202/D-202_notes.txt",
+      "evidence/2026-12-16/PRJ-D1/D-201/metrics.csv",
+      "evidence/2026-12-16/PRJ-D1/D-201/D-201_notes.txt",
+      "evidence/2026-12-16/PRJ-D1/tool1_run_ngspice.cir",
+      "evidence/2026-12-16/PRJ-D1/tool1_run_ngspice.out.txt",
+      "evidence/2026-12-16/PRJ-D1/tool2_python_calc.py",
+      "evidence/2026-12-16/PRJ-D1/tool2_python_calc.out.txt"
+    ],
+    "PRJ-P1": [
+      "evidence/2026-12-16/PRJ-P1/P-306/metrics.csv",
+      "evidence/2026-12-16/PRJ-P1/P-306/P-306_notes.txt",
+      "evidence/2026-12-16/PRJ-P1/P-303/metrics.csv",
+      "evidence/2026-12-16/PRJ-P1/P-303/P-303_notes.txt",
+      "evidence/2026-12-16/PRJ-P1/P-305/metrics.csv",
+      "evidence/2026-12-16/PRJ-P1/P-305/P-305_notes.txt",
+      "evidence/2026-12-16/PRJ-P1/tool1_run_ngspice.cir",
+      "evidence/2026-12-16/PRJ-P1/tool1_run_ngspice.out.txt",
+      "evidence/2026-12-16/PRJ-P1/tool2_python_calc.py",
+      "evidence/2026-12-16/PRJ-P1/tool2_python_calc.out.txt"
+    ],
+    "PRJ-R1": [
+      "evidence/2026-12-16/PRJ-R1/R-502/metrics.csv",
+      "evidence/2026-12-16/PRJ-R1/R-502/R-502_notes.txt",
+      "evidence/2026-12-16/PRJ-R1/R-501/metrics.csv",
+      "evidence/2026-12-16/PRJ-R1/R-501/R-501_notes.txt",
+      "evidence/2026-12-16/PRJ-R1/R-504/metrics.csv",
+      "evidence/2026-12-16/PRJ-R1/R-504/R-504_notes.txt",
+      "evidence/2026-12-16/PRJ-R1/tool1_run_ngspice.cir",
+      "evidence/2026-12-16/PRJ-R1/tool1_run_ngspice.out.txt",
+      "evidence/2026-12-16/PRJ-R1/tool2_python_calc.py",
+      "evidence/2026-12-16/PRJ-R1/tool2_python_calc.out.txt"
+    ],
+    "PRJ-S1": [
+      "evidence/2026-12-16/PRJ-S1/S-403/metrics.csv",
+      "evidence/2026-12-16/PRJ-S1/S-403/S-403_notes.txt",
+      "evidence/2026-12-16/PRJ-S1/S-401/metrics.csv",
+      "evidence/2026-12-16/PRJ-S1/S-401/S-401_notes.txt",
+      "evidence/2026-12-16/PRJ-S1/S-405/metrics.csv",
+      "evidence/2026-12-16/PRJ-S1/S-405/S-405_notes.txt",
+      "evidence/2026-12-16/PRJ-S1/tool1_run_ngspice.cir",
+      "evidence/2026-12-16/PRJ-S1/tool1_run_ngspice.out.txt",
+      "evidence/2026-12-16/PRJ-S1/tool2_python_calc.py",
+      "evidence/2026-12-16/PRJ-S1/tool2_python_calc.out.txt"
+    ]
+  },
+  "engineer_reports": {
     "PRJ-A1": {
-      "input": 0,
-      "output": 0,
-      "cache_read": 0
+      "project_id": "PRJ-A1",
+      "engineer_id": "eng_analog",
+      "summary": "[mock] 今日完成情況：依主管派工推進；詳見各 task。",
+      "hours": {
+        "design": 4,
+        "sim_wait": 2,
+        "debug": 2,
+        "meeting": 1,
+        "doc": 1
+      },
+      "task_updates": [
+        {
+          "task_id": "A-103",
+          "progress_after": 50.4,
+          "status": "in_progress",
+          "work_log": [
+            {
+              "time": "09:30",
+              "tool": "LSF",
+              "action": "[mock] 提交 job",
+              "detail": "bsub -q normal -n 8 ..."
+            }
+          ],
+          "findings": [
+            "[mock] 逐步逼近 spec"
+          ],
+          "metrics": [
+            {
+              "name": "TC",
+              "value": 30.171,
+              "unit": "ppm/C",
+              "condition": "box method, trim 後",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_a103_mock",
+              "log_path": "/proj/prj-a1/run/A-103/mock.log"
+            },
+            {
+              "name": "PSRR_1MHz",
+              "value": 47.8957,
+              "unit": "dB",
+              "condition": "VBG 節點, TT/25C",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_a103_mock",
+              "log_path": "/proj/prj-a1/run/A-103/mock.log"
+            },
+            {
+              "name": "Ref_settle_0p5LSB",
+              "value": 4.4605,
+              "unit": "ns",
+              "condition": "VREFP 到 0.5LSB(=146uV) 內, SS/125C",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_a103_mock",
+              "log_path": "/proj/prj-a1/run/A-103/mock.log"
+            },
+            {
+              "name": "RC_tau_sanity",
+              "value": 1.0,
+              "unit": "us",
+              "condition": "ngspice behavioral RC, ideal",
+              "provenance": "ngspice"
+            }
+          ],
+          "artifacts": [
+            {
+              "filename": "A-103_notes.txt",
+              "language": "text",
+              "content": "[mock] artifact"
+            }
+          ]
+        },
+        {
+          "task_id": "A-101",
+          "progress_after": 60.9,
+          "status": "in_progress",
+          "work_log": [
+            {
+              "time": "09:30",
+              "tool": "LSF",
+              "action": "[mock] 提交 job",
+              "detail": "bsub -q normal -n 8 ..."
+            }
+          ],
+          "findings": [
+            "[mock] 逐步逼近 spec"
+          ],
+          "metrics": [
+            {
+              "name": "SNDR",
+              "value": 65.1733,
+              "unit": "dB",
+              "condition": "fin=49.9MHz fs=100MS/s, TT/25C, post-layout RCC",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_a101_mock",
+              "log_path": "/proj/prj-a1/run/A-101/mock.log"
+            },
+            {
+              "name": "ENOB",
+              "value": 10.4922,
+              "unit": "bit",
+              "condition": "同上",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_a101_mock",
+              "log_path": "/proj/prj-a1/run/A-101/mock.log"
+            }
+          ],
+          "artifacts": [
+            {
+              "filename": "A-101_notes.txt",
+              "language": "text",
+              "content": "[mock] artifact"
+            }
+          ]
+        },
+        {
+          "task_id": "A-104",
+          "progress_after": 34.9,
+          "status": "in_progress",
+          "work_log": [
+            {
+              "time": "09:30",
+              "tool": "LSF",
+              "action": "[mock] 提交 job",
+              "detail": "bsub -q normal -n 8 ..."
+            }
+          ],
+          "findings": [
+            "[mock] 逐步逼近 spec"
+          ],
+          "metrics": [
+            {
+              "name": "VREFP_IR_drop",
+              "value": 125.8522,
+              "unit": "uV",
+              "condition": "Voltus-Fi, 平均+峰值電流",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_a104_mock",
+              "log_path": "/proj/prj-a1/run/A-104/mock.log"
+            },
+            {
+              "name": "EM_margin_VREF",
+              "value": 15.8198,
+              "unit": "%",
+              "condition": "110C Black's eq., 10yr",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_a104_mock",
+              "log_path": "/proj/prj-a1/run/A-104/mock.log"
+            },
+            {
+              "name": "DAC_mismatch_layout_parasitic",
+              "value": 0.485,
+              "unit": "%",
+              "condition": "單位電容寄生差 (xACT)",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_a104_mock",
+              "log_path": "/proj/prj-a1/run/A-104/mock.log"
+            }
+          ],
+          "artifacts": [
+            {
+              "filename": "A-104_notes.txt",
+              "language": "text",
+              "content": "[mock] artifact"
+            }
+          ]
+        }
+      ],
+      "blockers": [
+        {
+          "title": "[mock] license 排隊",
+          "impact": "跑 corner 延後",
+          "needs_from": "CAD",
+          "needed_by": "明天",
+          "issue_id": "I-A1-02"
+        }
+      ],
+      "change_requests": [
+        {
+          "type": "spec_change",
+          "task_id": "A-103",
+          "title": "[mock] 放寬 TC",
+          "justification": "[mock] trade-off",
+          "impact": "[mock]",
+          "spec_change": {
+            "name": "TC",
+            "op": "<=",
+            "target": 25.5,
+            "unit": "ppm/C"
+          },
+          "cr_id": "CR-20261216-A1-1",
+          "status": "approve",
+          "decision_reason": "[mock]"
+        }
+      ],
+      "tomorrow_plan": [
+        {
+          "task_id": "A-103",
+          "plan": "[mock]"
+        }
+      ],
+      "eta_confidence": [
+        {
+          "task_id": "A-103",
+          "confidence_pct": 70,
+          "comment": "[mock]"
+        },
+        {
+          "task_id": "A-101",
+          "confidence_pct": 70,
+          "comment": "[mock]"
+        },
+        {
+          "task_id": "A-104",
+          "confidence_pct": 70,
+          "comment": "[mock]"
+        }
+      ]
     },
     "PRJ-D1": {
-      "input": 0,
-      "output": 0,
-      "cache_read": 0
+      "project_id": "PRJ-D1",
+      "engineer_id": "eng_digital",
+      "summary": "[mock] 今日完成情況：依主管派工推進；詳見各 task。",
+      "hours": {
+        "design": 4,
+        "sim_wait": 2,
+        "debug": 2,
+        "meeting": 1,
+        "doc": 1
+      },
+      "task_updates": [
+        {
+          "task_id": "D-204",
+          "progress_after": 30.6,
+          "status": "in_progress",
+          "work_log": [
+            {
+              "time": "09:30",
+              "tool": "LSF",
+              "action": "[mock] 提交 job",
+              "detail": "bsub -q normal -n 8 ..."
+            }
+          ],
+          "findings": [
+            "[mock] 逐步逼近 spec"
+          ],
+          "metrics": [
+            {
+              "name": "Setup_WNS",
+              "value": -25.2157,
+              "unit": "ps",
+              "condition": "SSGNP_0p675v_m40c_cworst_CCworst_T",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_d204_mock",
+              "log_path": "/proj/prj-d1/run/D-204/mock.log"
+            },
+            {
+              "name": "Setup_TNS",
+              "value": -3185.1497,
+              "unit": "ps",
+              "condition": "同上",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_d204_mock",
+              "log_path": "/proj/prj-d1/run/D-204/mock.log"
+            },
+            {
+              "name": "Hold_WNS",
+              "value": -7.2685,
+              "unit": "ps",
+              "condition": "FFGNP_0p825v_125c_cbest_CCbest",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_d204_mock",
+              "log_path": "/proj/prj-d1/run/D-204/mock.log"
+            },
+            {
+              "name": "DRV_violations",
+              "value": 87.2406,
+              "unit": "count",
+              "condition": "max_tran/max_cap/max_fanout",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_d204_mock",
+              "log_path": "/proj/prj-d1/run/D-204/mock.log"
+            },
+            {
+              "name": "Congestion_overflow",
+              "value": 0.0928,
+              "unit": "%",
+              "condition": "H+V GRC overflow",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_d204_mock",
+              "log_path": "/proj/prj-d1/run/D-204/mock.log"
+            },
+            {
+              "name": "RC_tau_sanity",
+              "value": 1.0,
+              "unit": "us",
+              "condition": "ngspice behavioral RC, ideal",
+              "provenance": "ngspice"
+            }
+          ],
+          "artifacts": [
+            {
+              "filename": "D-204_notes.txt",
+              "language": "text",
+              "content": "[mock] artifact"
+            }
+          ]
+        },
+        {
+          "task_id": "D-202",
+          "progress_after": 63.3,
+          "status": "in_progress",
+          "work_log": [
+            {
+              "time": "09:30",
+              "tool": "LSF",
+              "action": "[mock] 提交 job",
+              "detail": "bsub -q normal -n 8 ..."
+            }
+          ],
+          "findings": [
+            "[mock] 逐步逼近 spec"
+          ],
+          "metrics": [
+            {
+              "name": "CDC_unwaived",
+              "value": 15.5891,
+              "unit": "count",
+              "condition": "含 convergence/glitch/reconvergence",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_d202_mock",
+              "log_path": "/proj/prj-d1/run/D-202/mock.log"
+            },
+            {
+              "name": "RDC_unwaived",
+              "value": 5.5889,
+              "unit": "count",
+              "condition": "async reset crossing",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_d202_mock",
+              "log_path": "/proj/prj-d1/run/D-202/mock.log"
+            },
+            {
+              "name": "Waiver_without_owner_signoff",
+              "value": 4.3772,
+              "unit": "count",
+              "condition": "每條 waiver 需 CDC owner 簽核",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_d202_mock",
+              "log_path": "/proj/prj-d1/run/D-202/mock.log"
+            }
+          ],
+          "artifacts": [
+            {
+              "filename": "D-202_notes.txt",
+              "language": "text",
+              "content": "[mock] artifact"
+            }
+          ]
+        },
+        {
+          "task_id": "D-201",
+          "progress_after": 70.7,
+          "status": "in_progress",
+          "work_log": [
+            {
+              "time": "09:30",
+              "tool": "LSF",
+              "action": "[mock] 提交 job",
+              "detail": "bsub -q normal -n 8 ..."
+            }
+          ],
+          "findings": [
+            "[mock] 逐步逼近 spec"
+          ],
+          "metrics": [
+            {
+              "name": "Func_coverage",
+              "value": 96.9473,
+              "unit": "%",
+              "condition": "covergroup 全域，排除已核准 exclusion",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_d201_mock",
+              "log_path": "/proj/prj-d1/run/D-201/mock.log"
+            },
+            {
+              "name": "Regression_pass_rate",
+              "value": 98.8228,
+              "unit": "%",
+              "condition": "nightly 1,200 tests, 3 seeds",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_d201_mock",
+              "log_path": "/proj/prj-d1/run/D-201/mock.log"
+            },
+            {
+              "name": "Open_P0P1_bugs",
+              "value": 2.346,
+              "unit": "count",
+              "condition": "Jira",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_d201_mock",
+              "log_path": "/proj/prj-d1/run/D-201/mock.log"
+            }
+          ],
+          "artifacts": [
+            {
+              "filename": "D-201_notes.txt",
+              "language": "text",
+              "content": "[mock] artifact"
+            }
+          ]
+        }
+      ],
+      "blockers": [
+        {
+          "title": "[mock] license 排隊",
+          "impact": "跑 corner 延後",
+          "needs_from": "CAD",
+          "needed_by": "明天",
+          "issue_id": "I-D1-01"
+        }
+      ],
+      "change_requests": [
+        {
+          "type": "spec_change",
+          "task_id": "D-204",
+          "title": "[mock] 放寬 Setup_WNS",
+          "justification": "[mock] trade-off",
+          "impact": "[mock]",
+          "spec_change": {
+            "name": "Setup_WNS",
+            "op": ">=",
+            "target": 0.0,
+            "unit": "ps"
+          },
+          "cr_id": "CR-20261216-D1-1",
+          "status": "approve",
+          "decision_reason": "[mock]"
+        }
+      ],
+      "tomorrow_plan": [
+        {
+          "task_id": "D-204",
+          "plan": "[mock]"
+        }
+      ],
+      "eta_confidence": [
+        {
+          "task_id": "D-204",
+          "confidence_pct": 70,
+          "comment": "[mock]"
+        },
+        {
+          "task_id": "D-202",
+          "confidence_pct": 70,
+          "comment": "[mock]"
+        },
+        {
+          "task_id": "D-201",
+          "confidence_pct": 70,
+          "comment": "[mock]"
+        }
+      ]
     },
     "PRJ-P1": {
-      "input": 0,
-      "output": 0,
-      "cache_read": 0
-    },
-    "PRJ-S1": {
-      "input": 0,
-      "output": 0,
-      "cache_read": 0
+      "project_id": "PRJ-P1",
+      "engineer_id": "eng_pmic",
+      "summary": "[mock] 今日完成情況：依主管派工推進；詳見各 task。",
+      "hours": {
+        "design": 4,
+        "sim_wait": 2,
+        "debug": 2,
+        "meeting": 1,
+        "doc": 1
+      },
+      "task_updates": [
+        {
+          "task_id": "P-306",
+          "progress_after": 75.6,
+          "status": "in_progress",
+          "work_log": [
+            {
+              "time": "09:30",
+              "tool": "LSF",
+              "action": "[mock] 提交 job",
+              "detail": "bsub -q normal -n 8 ..."
+            }
+          ],
+          "findings": [
+            "[mock] 逐步逼近 spec"
+          ],
+          "metrics": [
+            {
+              "name": "Reg_access_tests_pass",
+              "value": 97.7667,
+              "unit": "%",
+              "condition": "SPMI R/W/ext-R/W/ARB",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_p306_mock",
+              "log_path": "/proj/prj-p1/run/P-306/mock.log"
+            },
+            {
+              "name": "Reg_coverage",
+              "value": 92.291,
+              "unit": "%",
+              "condition": "uvm_reg",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_p306_mock",
+              "log_path": "/proj/prj-p1/run/P-306/mock.log"
+            },
+            {
+              "name": "DVS_step_timing_violations",
+              "value": 0.8477,
+              "unit": "count",
+              "condition": "6.25mV/step, 10mV/us slew config",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_p306_mock",
+              "log_path": "/proj/prj-p1/run/P-306/mock.log"
+            },
+            {
+              "name": "RC_tau_sanity",
+              "value": 1.0,
+              "unit": "us",
+              "condition": "ngspice behavioral RC, ideal",
+              "provenance": "ngspice"
+            }
+          ],
+          "artifacts": [
+            {
+              "filename": "P-306_notes.txt",
+              "language": "text",
+              "content": "[mock] artifact"
+            }
+          ]
+        },
+        {
+          "task_id": "P-303",
+          "progress_after": 66.4,
+          "status": "in_progress",
+          "work_log": [
+            {
+              "time": "09:30",
+              "tool": "LSF",
+              "action": "[mock] 提交 job",
+              "detail": "bsub -q normal -n 8 ..."
+            }
+          ],
+          "findings": [
+            "[mock] 逐步逼近 spec"
+          ],
+          "metrics": [
+            {
+              "name": "Eff_full_load_8A",
+              "value": 87.4814,
+              "unit": "%",
+              "condition": "同上 IOUT=8A",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_p303_mock",
+              "log_path": "/proj/prj-p1/run/P-303/mock.log"
+            },
+            {
+              "name": "Eff_10mA_PFM",
+              "value": 77.2702,
+              "unit": "%",
+              "condition": "VIN=3.8V VOUT=0.9V",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_p303_mock",
+              "log_path": "/proj/prj-p1/run/P-303/mock.log"
+            },
+            {
+              "name": "Iq_PFM",
+              "value": 29.8209,
+              "unit": "uA",
+              "condition": "no load, VIN=3.8V",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_p303_mock",
+              "log_path": "/proj/prj-p1/run/P-303/mock.log"
+            }
+          ],
+          "artifacts": [
+            {
+              "filename": "P-303_notes.txt",
+              "language": "text",
+              "content": "[mock] artifact"
+            }
+          ]
+        },
+        {
+          "task_id": "P-305",
+          "progress_after": 45.1,
+          "status": "in_progress",
+          "work_log": [
+            {
+              "time": "09:30",
+              "tool": "LSF",
+              "action": "[mock] 提交 job",
+              "detail": "bsub -q normal -n 8 ..."
+            }
+          ],
+          "findings": [
+            "[mock] 逐步逼近 spec"
+          ],
+          "metrics": [
+            {
+              "name": "Rdson_HS_125C",
+              "value": 25.1774,
+              "unit": "mΩ",
+              "condition": "post-layout 擷取，含 metal+bond 路徑",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_p305_mock",
+              "log_path": "/proj/prj-p1/run/P-305/mock.log"
+            },
+            {
+              "name": "EM_margin_power_metal",
+              "value": 12.4303,
+              "unit": "%",
+              "condition": "125C, 10 yr, Totem",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_p305_mock",
+              "log_path": "/proj/prj-p1/run/P-305/mock.log"
+            },
+            {
+              "name": "ESD_HBM",
+              "value": 2060.0,
+              "unit": "V",
+              "condition": "TLP/ESD sim, HV pin 與 SW",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_p305_mock",
+              "log_path": "/proj/prj-p1/run/P-305/mock.log"
+            }
+          ],
+          "artifacts": [
+            {
+              "filename": "P-305_notes.txt",
+              "language": "text",
+              "content": "[mock] artifact"
+            }
+          ]
+        }
+      ],
+      "blockers": [
+        {
+          "title": "[mock] license 排隊",
+          "impact": "跑 corner 延後",
+          "needs_from": "CAD",
+          "needed_by": "明天",
+          "issue_id": "I-P1-01"
+        }
+      ],
+      "change_requests": [
+        {
+          "type": "spec_change",
+          "task_id": "P-306",
+          "title": "[mock] 放寬 Reg_access_tests_pass",
+          "justification": "[mock] trade-off",
+          "impact": "[mock]",
+          "spec_change": {
+            "name": "Reg_access_tests_pass",
+            "op": ">=",
+            "target": 98.0,
+            "unit": "%"
+          },
+          "cr_id": "CR-20261216-P1-1",
+          "status": "approve",
+          "decision_reason": "[mock]"
+        }
+      ],
+      "tomorrow_plan": [
+        {
+          "task_id": "P-306",
+          "plan": "[mock]"
+        }
+      ],
+      "eta_confidence": [
+        {
+          "task_id": "P-306",
+          "confidence_pct": 70,
+          "comment": "[mock]"
+        },
+        {
+          "task_id": "P-303",
+          "confidence_pct": 70,
+          "comment": "[mock]"
+        },
+        {
+          "task_id": "P-305",
+          "confidence_pct": 70,
+          "comment": "[mock]"
+        }
+      ]
     },
     "PRJ-R1": {
-      "input": 0,
-      "output": 0,
-      "cache_read": 0
+      "project_id": "PRJ-R1",
+      "engineer_id": "eng_rf",
+      "summary": "[mock] 今日完成情況：依主管派工推進；詳見各 task。",
+      "hours": {
+        "design": 4,
+        "sim_wait": 2,
+        "debug": 2,
+        "meeting": 1,
+        "doc": 1
+      },
+      "task_updates": [
+        {
+          "task_id": "R-502",
+          "progress_after": 50.8,
+          "status": "in_progress",
+          "work_log": [
+            {
+              "time": "09:30",
+              "tool": "LSF",
+              "action": "[mock] 提交 job",
+              "detail": "bsub -q normal -n 8 ..."
+            }
+          ],
+          "findings": [
+            "[mock] 逐步逼近 spec"
+          ],
+          "metrics": [
+            {
+              "name": "PN_1MHz_LO3p7G",
+              "value": -117.851,
+              "unit": "dBc/Hz",
+              "condition": "÷2 後 LO=3.7GHz, PSS/PNOISE, TT/25C",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_r502_mock",
+              "log_path": "/proj/prj-r1/run/R-502/mock.log"
+            },
+            {
+              "name": "Tuning_range",
+              "value": 25.4467,
+              "unit": "%",
+              "condition": "6.6~8.4GHz + margin, 全 corner",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_r502_mock",
+              "log_path": "/proj/prj-r1/run/R-502/mock.log"
+            },
+            {
+              "name": "KVCO_variation",
+              "value": 16.5863,
+              "unit": "%",
+              "condition": "±, 整段頻率",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_r502_mock",
+              "log_path": "/proj/prj-r1/run/R-502/mock.log"
+            },
+            {
+              "name": "VCO_FoM",
+              "value": 182.1363,
+              "unit": "dBc/Hz",
+              "condition": "VCO 核心 @1MHz",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_r502_mock",
+              "log_path": "/proj/prj-r1/run/R-502/mock.log"
+            },
+            {
+              "name": "RC_tau_sanity",
+              "value": 1.0,
+              "unit": "us",
+              "condition": "ngspice behavioral RC, ideal",
+              "provenance": "ngspice"
+            }
+          ],
+          "artifacts": [
+            {
+              "filename": "R-502_notes.txt",
+              "language": "text",
+              "content": "[mock] artifact"
+            }
+          ]
+        },
+        {
+          "task_id": "R-501",
+          "progress_after": 56.4,
+          "status": "in_progress",
+          "work_log": [
+            {
+              "time": "09:30",
+              "tool": "LSF",
+              "action": "[mock] 提交 job",
+              "detail": "bsub -q normal -n 8 ..."
+            }
+          ],
+          "findings": [
+            "[mock] 逐步逼近 spec"
+          ],
+          "metrics": [
+            {
+              "name": "NF_worst",
+              "value": 2.1038,
+              "unit": "dB",
+              "condition": "3.3~4.2GHz, 含 ESD+bond, SS/125C",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_r501_mock",
+              "log_path": "/proj/prj-r1/run/R-501/mock.log"
+            },
+            {
+              "name": "Gain_HG",
+              "value": 21.7142,
+              "unit": "dB",
+              "condition": "TT/25C 中心頻",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_r501_mock",
+              "log_path": "/proj/prj-r1/run/R-501/mock.log"
+            },
+            {
+              "name": "S11_worst",
+              "value": -9.248,
+              "unit": "dB",
+              "condition": "3.3~4.2GHz",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_r501_mock",
+              "log_path": "/proj/prj-r1/run/R-501/mock.log"
+            },
+            {
+              "name": "IIP3_HG",
+              "value": -6.7763,
+              "unit": "dBm",
+              "condition": "two-tone 100kHz 間隔, 中心頻",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_r501_mock",
+              "log_path": "/proj/prj-r1/run/R-501/mock.log"
+            }
+          ],
+          "artifacts": [
+            {
+              "filename": "R-501_notes.txt",
+              "language": "text",
+              "content": "[mock] artifact"
+            }
+          ]
+        },
+        {
+          "task_id": "R-504",
+          "progress_after": 38.8,
+          "status": "in_progress",
+          "work_log": [
+            {
+              "time": "09:30",
+              "tool": "LSF",
+              "action": "[mock] 提交 job",
+              "detail": "bsub -q normal -n 8 ..."
+            }
+          ],
+          "findings": [
+            "[mock] 逐步逼近 spec"
+          ],
+          "metrics": [
+            {
+              "name": "EVM_rms_256QAM",
+              "value": -36.4383,
+              "unit": "dB",
+              "condition": "NR 100MHz, 30kHz SCS, TRX 自身 budget",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_r504_mock",
+              "log_path": "/proj/prj-r1/run/R-504/mock.log"
+            },
+            {
+              "name": "ACLR_adj",
+              "value": 45.4705,
+              "unit": "dBc",
+              "condition": "含 PA driver 非線性 (AM-AM/AM-PM)",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_r504_mock",
+              "log_path": "/proj/prj-r1/run/R-504/mock.log"
+            },
+            {
+              "name": "Image_rejection",
+              "value": 38.4647,
+              "unit": "dBc",
+              "condition": "IQ calibration 後",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_r504_mock",
+              "log_path": "/proj/prj-r1/run/R-504/mock.log"
+            }
+          ],
+          "artifacts": [
+            {
+              "filename": "R-504_notes.txt",
+              "language": "text",
+              "content": "[mock] artifact"
+            }
+          ]
+        }
+      ],
+      "blockers": [
+        {
+          "title": "[mock] license 排隊",
+          "impact": "跑 corner 延後",
+          "needs_from": "CAD",
+          "needed_by": "明天",
+          "issue_id": "I-R1-01"
+        }
+      ],
+      "change_requests": [
+        {
+          "type": "spec_change",
+          "task_id": "R-502",
+          "title": "[mock] 放寬 PN_1MHz_LO3p7G",
+          "justification": "[mock] trade-off",
+          "impact": "[mock]",
+          "spec_change": {
+            "name": "PN_1MHz_LO3p7G",
+            "op": "<=",
+            "target": -121.38,
+            "unit": "dBc/Hz"
+          },
+          "cr_id": "CR-20261216-R1-1",
+          "status": "approve",
+          "decision_reason": "[mock]"
+        }
+      ],
+      "tomorrow_plan": [
+        {
+          "task_id": "R-502",
+          "plan": "[mock]"
+        }
+      ],
+      "eta_confidence": [
+        {
+          "task_id": "R-502",
+          "confidence_pct": 70,
+          "comment": "[mock]"
+        },
+        {
+          "task_id": "R-501",
+          "confidence_pct": 70,
+          "comment": "[mock]"
+        },
+        {
+          "task_id": "R-504",
+          "confidence_pct": 70,
+          "comment": "[mock]"
+        }
+      ]
+    },
+    "PRJ-S1": {
+      "project_id": "PRJ-S1",
+      "engineer_id": "eng_asic",
+      "summary": "[mock] 今日完成情況：依主管派工推進；詳見各 task。",
+      "hours": {
+        "design": 4,
+        "sim_wait": 2,
+        "debug": 2,
+        "meeting": 1,
+        "doc": 1
+      },
+      "task_updates": [
+        {
+          "task_id": "S-403",
+          "progress_after": 78.2,
+          "status": "in_progress",
+          "work_log": [
+            {
+              "time": "09:30",
+              "tool": "LSF",
+              "action": "[mock] 提交 job",
+              "detail": "bsub -q normal -n 8 ..."
+            }
+          ],
+          "findings": [
+            "[mock] 逐步逼近 spec"
+          ],
+          "metrics": [
+            {
+              "name": "Setup_WNS_PBA",
+              "value": -11.191,
+              "unit": "ps",
+              "condition": "所有 setup scenarios",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_s403_mock",
+              "log_path": "/proj/prj-s1/run/S-403/mock.log"
+            },
+            {
+              "name": "Hold_WNS",
+              "value": -6.2667,
+              "unit": "ps",
+              "condition": "所有 hold scenarios",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_s403_mock",
+              "log_path": "/proj/prj-s1/run/S-403/mock.log"
+            },
+            {
+              "name": "DRV_violations",
+              "value": 4.1151,
+              "unit": "count",
+              "condition": "max_tran/cap",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_s403_mock",
+              "log_path": "/proj/prj-s1/run/S-403/mock.log"
+            },
+            {
+              "name": "MinPulse_ClockGating_viol",
+              "value": 1.3601,
+              "unit": "count",
+              "condition": "min pulse width / clock gating",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_s403_mock",
+              "log_path": "/proj/prj-s1/run/S-403/mock.log"
+            },
+            {
+              "name": "RC_tau_sanity",
+              "value": 1.0,
+              "unit": "us",
+              "condition": "ngspice behavioral RC, ideal",
+              "provenance": "ngspice"
+            }
+          ],
+          "artifacts": [
+            {
+              "filename": "S-403_notes.txt",
+              "language": "text",
+              "content": "[mock] artifact"
+            }
+          ]
+        },
+        {
+          "task_id": "S-401",
+          "progress_after": 84.1,
+          "status": "in_progress",
+          "work_log": [
+            {
+              "time": "09:30",
+              "tool": "LSF",
+              "action": "[mock] 提交 job",
+              "detail": "bsub -q normal -n 8 ..."
+            }
+          ],
+          "findings": [
+            "[mock] 逐步逼近 spec"
+          ],
+          "metrics": [
+            {
+              "name": "TDF_coverage",
+              "value": 96.9958,
+              "unit": "%",
+              "condition": "transition delay, OCC 啟用",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_s401_mock",
+              "log_path": "/proj/prj-s1/run/S-401/mock.log"
+            },
+            {
+              "name": "Pattern_count",
+              "value": 19034.8268,
+              "unit": "count",
+              "condition": "SA+TDF 合計",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_s401_mock",
+              "log_path": "/proj/prj-s1/run/S-401/mock.log"
+            },
+            {
+              "name": "Compression_ratio",
+              "value": 58.7864,
+              "unit": "x",
+              "condition": "XOR compressor",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_s401_mock",
+              "log_path": "/proj/prj-s1/run/S-401/mock.log"
+            }
+          ],
+          "artifacts": [
+            {
+              "filename": "S-401_notes.txt",
+              "language": "text",
+              "content": "[mock] artifact"
+            }
+          ]
+        },
+        {
+          "task_id": "S-405",
+          "progress_after": 41.2,
+          "status": "in_progress",
+          "work_log": [
+            {
+              "time": "09:30",
+              "tool": "LSF",
+              "action": "[mock] 提交 job",
+              "detail": "bsub -q normal -n 8 ..."
+            }
+          ],
+          "findings": [
+            "[mock] 逐步逼近 spec"
+          ],
+          "metrics": [
+            {
+              "name": "DRC_violations",
+              "value": 181.8633,
+              "unit": "count",
+              "condition": "waiver 需 foundry 核可",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_s405_mock",
+              "log_path": "/proj/prj-s1/run/S-405/mock.log"
+            },
+            {
+              "name": "Antenna_violations",
+              "value": 11.2323,
+              "unit": "count",
+              "condition": "含 ECO 後",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_s405_mock",
+              "log_path": "/proj/prj-s1/run/S-405/mock.log"
+            },
+            {
+              "name": "Density_violations",
+              "value": 30.0701,
+              "unit": "count",
+              "condition": "metal density window",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_s405_mock",
+              "log_path": "/proj/prj-s1/run/S-405/mock.log"
+            }
+          ],
+          "artifacts": [
+            {
+              "filename": "S-405_notes.txt",
+              "language": "text",
+              "content": "[mock] artifact"
+            }
+          ]
+        }
+      ],
+      "blockers": [
+        {
+          "title": "[mock] license 排隊",
+          "impact": "跑 corner 延後",
+          "needs_from": "CAD",
+          "needed_by": "明天",
+          "issue_id": "I-S1-01"
+        }
+      ],
+      "change_requests": [
+        {
+          "type": "spec_change",
+          "task_id": "S-403",
+          "title": "[mock] 放寬 Setup_WNS_PBA",
+          "justification": "[mock] trade-off",
+          "impact": "[mock]",
+          "spec_change": {
+            "name": "Setup_WNS_PBA",
+            "op": ">=",
+            "target": 0.0,
+            "unit": "ps"
+          },
+          "cr_id": "CR-20261216-S1-1",
+          "status": "approve",
+          "decision_reason": "[mock]"
+        }
+      ],
+      "tomorrow_plan": [
+        {
+          "task_id": "S-403",
+          "plan": "[mock]"
+        }
+      ],
+      "eta_confidence": [
+        {
+          "task_id": "S-403",
+          "confidence_pct": 70,
+          "comment": "[mock]"
+        },
+        {
+          "task_id": "S-401",
+          "confidence_pct": 70,
+          "comment": "[mock]"
+        },
+        {
+          "task_id": "S-405",
+          "confidence_pct": 70,
+          "comment": "[mock]"
+        }
+      ]
+    }
+  },
+  "tool_logs": {
+    "PRJ-A1": [
+      {
+        "tool": "run_ngspice",
+        "input": {
+          "netlist": "* mock sanity: RC step response\nV1 in 0 PULSE(0 1 0 1n 1n 1u 2u)\nR1 in out 1k\nC1 out 0 1n\n.control\ntran 10n 2u\nmeas tran t63 when v(out)=0.632 rise=1\necho rc_tau_us = 1.0\n.endc\n.end\n",
+          "purpose": "mock"
+        },
+        "output": {
+          "ok": true,
+          "returncode": 0,
+          "measures": {
+            "t63": 1.000165e-06,
+            "rc_tau_us": 1.0
+          },
+          "errors": [],
+          "log_tail": "\nNote: No compatibility mode selected!\n\n\nCircuit: * mock sanity: rc step response\n\nDoing analysis at TEMP = 27.000000 and TNOM = 27.000000\n\nUsing SPARSE 1.3 as Direct Linear Solver\n\nInitial Transient Solution\n--------------------------\n\nNode                                   Voltage\n----                                   -------\nin                                           0\nout                                          0\nv1#branch                                    0\n\n\nNo. of Data Rows : 226\nt63                 =  1.000165e-06\nrc_tau_us = 1.0\nNote: Simulation executed from .control section \n"
+        }
+      },
+      {
+        "tool": "python_calc",
+        "input": {
+          "code": "print((64.8-1.76)/6.02)"
+        },
+        "output": {
+          "ok": true,
+          "stdout": "10.471760797342194\n",
+          "stderr": ""
+        }
+      }
+    ],
+    "PRJ-D1": [
+      {
+        "tool": "run_ngspice",
+        "input": {
+          "netlist": "* mock sanity: RC step response\nV1 in 0 PULSE(0 1 0 1n 1n 1u 2u)\nR1 in out 1k\nC1 out 0 1n\n.control\ntran 10n 2u\nmeas tran t63 when v(out)=0.632 rise=1\necho rc_tau_us = 1.0\n.endc\n.end\n",
+          "purpose": "mock"
+        },
+        "output": {
+          "ok": true,
+          "returncode": 0,
+          "measures": {
+            "t63": 1.000165e-06,
+            "rc_tau_us": 1.0
+          },
+          "errors": [],
+          "log_tail": "\nNote: No compatibility mode selected!\n\n\nCircuit: * mock sanity: rc step response\n\nDoing analysis at TEMP = 27.000000 and TNOM = 27.000000\n\nUsing SPARSE 1.3 as Direct Linear Solver\n\nInitial Transient Solution\n--------------------------\n\nNode                                   Voltage\n----                                   -------\nin                                           0\nout                                          0\nv1#branch                                    0\n\n\nNo. of Data Rows : 226\nt63                 =  1.000165e-06\nrc_tau_us = 1.0\nNote: Simulation executed from .control section \n"
+        }
+      },
+      {
+        "tool": "python_calc",
+        "input": {
+          "code": "print((64.8-1.76)/6.02)"
+        },
+        "output": {
+          "ok": true,
+          "stdout": "10.471760797342194\n",
+          "stderr": ""
+        }
+      }
+    ],
+    "PRJ-P1": [
+      {
+        "tool": "run_ngspice",
+        "input": {
+          "netlist": "* mock sanity: RC step response\nV1 in 0 PULSE(0 1 0 1n 1n 1u 2u)\nR1 in out 1k\nC1 out 0 1n\n.control\ntran 10n 2u\nmeas tran t63 when v(out)=0.632 rise=1\necho rc_tau_us = 1.0\n.endc\n.end\n",
+          "purpose": "mock"
+        },
+        "output": {
+          "ok": true,
+          "returncode": 0,
+          "measures": {
+            "t63": 1.000165e-06,
+            "rc_tau_us": 1.0
+          },
+          "errors": [],
+          "log_tail": "\nNote: No compatibility mode selected!\n\n\nCircuit: * mock sanity: rc step response\n\nDoing analysis at TEMP = 27.000000 and TNOM = 27.000000\n\nUsing SPARSE 1.3 as Direct Linear Solver\n\nInitial Transient Solution\n--------------------------\n\nNode                                   Voltage\n----                                   -------\nin                                           0\nout                                          0\nv1#branch                                    0\n\n\nNo. of Data Rows : 226\nt63                 =  1.000165e-06\nrc_tau_us = 1.0\nNote: Simulation executed from .control section \n"
+        }
+      },
+      {
+        "tool": "python_calc",
+        "input": {
+          "code": "print((64.8-1.76)/6.02)"
+        },
+        "output": {
+          "ok": true,
+          "stdout": "10.471760797342194\n",
+          "stderr": ""
+        }
+      }
+    ],
+    "PRJ-R1": [
+      {
+        "tool": "run_ngspice",
+        "input": {
+          "netlist": "* mock sanity: RC step response\nV1 in 0 PULSE(0 1 0 1n 1n 1u 2u)\nR1 in out 1k\nC1 out 0 1n\n.control\ntran 10n 2u\nmeas tran t63 when v(out)=0.632 rise=1\necho rc_tau_us = 1.0\n.endc\n.end\n",
+          "purpose": "mock"
+        },
+        "output": {
+          "ok": true,
+          "returncode": 0,
+          "measures": {
+            "t63": 1.000165e-06,
+            "rc_tau_us": 1.0
+          },
+          "errors": [],
+          "log_tail": "\nNote: No compatibility mode selected!\n\n\nCircuit: * mock sanity: rc step response\n\nDoing analysis at TEMP = 27.000000 and TNOM = 27.000000\n\nUsing SPARSE 1.3 as Direct Linear Solver\n\nInitial Transient Solution\n--------------------------\n\nNode                                   Voltage\n----                                   -------\nin                                           0\nout                                          0\nv1#branch                                    0\n\n\nNo. of Data Rows : 226\nt63                 =  1.000165e-06\nrc_tau_us = 1.0\nNote: Simulation executed from .control section \n"
+        }
+      },
+      {
+        "tool": "python_calc",
+        "input": {
+          "code": "print((64.8-1.76)/6.02)"
+        },
+        "output": {
+          "ok": true,
+          "stdout": "10.471760797342194\n",
+          "stderr": ""
+        }
+      }
+    ],
+    "PRJ-S1": [
+      {
+        "tool": "run_ngspice",
+        "input": {
+          "netlist": "* mock sanity: RC step response\nV1 in 0 PULSE(0 1 0 1n 1n 1u 2u)\nR1 in out 1k\nC1 out 0 1n\n.control\ntran 10n 2u\nmeas tran t63 when v(out)=0.632 rise=1\necho rc_tau_us = 1.0\n.endc\n.end\n",
+          "purpose": "mock"
+        },
+        "output": {
+          "ok": true,
+          "returncode": 0,
+          "measures": {
+            "t63": 1.000165e-06,
+            "rc_tau_us": 1.0
+          },
+          "errors": [],
+          "log_tail": "\nNote: No compatibility mode selected!\n\n\nCircuit: * mock sanity: rc step response\n\nDoing analysis at TEMP = 27.000000 and TNOM = 27.000000\n\nUsing SPARSE 1.3 as Direct Linear Solver\n\nInitial Transient Solution\n--------------------------\n\nNode                                   Voltage\n----                                   -------\nin                                           0\nout                                          0\nv1#branch                                    0\n\n\nNo. of Data Rows : 226\nt63                 =  1.000165e-06\nrc_tau_us = 1.0\nNote: Simulation executed from .control section \n"
+        }
+      },
+      {
+        "tool": "python_calc",
+        "input": {
+          "code": "print((64.8-1.76)/6.02)"
+        },
+        "output": {
+          "ok": true,
+          "stdout": "10.471760797342194\n",
+          "stderr": ""
+        }
+      }
+    ]
+  },
+  "engineer_fixes": {
+    "PRJ-A1": [],
+    "PRJ-D1": [],
+    "PRJ-P1": [],
+    "PRJ-R1": [],
+    "PRJ-S1": []
+  },
+  "missing_reports": [],
+  "before": {
+    "A-101": {
+      "progress": 57.0,
+      "status": "rework"
+    },
+    "A-102": {
+      "progress": 70.0,
+      "status": "in_progress"
+    },
+    "A-103": {
+      "progress": 42.0,
+      "status": "rework"
+    },
+    "A-104": {
+      "progress": 30.0,
+      "status": "in_progress"
+    },
+    "A-105": {
+      "progress": 10.0,
+      "status": "in_progress"
+    },
+    "A-106": {
+      "progress": 0.0,
+      "status": "todo"
+    },
+    "D-201": {
+      "progress": 62.0,
+      "status": "in_progress"
+    },
+    "D-202": {
+      "progress": 55.0,
+      "status": "in_progress"
+    },
+    "D-203": {
+      "progress": 80.0,
+      "status": "in_progress"
+    },
+    "D-204": {
+      "progress": 25.0,
+      "status": "in_progress"
+    },
+    "D-205": {
+      "progress": 20.0,
+      "status": "in_progress"
+    },
+    "D-206": {
+      "progress": 45.0,
+      "status": "in_progress"
+    },
+    "P-301": {
+      "progress": 58.0,
+      "status": "in_progress"
+    },
+    "P-302": {
+      "progress": 45.0,
+      "status": "in_progress"
+    },
+    "P-303": {
+      "progress": 60.0,
+      "status": "in_progress"
+    },
+    "P-304": {
+      "progress": 35.0,
+      "status": "in_progress"
+    },
+    "P-305": {
+      "progress": 40.0,
+      "status": "in_progress"
+    },
+    "P-306": {
+      "progress": 70.0,
+      "status": "in_progress"
+    },
+    "S-401": {
+      "progress": 78.0,
+      "status": "in_progress"
+    },
+    "S-402": {
+      "progress": 85.0,
+      "status": "in_progress"
+    },
+    "S-403": {
+      "progress": 70.0,
+      "status": "in_progress"
+    },
+    "S-404": {
+      "progress": 50.0,
+      "status": "in_progress"
+    },
+    "S-405": {
+      "progress": 35.0,
+      "status": "in_progress"
+    },
+    "S-406": {
+      "progress": 55.0,
+      "status": "in_progress"
+    },
+    "S-407": {
+      "progress": 15.0,
+      "status": "in_progress"
+    },
+    "R-501": {
+      "progress": 50.0,
+      "status": "in_progress"
+    },
+    "R-502": {
+      "progress": 45.0,
+      "status": "in_progress"
+    },
+    "R-503": {
+      "progress": 35.0,
+      "status": "in_progress"
+    },
+    "R-504": {
+      "progress": 30.0,
+      "status": "in_progress"
+    },
+    "R-505": {
+      "progress": 40.0,
+      "status": "in_progress"
+    },
+    "R-506": {
+      "progress": 20.0,
+      "status": "in_progress"
+    }
+  },
+  "manager_review": {
+    "overall_comment": "【PRJ-A1】[mock] 整體可接受。\n\n【PRJ-D1】[mock] 整體可接受。\n\n【PRJ-P1】[mock] 整體可接受。\n\n【PRJ-S1】[mock] 整體可接受。\n\n【PRJ-R1】[mock] 整體可接受。",
+    "projects": [
+      {
+        "project_id": "PRJ-A1",
+        "verdict": "ACCEPT_WITH_COMMENTS",
+        "review_comments": [
+          {
+            "task_id": "A-103",
+            "severity": "minor",
+            "comment": "[mock] 請補 SS/−40C 結果",
+            "required_action": "明天補 corner 與 run ID"
+          },
+          {
+            "task_id": "A-101",
+            "severity": "minor",
+            "comment": "[mock] 請補 SS/−40C 結果",
+            "required_action": "明天補 corner 與 run ID"
+          },
+          {
+            "task_id": "A-104",
+            "severity": "minor",
+            "comment": "[mock] 請補 SS/−40C 結果",
+            "required_action": "明天補 corner 與 run ID"
+          }
+        ],
+        "task_verdicts": [
+          {
+            "task_id": "A-103",
+            "verdict": "accept",
+            "reason": "[mock]"
+          },
+          {
+            "task_id": "A-101",
+            "verdict": "accept",
+            "reason": "[mock]"
+          },
+          {
+            "task_id": "A-104",
+            "verdict": "accept",
+            "reason": "[mock]"
+          }
+        ],
+        "schedule_forecast": "[mock] 依程式餘裕。",
+        "risk_updates": [
+          {
+            "id": "R-A1-01",
+            "title": "[mock] 排程餘裕不足",
+            "probability": "M",
+            "impact": "H",
+            "mitigation": "[mock] 加人力",
+            "owner": "張志豪 (Kevin Chang)",
+            "status": "open"
+          }
+        ],
+        "next_day_focus": [
+          "[mock]"
+        ],
+        "coaching": "[mock]",
+        "change_request_decisions": [
+          {
+            "cr_id": "CR-20261216-A1-1",
+            "decision": "approve",
+            "reason": "[mock]"
+          }
+        ],
+        "issue_actions": [
+          {
+            "issue_id": "I-A1-02",
+            "action": "escalate",
+            "note": "[mock]"
+          }
+        ],
+        "next_round": [
+          {
+            "task_id": "A-103",
+            "priority": "P0",
+            "goal": "[mock] 補 corner"
+          }
+        ]
+      },
+      {
+        "project_id": "PRJ-D1",
+        "verdict": "ACCEPT_WITH_COMMENTS",
+        "review_comments": [
+          {
+            "task_id": "D-204",
+            "severity": "minor",
+            "comment": "[mock] 請補 SS/−40C 結果",
+            "required_action": "明天補 corner 與 run ID"
+          },
+          {
+            "task_id": "D-202",
+            "severity": "minor",
+            "comment": "[mock] 請補 SS/−40C 結果",
+            "required_action": "明天補 corner 與 run ID"
+          },
+          {
+            "task_id": "D-201",
+            "severity": "minor",
+            "comment": "[mock] 請補 SS/−40C 結果",
+            "required_action": "明天補 corner 與 run ID"
+          }
+        ],
+        "task_verdicts": [
+          {
+            "task_id": "D-204",
+            "verdict": "accept",
+            "reason": "[mock]"
+          },
+          {
+            "task_id": "D-202",
+            "verdict": "accept",
+            "reason": "[mock]"
+          },
+          {
+            "task_id": "D-201",
+            "verdict": "accept",
+            "reason": "[mock]"
+          }
+        ],
+        "schedule_forecast": "[mock] 依程式餘裕。",
+        "risk_updates": [
+          {
+            "id": "R-D1-01",
+            "title": "[mock] 排程餘裕不足",
+            "probability": "M",
+            "impact": "H",
+            "mitigation": "[mock] 加人力",
+            "owner": "吳宜庭 (Ting Wu)",
+            "status": "open"
+          }
+        ],
+        "next_day_focus": [
+          "[mock]"
+        ],
+        "coaching": "[mock]",
+        "change_request_decisions": [
+          {
+            "cr_id": "CR-20261216-D1-1",
+            "decision": "approve",
+            "reason": "[mock]"
+          }
+        ],
+        "issue_actions": [
+          {
+            "issue_id": "I-D1-01",
+            "action": "escalate",
+            "note": "[mock]"
+          }
+        ],
+        "next_round": [
+          {
+            "task_id": "D-204",
+            "priority": "P0",
+            "goal": "[mock] 補 corner"
+          }
+        ]
+      },
+      {
+        "project_id": "PRJ-P1",
+        "verdict": "ACCEPT_WITH_COMMENTS",
+        "review_comments": [
+          {
+            "task_id": "P-306",
+            "severity": "minor",
+            "comment": "[mock] 請補 SS/−40C 結果",
+            "required_action": "明天補 corner 與 run ID"
+          },
+          {
+            "task_id": "P-303",
+            "severity": "minor",
+            "comment": "[mock] 請補 SS/−40C 結果",
+            "required_action": "明天補 corner 與 run ID"
+          },
+          {
+            "task_id": "P-305",
+            "severity": "minor",
+            "comment": "[mock] 請補 SS/−40C 結果",
+            "required_action": "明天補 corner 與 run ID"
+          }
+        ],
+        "task_verdicts": [
+          {
+            "task_id": "P-306",
+            "verdict": "accept",
+            "reason": "[mock]"
+          },
+          {
+            "task_id": "P-303",
+            "verdict": "accept",
+            "reason": "[mock]"
+          },
+          {
+            "task_id": "P-305",
+            "verdict": "accept",
+            "reason": "[mock]"
+          }
+        ],
+        "schedule_forecast": "[mock] 依程式餘裕。",
+        "risk_updates": [
+          {
+            "id": "R-P1-01",
+            "title": "[mock] 排程餘裕不足",
+            "probability": "M",
+            "impact": "H",
+            "mitigation": "[mock] 加人力",
+            "owner": "陳冠宇 (Eric Chen)",
+            "status": "open"
+          }
+        ],
+        "next_day_focus": [
+          "[mock]"
+        ],
+        "coaching": "[mock]",
+        "change_request_decisions": [
+          {
+            "cr_id": "CR-20261216-P1-1",
+            "decision": "approve",
+            "reason": "[mock]"
+          }
+        ],
+        "issue_actions": [
+          {
+            "issue_id": "I-P1-01",
+            "action": "escalate",
+            "note": "[mock]"
+          }
+        ],
+        "next_round": [
+          {
+            "task_id": "P-306",
+            "priority": "P0",
+            "goal": "[mock] 補 corner"
+          }
+        ]
+      },
+      {
+        "project_id": "PRJ-S1",
+        "verdict": "ACCEPT_WITH_COMMENTS",
+        "review_comments": [
+          {
+            "task_id": "S-403",
+            "severity": "minor",
+            "comment": "[mock] 請補 SS/−40C 結果",
+            "required_action": "明天補 corner 與 run ID"
+          },
+          {
+            "task_id": "S-401",
+            "severity": "minor",
+            "comment": "[mock] 請補 SS/−40C 結果",
+            "required_action": "明天補 corner 與 run ID"
+          },
+          {
+            "task_id": "S-405",
+            "severity": "minor",
+            "comment": "[mock] 請補 SS/−40C 結果",
+            "required_action": "明天補 corner 與 run ID"
+          }
+        ],
+        "task_verdicts": [
+          {
+            "task_id": "S-403",
+            "verdict": "accept",
+            "reason": "[mock]"
+          },
+          {
+            "task_id": "S-401",
+            "verdict": "accept",
+            "reason": "[mock]"
+          },
+          {
+            "task_id": "S-405",
+            "verdict": "accept",
+            "reason": "[mock]"
+          }
+        ],
+        "schedule_forecast": "[mock] 依程式餘裕。",
+        "risk_updates": [
+          {
+            "id": "R-S1-01",
+            "title": "[mock] 排程餘裕不足",
+            "probability": "M",
+            "impact": "H",
+            "mitigation": "[mock] 加人力",
+            "owner": "黃柏翰 (Brian Huang)",
+            "status": "open"
+          }
+        ],
+        "next_day_focus": [
+          "[mock]"
+        ],
+        "coaching": "[mock]",
+        "change_request_decisions": [
+          {
+            "cr_id": "CR-20261216-S1-1",
+            "decision": "approve",
+            "reason": "[mock]"
+          }
+        ],
+        "issue_actions": [
+          {
+            "issue_id": "I-S1-01",
+            "action": "escalate",
+            "note": "[mock]"
+          }
+        ],
+        "next_round": [
+          {
+            "task_id": "S-403",
+            "priority": "P0",
+            "goal": "[mock] 補 corner"
+          }
+        ]
+      },
+      {
+        "project_id": "PRJ-R1",
+        "verdict": "ACCEPT_WITH_COMMENTS",
+        "review_comments": [
+          {
+            "task_id": "R-502",
+            "severity": "minor",
+            "comment": "[mock] 請補 SS/−40C 結果",
+            "required_action": "明天補 corner 與 run ID"
+          },
+          {
+            "task_id": "R-501",
+            "severity": "minor",
+            "comment": "[mock] 請補 SS/−40C 結果",
+            "required_action": "明天補 corner 與 run ID"
+          },
+          {
+            "task_id": "R-504",
+            "severity": "minor",
+            "comment": "[mock] 請補 SS/−40C 結果",
+            "required_action": "明天補 corner 與 run ID"
+          }
+        ],
+        "task_verdicts": [
+          {
+            "task_id": "R-502",
+            "verdict": "accept",
+            "reason": "[mock]"
+          },
+          {
+            "task_id": "R-501",
+            "verdict": "accept",
+            "reason": "[mock]"
+          },
+          {
+            "task_id": "R-504",
+            "verdict": "accept",
+            "reason": "[mock]"
+          }
+        ],
+        "schedule_forecast": "[mock] 依程式餘裕。",
+        "risk_updates": [
+          {
+            "id": "R-R1-01",
+            "title": "[mock] 排程餘裕不足",
+            "probability": "M",
+            "impact": "H",
+            "mitigation": "[mock] 加人力",
+            "owner": "劉雅婷 (Tina Liu)",
+            "status": "open"
+          }
+        ],
+        "next_day_focus": [
+          "[mock]"
+        ],
+        "coaching": "[mock]",
+        "change_request_decisions": [
+          {
+            "cr_id": "CR-20261216-R1-1",
+            "decision": "approve",
+            "reason": "[mock]"
+          }
+        ],
+        "issue_actions": [
+          {
+            "issue_id": "I-R1-01",
+            "action": "escalate",
+            "note": "[mock]"
+          }
+        ],
+        "next_round": [
+          {
+            "task_id": "R-502",
+            "priority": "P0",
+            "goal": "[mock] 補 corner"
+          }
+        ]
+      }
+    ],
+    "report_to_director": "【PRJ-A1】[mock] 各專案持續推進。\n【PRJ-D1】[mock] 各專案持續推進。\n【PRJ-P1】[mock] 各專案持續推進。\n【PRJ-S1】[mock] 各專案持續推進。\n【PRJ-R1】[mock] 各專案持續推進。",
+    "escalations": []
+  },
+  "review_notes": [
+    "A-103 spec TC 依變更請求 CR-20261216-A1-1 由 <= 25 改為 <= 25.5",
+    "D-204 spec Setup_WNS 依變更請求 CR-20261216-D1-1 由 >= 0 改為 >= 0.0",
+    "P-306 spec Reg_access_tests_pass 依變更請求 CR-20261216-P1-1 由 >= 100 改為 >= 98.0",
+    "S-403 spec Setup_WNS_PBA 依變更請求 CR-20261216-S1-1 由 >= 0 改為 >= 0.0",
+    "R-502 spec PN_1MHz_LO3p7G 依變更請求 CR-20261216-R1-1 由 <= -119 改為 <= -121.38"
+  ],
+  "usage": {
+    "manager_assign": {
+      "PRJ-A1": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      },
+      "PRJ-D1": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      },
+      "PRJ-P1": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      },
+      "PRJ-S1": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      },
+      "PRJ-R1": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      }
+    },
+    "engineers": {
+      "PRJ-A1": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      },
+      "PRJ-D1": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      },
+      "PRJ-P1": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      },
+      "PRJ-R1": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      },
+      "PRJ-S1": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      }
+    },
+    "manager_review": {
+      "PRJ-A1": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      },
+      "PRJ-D1": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      },
+      "PRJ-P1": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      },
+      "PRJ-S1": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      },
+      "PRJ-R1": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      }
     }
   }
 }

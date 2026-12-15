@@ -1,0 +1,4 @@
+name,value,unit,condition,provenance,run_id,log_path
+CDC_unwaived,15.5891,count,含 convergence/glitch/reconvergence,roleplay,run_20261216_d202_mock,/proj/prj-d1/run/D-202/mock.log
+RDC_unwaived,5.5889,count,async reset crossing,roleplay,run_20261216_d202_mock,/proj/prj-d1/run/D-202/mock.log
+Waiver_without_owner_signoff,4.3772,count,每條 waiver 需 CDC owner 簽核,roleplay,run_20261216_d202_mock,/proj/prj-d1/run/D-202/mock.log

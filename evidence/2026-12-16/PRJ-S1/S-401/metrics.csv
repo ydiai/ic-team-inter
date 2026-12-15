@@ -1,0 +1,4 @@
+name,value,unit,condition,provenance,run_id,log_path
+TDF_coverage,96.9958,%,"transition delay, OCC 啟用",roleplay,run_20261216_s401_mock,/proj/prj-s1/run/S-401/mock.log
+Pattern_count,19034.8268,count,SA+TDF 合計,roleplay,run_20261216_s401_mock,/proj/prj-s1/run/S-401/mock.log
+Compression_ratio,58.7864,x,XOR compressor,roleplay,run_20261216_s401_mock,/proj/prj-s1/run/S-401/mock.log
