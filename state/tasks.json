@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_updated": "2026-12-16",
+  "last_updated": "2026-12-11",
   "projects": {
     "PRJ-A1": {
       "tasks": {
@@ -117,7 +117,7 @@
             }
           },
           "priority": "P1",
-          "today_goal": "[mock] 推進 C-DAC post-layout（xACT RC）重跑：SNDR/ENOB/INL/DNL，優先處理未達標 spec",
+          "today_goal": "Re‑run post‑layout C‑DAC simulation with updated RC extraction; achieve SNDR >= 66 dB and ENOB >= 10.6 bits at TT, SS, and -40C.",
           "history": [
             {
               "date": "2026-12-15",
@@ -324,7 +324,7 @@
             }
           },
           "priority": "P0",
-          "today_goal": "[mock] 推進 Bandgap + Reference buffer：TC / PSRR / settling（-40~125C），優先處理未達標 spec",
+          "today_goal": "Complete Monte Carlo (MC) runs for Bandgap TC, PSRR, and reference settle across TT, SS, and -40C corners; update trim tables.",
           "history": [
             {
               "date": "2026-12-15",

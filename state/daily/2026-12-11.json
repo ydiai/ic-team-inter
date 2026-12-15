@@ -1,0 +1,269 @@
+{
+  "date": "2026-12-11",
+  "manager_assignment": {
+    "morning_brief": "【PRJ-A1】Bandgap TC/PSRR/settle and C-DAC SNDR ENOB are lagging; need corner coverage and Monte Carlo runs.\n\n【PRJ-D1】VPU-CORE route timing 收斂緊迫，CDC waiver 仍未完成簽核。\n\n【PRJ-P1】Post-layout loop signoff approaching; biggest risk is missing SS/-40C corner data for SPMI and loop stability.\n\n【PRJ-S1】MCMM STA timing margin不足與 MBIST coverage未達標是本週最大風險。\n\n【PRJ-R1】Focus on closing VCO spec gaps and LNA NF/Gain issues; risk of system budget shortfall if not met.",
+    "projects": [
+      {
+        "assignments": [
+          {
+            "acceptance_criteria": [
+              "TC <= 25.5 ppm/C @ -40C (post‑trim) – corner: SS/-40C, run ID run_20261211_Bandgap_TC_MC",
+              "PSRR_1MHz >= 50 dB @ TT (25C) – corner: TT/25C, run ID run_20261211_Bandgap_PSRR",
+              "Ref settle <= 4.0 ns @ 0.5 LSB (146µV) – corner: SS/125C, run ID run_20261211_Bandgap_settle"
+            ],
+            "deliverables": [
+              "run ID run_20261211_Bandgap_TC_MC, path /proj/PRJ-A1/analog/run_20261211_Bandgap_TC_MC/log.txt",
+              "run ID run_20261211_Bandgap_PSRR, path /proj/PRJ-A1/analog/run_20261211_Bandgap_PSRR/log.txt",
+              "run ID run_20261211_Bandgap_settle, path /proj/PRJ-A1/analog/run_20261211_Bandgap_settle/log.txt",
+              "Updated trim table Bandgap_trim_20261211.xlsx on Confluence page."
+            ],
+            "eod_checkpoint": "All three MC runs completed, logs uploaded, and spec table updated; no license queue pending.",
+            "priority": "P0",
+            "risk_if_slip": "Missing TC/PSRR may push post‑layout sign‑off beyond 2027‑01‑08, causing tape‑out delay.",
+            "support": [
+              "Foundry FAE for PTAT model (I‑A1‑01).",
+              "CAD admin to prioritize license queue (I‑A1‑02)."
+            ],
+            "task_id": "A-103",
+            "technical_guidance": [
+              "Use Spectre with Monte Carlo option, 200 runs per corner, seed = 12345; enable mismatch for PTAT resistor (update model from I‑A1‑01).",
+              "Allocate 2 LSF nodes via bsub -n 8 -R \"span[hosts=1]\"; request 2 licenses (spectre, ade‑xl).",
+              "Post‑process with Python script calc_bandgap_mc.py to extract TC, PSRR, settle; log to /proj/PRJ-A1/analog/run_20261211_Bandgap_*."
+            ],
+            "today_goal": "Complete Monte Carlo (MC) runs for Bandgap TC, PSRR, and reference settle across TT, SS, and -40C corners; update trim tables."
+          },
+          {
+            "acceptance_criteria": [
+              "SNDR >= 66.0 dB @ fin=49.9 MHz, fs=100 MS/s, corner TT/25C – run ID run_20261211_CDAC_SNDR_TT",
+              "ENOB >= 10.6 bit (derived from SNDR) – same run ID",
+              "SNDR >= 65.5 dB @ SS/-40C – run ID run_20261211_CDAC_SNDR_SS",
+              "ENOB >= 10.5 bit @ SS/-40C – same run ID"
+            ],
+            "deliverables": [
+              "run ID run_20261211_CDAC_SNDR_TT, path /proj/PRJ-A1/analog/run_20261211_CDAC_SNDR_TT/log.txt",
+              "run ID run_20261211_CDAC_SNDR_SS, path /proj/PRJ-A1/analog/run_20261211_CDAC_SNDR_SS/log.txt",
+              "Performance summary PDF placed on Confluence."
+            ],
+            "eod_checkpoint": "Both TT and SS runs finished, SNDR/ENOB meet spec, logs uploaded.",
+            "priority": "P1",
+            "risk_if_slip": "Failure to meet ENOB may require redesign of DAC unit caps, impacting schedule.",
+            "support": [
+              "Layout team to provide updated extracted RC files (deadline 2026‑12‑12 09:00)."
+            ],
+            "task_id": "A-101",
+            "technical_guidance": [
+              "Extract parasitics with xACT RC (include metal‑2/3 coupling).",
+              "Run Spectre with post‑layout netlist; enable -rundir and -log; use 3‑sigma Monte Carlo (100 runs) for SS/-40C.",
+              "Use python_calc script calc_cdac_perf.py to compute SNDR/ENOB; verify FFT length 2^16, coherent sampling."
+            ],
+            "today_goal": "Re‑run post‑layout C‑DAC simulation with updated RC extraction; achieve SNDR >= 66 dB and ENOB >= 10.6 bits at TT, SS, and -40C."
+          }
+        ],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "Critical path: Bandgap TC & PSRR and C-DAC SNDR must meet spec before post‑layout sign‑off."
+        },
+        "manager_actions": [
+          "Prioritize license allocation for Spectre (request 2 additional licenses from CAD).",
+          "Escalate PTAT model request to foundry (I‑A1‑01)."
+        ],
+        "meetings": [
+          {
+            "agenda": "Review MC results, discuss trim updates, resolve license queue.",
+            "attendees": [
+              "Kevin Chang",
+              "CAD admin",
+              "Foundry FAE"
+            ],
+            "time": "13:30",
+            "title": "Bandgap MC Sync"
+          },
+          {
+            "agenda": "Validate RC extraction, set up Spectre runs, confirm FFT settings.",
+            "attendees": [
+              "Kevin Chang",
+              "Layout lead"
+            ],
+            "time": "15:30",
+            "title": "C‑DAC Post‑layout Review"
+          }
+        ],
+        "new_tasks": [],
+        "project_id": "PRJ-A1",
+        "rag": "Y",
+        "rag_reason": "P0 Bandgap spec failure and P1 C-DAC SNDR shortfall risk schedule slip.",
+        "yesterday_feedback": "No prior day report; focus on missing SS/-40C corners and Monte Carlo coverage."
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "兩項 P1 任務直接影響 RTL freeze 與 route timing 收斂，屬關鍵路徑"
+        },
+        "manager_actions": [
+          "監控 license queue，必要時向 CAD 提升 priority",
+          "於 14:00 召開 15 分鐘跨部門 sync，確認 CDC owner 指派進度"
+        ],
+        "meetings": [
+          {
+            "agenda": "確認每筆 waiver 的 owner，更新 Confluence 表格",
+            "attendees": [
+              "Ting Wu",
+              "John Lee (FAE)",
+              "Mei Chen (Layout)",
+              "Li Na (Verification)"
+            ],
+            "time": "14:00",
+            "title": "Cross‑Dept Sync – CDC Waiver Owner Assignment"
+          }
+        ],
+        "new_tasks": [],
+        "project_id": "PRJ-D1",
+        "rag": "G",
+        "rag_reason": "餘裕 +23.6 人天，系統燈號綠。",
+        "yesterday_feedback": "D-202 CDC/RDC sign‑off 仍有 15.59 CDC_unwaived、5.59 RDC_unwaived、4.38 waiver 無 owner；D-201 UVM regression coverage 96.95% 低於 99%，回歸通過率 98.82% 低於 99.5%，仍有 2.35 P0/P1 bugs。"
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "Critical P0 verification and loop stability before tape‑out."
+        },
+        "manager_actions": [
+          "Block license queue for ngspice until EOD.",
+          "Escalate any missing corner files to IP vendor."
+        ],
+        "meetings": [
+          {
+            "agenda": "Review SPMI verification progress and loop compensation results.",
+            "attendees": [
+              "Eric Chen",
+              "Layout Lead",
+              "FAE"
+            ],
+            "time": "15:00-15:30",
+            "title": "Post‑layout Verification Sync"
+          }
+        ],
+        "new_tasks": [],
+        "project_id": "PRJ-P1",
+        "rag": "Y",
+        "rag_reason": "Overall schedule OK but P0 task slipping.",
+        "yesterday_feedback": "P-306 Reg_access 97.77% (<98), Reg_coverage 92.29% (<95), DVS_step_timing 0.8477 violations; P-301 Phase margin 49° (<55) at SS/-40C; P-303 Eff 87.48% (<88), Iq 29.82uA (>28)."
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "P0 timing signoff 與 P2 MBIST 為 tape-out 前關鍵路徑，需加速處理。"
+        },
+        "meetings": [
+          {
+            "agenda": "檢討最差 scenario WNS，決定 clock skew 調整策略",
+            "attendees": [
+              "Jason Lin",
+              "Brian Huang",
+              "Layout Lead",
+              "FAE_TSMC_N5"
+            ],
+            "time": "09:30",
+            "title": "MCMM STA Sync"
+          },
+          {
+            "agenda": "確認失敗 pattern 與 BIRA 修復進度",
+            "attendees": [
+              "Jason Lin",
+              "Brian Huang",
+              "DFT Lead"
+            ],
+            "time": "14:00",
+            "title": "MBIST Review"
+          }
+        ],
+        "new_tasks": [],
+        "project_id": "PRJ-S1",
+        "rag": "Y",
+        "rag_reason": "剩餘 0.9 人天餘裕，僅需集中解決關鍵 timing 與 MBIST 問題。",
+        "yesterday_feedback": "S-402 MBIST coverage 99.6% (target 100%)；S-401 DFT pattern count 19034 (>18000)；S-403 Setup_WNS_PBA -11.191ps (target >=0)；license 排隊 I-S1-01 仍未解決。"
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "P0 VCO spec failure and LNA NF risk are on critical path."
+        },
+        "manager_actions": [
+          "Escalate any license queue blockage immediately.",
+          "Review run logs before end of day."
+        ],
+        "meetings": [
+          {
+            "agenda": "Review VCO and LNA simulation results, discuss any blockers.",
+            "attendees": [
+              "Tina Liu",
+              "Jason Lin",
+              "CAD Admin",
+              "Foundry FAE"
+            ],
+            "time": "15:00",
+            "title": "RFIC Sync"
+          }
+        ],
+        "new_tasks": [],
+        "project_id": "PRJ-R1",
+        "rag": "Y",
+        "rag_reason": "Remaining effort within margin but critical specs pending.",
+        "yesterday_feedback": "No report submitted yesterday; ensure today's deliverables have run IDs and logs."
+      }
+    ],
+    "cross_project_notes": []
+  },
+  "assignment_notes": [
+    "PRJ-D1: 丟棄不存在的 task ['D-202-1', 'D-201-1']",
+    "PRJ-P1: 丟棄不存在的 task ['A-001', 'A-002']",
+    "PRJ-S1: 丟棄不存在的 task ['A-001', 'A-002']",
+    "PRJ-R1: 丟棄不存在的 task ['A-001-VCO-Perf', 'A-002-LNA-NFGain']"
+  ],
+  "usage_manager_assign": {
+    "PRJ-A1": {
+      "input": 3616,
+      "output": 1497,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-D1": {
+      "input": 3243,
+      "output": 1328,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-P1": {
+      "input": 3668,
+      "output": 1149,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-S1": {
+      "input": 3237,
+      "output": 1316,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-R1": {
+      "input": 3948,
+      "output": 1235,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    }
+  }
+}

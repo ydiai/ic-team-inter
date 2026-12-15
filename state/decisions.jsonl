@@ -43,3 +43,13 @@
 {"date": "2026-12-16", "kind": "budget", "project_id": "PRJ-P1", "summary": "effort=medium", "detail": "[mock] 依燈號"}
 {"date": "2026-12-16", "kind": "budget", "project_id": "PRJ-S1", "summary": "effort=high", "detail": "[mock] 依燈號"}
 {"date": "2026-12-16", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=medium", "detail": "[mock] 依燈號"}
+{"date": "2026-12-11", "kind": "budget", "project_id": "PRJ-A1", "summary": "effort=high", "detail": "Critical path: Bandgap TC & PSRR and C-DAC SNDR must meet spec before post‑layout sign‑off."}
+{"date": "2026-12-11", "kind": "assignment", "project_id": "PRJ-A1", "summary": "A-103(P0) Complete Monte Carlo (MC) runs for Bandgap TC, PSRR, and reference settle across TT, SS, and -40C corners; update trim tables.；A-101(P1) Re‑run post‑layout C‑DAC simulation with updated RC extraction; achieve SNDR >= 66 dB and ENOB >= 10.6 bits at TT, SS, and -40C."}
+{"date": "2026-12-11", "kind": "budget", "project_id": "PRJ-D1", "summary": "effort=high", "detail": "兩項 P1 任務直接影響 RTL freeze 與 route timing 收斂，屬關鍵路徑"}
+{"date": "2026-12-11", "kind": "assignment", "project_id": "PRJ-D1", "summary": ""}
+{"date": "2026-12-11", "kind": "budget", "project_id": "PRJ-P1", "summary": "effort=high", "detail": "Critical P0 verification and loop stability before tape‑out."}
+{"date": "2026-12-11", "kind": "assignment", "project_id": "PRJ-P1", "summary": ""}
+{"date": "2026-12-11", "kind": "budget", "project_id": "PRJ-S1", "summary": "effort=high", "detail": "P0 timing signoff 與 P2 MBIST 為 tape-out 前關鍵路徑，需加速處理。"}
+{"date": "2026-12-11", "kind": "assignment", "project_id": "PRJ-S1", "summary": ""}
+{"date": "2026-12-11", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=high", "detail": "P0 VCO spec failure and LNA NF risk are on critical path."}
+{"date": "2026-12-11", "kind": "assignment", "project_id": "PRJ-R1", "summary": ""}
