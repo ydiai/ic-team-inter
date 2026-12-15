@@ -30,6 +30,9 @@ env:
   TZ: Asia/Taipei
   PYTHONPATH: src
   MTK_MODEL: ${{ vars.MTK_MODEL || 'openai/gpt-oss-120b' }}
+  MTK_OPENROUTER_MODEL: ${{ vars.MTK_OPENROUTER_MODEL || 'openrouter/free' }}
+  MTK_MISTRAL_MODEL: ${{ vars.MTK_MISTRAL_MODEL || 'mistral-small-latest' }}
+  MTK_GEMINI_MODEL: ${{ vars.MTK_GEMINI_MODEL || 'gemini-2.5-flash' }}
   MTK_TPM_LIMIT: ${{ vars.MTK_TPM_LIMIT || '8000' }}   # Groq 免費層 8000；升級 Dev tier 後把 repo variable 設為 0
 
 jobs:
@@ -69,6 +72,9 @@ jobs:
         if: steps.chk.outputs.workday == 'true'
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           IN_MOCK: ${{ inputs.mock }}
           DAY: ${{ steps.chk.outputs.date }}
         run: |
@@ -83,7 +89,9 @@ jobs:
         run: |
           git config user.name "mtk-agents[bot]"
           git config user.email "mtk-agents@users.noreply.github.com"
-          git add -A state reports evidence
+          for p in state reports evidence; do
+            [ -e "$p" ] && git add -A "$p"
+          done
           git diff --cached --quiet && exit 0
           git commit -m "manager: 派工 $DAY"
           for i in 1 2 3; do git pull --rebase -q && git push && break || sleep 5; done
@@ -98,7 +106,7 @@ jobs:
   # ───────────── 2) 工程師收到派工後立刻開工（每專案一個實例） ─────────────
   engineers:
     needs: assign
-    if: always() && needs.assign.outputs.workday == 'true'
+    if: needs.assign.result == 'success' && needs.assign.outputs.workday == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
@@ -120,6 +128,9 @@ jobs:
       - name: Engineer works the day and reports
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           IN_MOCK: ${{ inputs.mock }}
           DAY: ${{ needs.assign.outputs.date }}
           PRJ: ${{ matrix.project }}
@@ -136,7 +147,7 @@ jobs:
   # ───────────── 3) 套用進度（程式把關）→ 主管審閱 → 週報 → 發佈 ─────────────
   review:
     needs: [assign, engineers]
-    if: always() && needs.assign.outputs.workday == 'true'
+    if: always() && needs.assign.result == 'success' && needs.assign.outputs.workday == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -156,6 +167,9 @@ jobs:
       - name: Manager reviews (applies reports → state → review)
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           IN_MOCK: ${{ inputs.mock }}
           DAY: ${{ needs.assign.outputs.date }}
         run: |
@@ -166,6 +180,9 @@ jobs:
         if: needs.assign.outputs.friday == 'true'
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           IN_MOCK: ${{ inputs.mock }}
           DAY: ${{ needs.assign.outputs.date }}
         run: |
@@ -178,7 +195,9 @@ jobs:
         run: |
           git config user.name "mtk-agents[bot]"
           git config user.email "mtk-agents@users.noreply.github.com"
-          git add -A state reports evidence
+          for p in state reports evidence; do
+            [ -e "$p" ] && git add -A "$p"
+          done
           git diff --cached --quiet && exit 0
           git commit -m "engineers+manager: 回報與審閱 $DAY"
           for i in 1 2 3; do git pull --rebase -q && git push && break || sleep 5; done
