@@ -1,0 +1,67 @@
+{
+  "PRJ-A1": [
+    {
+      "id": "R-A1-02",
+      "impact": "H",
+      "mitigation": "Accelerate Monte Carlo runs by reserving additional LSF licenses; parallelize across two nodes.",
+      "owner": "Kevin Chang",
+      "probability": "M",
+      "status": "open",
+      "title": "Bandgap TC >25 ppm at -40C",
+      "updated": "2026-12-15",
+      "opened": "2026-12-15"
+    }
+  ],
+  "PRJ-D1": [
+    {
+      "id": "R-D1-01",
+      "impact": "H",
+      "mitigation": "Enforce daily reporting compliance; if repeat, re‑allocate resources from layout team to assist timing closure.",
+      "owner": "Jason Lin",
+      "probability": "M",
+      "status": "open",
+      "title": "Missing daily reports causing schedule blind spot",
+      "updated": "2026-12-15",
+      "opened": "2026-12-15"
+    }
+  ],
+  "PRJ-P1": [
+    {
+      "id": "R-A1-01",
+      "impact": "M",
+      "mitigation": "Enforce daily report compliance; monitor license queue for ngspice runs.",
+      "owner": "Eric Chen",
+      "probability": "M",
+      "status": "open",
+      "title": "Post-layout loop verification delay due to missing simulation data",
+      "updated": "2026-12-15",
+      "opened": "2026-12-15"
+    }
+  ],
+  "PRJ-S1": [
+    {
+      "id": "R-A1-01",
+      "impact": "H",
+      "mitigation": "Enforce daily report compliance; assign backup engineer for critical path tasks.",
+      "owner": "Jason Lin",
+      "probability": "M",
+      "status": "open",
+      "title": "Missing daily report causing schedule uncertainty",
+      "updated": "2026-12-15",
+      "opened": "2026-12-15"
+    }
+  ],
+  "PRJ-R1": [
+    {
+      "id": "R-A1-01",
+      "impact": "H",
+      "mitigation": "Escalate missing data to manager; enforce daily reporting compliance; allocate backup resource if delay >1 day.",
+      "owner": "Jason Lin",
+      "probability": "M",
+      "status": "open",
+      "title": "Missing daily report may delay post‑layout signoff",
+      "updated": "2026-12-15",
+      "opened": "2026-12-15"
+    }
+  ]
+}

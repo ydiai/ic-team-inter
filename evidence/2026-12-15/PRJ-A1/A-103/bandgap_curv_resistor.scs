@@ -1,0 +1,9 @@
+* Bandgap with curvature compensation
+VDD vdd 0 DC 0.9
+VSS vss 0 DC 0
+XBG vdd vss vbg vbg bandgap_core
+Rcurv vbg vptat 2k
+Cdec vbg vss 10f
+.tran 1u 1m
+.meas tran tc_ppm FIND (dVbg/dT)*1e6
+.end

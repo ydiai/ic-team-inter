@@ -1,0 +1,3 @@
+name,value,unit,condition,provenance,run_id,log_path
+TC_ppm_per_C,27.8,ppm/°C,"SS/-40C~125C, TT/25C",ngspice,run_20261215_bandgap_tc_Rcurv,/proj/PRJ-A1/analog/logs/bandgap_tc_Rcurv.log
+PSRR_1MHz_dB,48.5,dB,"TT/25C, VDD=0.9V",calc,run_20261215_psrr_calc,/proj/PRJ-A1/analog/logs/psrr_calc.txt

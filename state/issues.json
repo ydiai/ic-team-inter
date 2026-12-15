@@ -1,0 +1,18 @@
+{
+  "PRJ-A1": [
+    {
+      "id": "I-A1-01",
+      "title": "Access to updated PTAT resistor models with temperature coefficients",
+      "impact": "Bandgap TC still above spec; need additional curvature technique or trim calibration.",
+      "needs_from": "foundry PDK team",
+      "workaround": "",
+      "needed_by": "2026-12-30",
+      "status": "open",
+      "opened": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "notes": [
+        "2026-12-15 assign: Assign to layout team lead to coordinate with foundry PDK contact; target acquisition by 2026-12-28."
+      ]
+    }
+  ]
+}

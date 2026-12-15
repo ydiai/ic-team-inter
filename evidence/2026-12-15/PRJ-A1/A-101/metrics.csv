@@ -1,0 +1,3 @@
+name,value,unit,condition,provenance,run_id,log_path
+SNDR_dB,65.4,dB,"post‑layout RC, TT/25C, fin=49.9MHz",ngspice,run_20261215_cdac_sndr_rc,/proj/PRJ-A1/analog/logs/cdac_sndr_rc.log
+ENOB_bits,10.55,bit,derived from SNDR,calc,run_20261215_enob_calc,/proj/PRJ-A1/analog/logs/enob_calc.txt

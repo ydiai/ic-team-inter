@@ -1,0 +1,2448 @@
+{
+  "version": 1,
+  "last_updated": "2026-12-15",
+  "projects": {
+    "PRJ-A1": {
+      "tasks": {
+        "A-101": {
+          "id": "A-101",
+          "project_id": "PRJ-A1",
+          "title": "C-DAC post-layout（xACT RC）重跑：SNDR/ENOB/INL/DNL",
+          "phase": "post-layout sim",
+          "effort_days": 8.0,
+          "progress": 57.0,
+          "status": "rework",
+          "due": "2027-01-06",
+          "deps": [],
+          "specs": [
+            {
+              "name": "SNDR",
+              "op": ">=",
+              "target": 66.0,
+              "unit": "dB",
+              "cond": "fin=49.9MHz fs=100MS/s, TT/25C, post-layout RCC"
+            },
+            {
+              "name": "ENOB",
+              "op": ">=",
+              "target": 10.6,
+              "unit": "bit",
+              "cond": "同上"
+            },
+            {
+              "name": "DNL_max",
+              "op": "<=",
+              "target": 0.6,
+              "unit": "LSB",
+              "cond": "MC 500 runs, 3σ"
+            },
+            {
+              "name": "INL_max",
+              "op": "<=",
+              "target": 1.0,
+              "unit": "LSB",
+              "cond": "MC 500 runs, 3σ"
+            },
+            {
+              "name": "Power",
+              "op": "<=",
+              "target": 1.6,
+              "unit": "mW",
+              "cond": "fs=100MS/s, VDD=0.9V, TT/25C"
+            }
+          ],
+          "measured": {
+            "SNDR": {
+              "value": 64.8,
+              "unit": "dB",
+              "date": "2026-12-12",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "ENOB": {
+              "value": 10.47,
+              "unit": "bit",
+              "date": "2026-12-12",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "DNL_max": {
+              "value": 0.52,
+              "unit": "LSB",
+              "date": "2026-12-12",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "INL_max": {
+              "value": 0.93,
+              "unit": "LSB",
+              "date": "2026-12-12",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Power": {
+              "value": 1.52,
+              "unit": "mW",
+              "date": "2026-12-12",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "SNDR_dB": {
+              "value": 65.4,
+              "unit": "dB",
+              "date": "2026-12-15",
+              "provenance": "ngspice",
+              "condition": "post‑layout RC, TT/25C, fin=49.9MHz",
+              "run_id": "run_20261215_cdac_sndr_rc",
+              "log_path": "/proj/PRJ-A1/analog/logs/cdac_sndr_rc.log"
+            },
+            "ENOB_bits": {
+              "value": 10.55,
+              "unit": "bit",
+              "date": "2026-12-15",
+              "provenance": "calc",
+              "condition": "derived from SNDR",
+              "run_id": "run_20261215_enob_calc",
+              "log_path": "/proj/PRJ-A1/analog/logs/enob_calc.txt"
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [
+            {
+              "date": "2026-12-15",
+              "progress": 57.0,
+              "status": "in_progress"
+            }
+          ],
+          "rework_count": 1
+        },
+        "A-102": {
+          "id": "A-102",
+          "project_id": "PRJ-A1",
+          "title": "Comparator（dynamic latch + preamp）offset σ / noise / kickback MC",
+          "phase": "post-layout sim",
+          "effort_days": 5.0,
+          "progress": 70.0,
+          "status": "in_progress",
+          "due": "2026-12-24",
+          "deps": [],
+          "specs": [
+            {
+              "name": "Offset_sigma",
+              "op": "<=",
+              "target": 0.35,
+              "unit": "mV",
+              "cond": "MC N=1000, TT/25C 與 SS/-40C 皆需滿足"
+            },
+            {
+              "name": "Input_noise",
+              "op": "<=",
+              "target": 180,
+              "unit": "uVrms",
+              "cond": "transient noise, 10 周期平均"
+            },
+            {
+              "name": "Decision_time",
+              "op": "<=",
+              "target": 250,
+              "unit": "ps",
+              "cond": "ΔVin=1mV, SS/125C"
+            }
+          ],
+          "measured": {
+            "Offset_sigma": {
+              "value": 0.31,
+              "unit": "mV",
+              "date": "2026-12-11",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Input_noise": {
+              "value": 171,
+              "unit": "uVrms",
+              "date": "2026-12-11",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Decision_time": {
+              "value": 228,
+              "unit": "ps",
+              "date": "2026-12-11",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "A-103": {
+          "id": "A-103",
+          "project_id": "PRJ-A1",
+          "title": "Bandgap + Reference buffer：TC / PSRR / settling（-40~125C）",
+          "phase": "design/sim",
+          "effort_days": 6.0,
+          "progress": 42.0,
+          "status": "rework",
+          "due": "2026-12-30",
+          "deps": [],
+          "specs": [
+            {
+              "name": "VBG",
+              "op": "between",
+              "target": [
+                1.194,
+                1.206
+              ],
+              "unit": "V",
+              "cond": "trim 後, -40~125C, VDD±10%"
+            },
+            {
+              "name": "TC",
+              "op": "<=",
+              "target": 25,
+              "unit": "ppm/C",
+              "cond": "box method, trim 後"
+            },
+            {
+              "name": "PSRR_1MHz",
+              "op": ">=",
+              "target": 50,
+              "unit": "dB",
+              "cond": "VBG 節點, TT/25C"
+            },
+            {
+              "name": "Ref_settle_0p5LSB",
+              "op": "<=",
+              "target": 4.0,
+              "unit": "ns",
+              "cond": "VREFP 到 0.5LSB(=146uV) 內, SS/125C"
+            },
+            {
+              "name": "Iq",
+              "op": "<=",
+              "target": 180,
+              "unit": "uA",
+              "cond": "bandgap+buffer"
+            }
+          ],
+          "measured": {
+            "VBG": {
+              "value": 1.2008,
+              "unit": "V",
+              "date": "2026-12-10",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "TC": {
+              "value": 31.5,
+              "unit": "ppm/C",
+              "date": "2026-12-10",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "PSRR_1MHz": {
+              "value": 47.2,
+              "unit": "dB",
+              "date": "2026-12-10",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Ref_settle_0p5LSB": {
+              "value": 4.6,
+              "unit": "ns",
+              "date": "2026-12-10",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Iq": {
+              "value": 162,
+              "unit": "uA",
+              "date": "2026-12-10",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "TC_ppm_per_C": {
+              "value": 27.8,
+              "unit": "ppm/°C",
+              "date": "2026-12-15",
+              "provenance": "ngspice",
+              "condition": "SS/-40C~125C, TT/25C",
+              "run_id": "run_20261215_bandgap_tc_Rcurv",
+              "log_path": "/proj/PRJ-A1/analog/logs/bandgap_tc_Rcurv.log"
+            },
+            "PSRR_1MHz_dB": {
+              "value": 48.5,
+              "unit": "dB",
+              "date": "2026-12-15",
+              "provenance": "calc",
+              "condition": "TT/25C, VDD=0.9V",
+              "run_id": "run_20261215_psrr_calc",
+              "log_path": "/proj/PRJ-A1/analog/logs/psrr_calc.txt"
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [
+            {
+              "date": "2026-12-15",
+              "progress": 42.0,
+              "status": "in_progress"
+            }
+          ],
+          "rework_count": 1
+        },
+        "A-104": {
+          "id": "A-104",
+          "project_id": "PRJ-A1",
+          "title": "Layout review R2：C-DAC common-centroid、shielding、VREF 線 EM/IR",
+          "phase": "layout",
+          "effort_days": 5.0,
+          "progress": 30.0,
+          "status": "in_progress",
+          "due": "2027-01-08",
+          "deps": [
+            "A-101"
+          ],
+          "specs": [
+            {
+              "name": "VREFP_IR_drop",
+              "op": "<=",
+              "target": 100,
+              "unit": "uV",
+              "cond": "Voltus-Fi, 平均+峰值電流"
+            },
+            {
+              "name": "EM_margin_VREF",
+              "op": ">=",
+              "target": 20,
+              "unit": "%",
+              "cond": "110C Black's eq., 10yr"
+            },
+            {
+              "name": "DAC_mismatch_layout_parasitic",
+              "op": "<=",
+              "target": 0.5,
+              "unit": "%",
+              "cond": "單位電容寄生差 (xACT)"
+            }
+          ],
+          "measured": {
+            "VREFP_IR_drop": {
+              "value": 138,
+              "unit": "uV",
+              "date": "2026-12-09",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "EM_margin_VREF": {
+              "value": 14,
+              "unit": "%",
+              "date": "2026-12-09",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "A-105": {
+          "id": "A-105",
+          "project_id": "PRJ-A1",
+          "title": "Signoff：DRC / LVS / ERC / antenna / density / PERC(ESD-LUP)",
+          "phase": "signoff",
+          "effort_days": 4.0,
+          "progress": 10.0,
+          "status": "in_progress",
+          "due": "2027-01-15",
+          "deps": [
+            "A-104"
+          ],
+          "specs": [
+            {
+              "name": "DRC_violations",
+              "op": "<=",
+              "target": 0,
+              "unit": "count",
+              "cond": "Calibre; 僅限 foundry 核可 waiver"
+            },
+            {
+              "name": "LVS_mismatch",
+              "op": "<=",
+              "target": 0,
+              "unit": "count",
+              "cond": "含 dummy/well tie"
+            },
+            {
+              "name": "PERC_ESD_LUP_errors",
+              "op": "<=",
+              "target": 0,
+              "unit": "count",
+              "cond": "HBM2kV/CDM500V rules"
+            }
+          ],
+          "measured": {
+            "DRC_violations": {
+              "value": 126,
+              "unit": "count",
+              "date": "2026-12-08",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "LVS_mismatch": {
+              "value": 3,
+              "unit": "count",
+              "date": "2026-12-08",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "A-106": {
+          "id": "A-106",
+          "project_id": "PRJ-A1",
+          "title": "Tapeout package：GDS/OASIS、PVT corner matrix 報告、tapeout checklist",
+          "phase": "tapeout prep",
+          "effort_days": 3.0,
+          "progress": 0.0,
+          "status": "todo",
+          "due": "2027-01-20",
+          "deps": [
+            "A-101",
+            "A-102",
+            "A-103",
+            "A-105"
+          ],
+          "specs": [],
+          "measured": {},
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        }
+      }
+    },
+    "PRJ-D1": {
+      "tasks": {
+        "D-201": {
+          "id": "D-201",
+          "project_id": "PRJ-D1",
+          "title": "UVM regression 與 coverage closure（nightly 1,200 tests）",
+          "phase": "verification",
+          "effort_days": 12.0,
+          "progress": 62.0,
+          "status": "in_progress",
+          "due": "2026-12-23",
+          "deps": [],
+          "specs": [
+            {
+              "name": "Func_coverage",
+              "op": ">=",
+              "target": 99.0,
+              "unit": "%",
+              "cond": "covergroup 全域，排除已核准 exclusion"
+            },
+            {
+              "name": "Line_coverage",
+              "op": ">=",
+              "target": 98.0,
+              "unit": "%",
+              "cond": "VCS urg merge"
+            },
+            {
+              "name": "Toggle_coverage",
+              "op": ">=",
+              "target": 93.0,
+              "unit": "%",
+              "cond": "block-level"
+            },
+            {
+              "name": "Regression_pass_rate",
+              "op": ">=",
+              "target": 99.5,
+              "unit": "%",
+              "cond": "nightly 1,200 tests, 3 seeds"
+            },
+            {
+              "name": "Open_P0P1_bugs",
+              "op": "<=",
+              "target": 0,
+              "unit": "count",
+              "cond": "Jira"
+            }
+          ],
+          "measured": {
+            "Func_coverage": {
+              "value": 96.4,
+              "unit": "%",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Line_coverage": {
+              "value": 98.6,
+              "unit": "%",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Toggle_coverage": {
+              "value": 93.1,
+              "unit": "%",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Regression_pass_rate": {
+              "value": 98.7,
+              "unit": "%",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Open_P0P1_bugs": {
+              "value": 3,
+              "unit": "count",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "D-202": {
+          "id": "D-202",
+          "project_id": "PRJ-D1",
+          "title": "CDC / RDC sign-off（Spyglass）",
+          "phase": "verification",
+          "effort_days": 6.0,
+          "progress": 55.0,
+          "status": "in_progress",
+          "due": "2026-12-21",
+          "deps": [],
+          "specs": [
+            {
+              "name": "CDC_unwaived",
+              "op": "<=",
+              "target": 0,
+              "unit": "count",
+              "cond": "含 convergence/glitch/reconvergence"
+            },
+            {
+              "name": "RDC_unwaived",
+              "op": "<=",
+              "target": 0,
+              "unit": "count",
+              "cond": "async reset crossing"
+            },
+            {
+              "name": "Waiver_without_owner_signoff",
+              "op": "<=",
+              "target": 0,
+              "unit": "count",
+              "cond": "每條 waiver 需 CDC owner 簽核"
+            }
+          ],
+          "measured": {
+            "CDC_unwaived": {
+              "value": 21,
+              "unit": "count",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "RDC_unwaived": {
+              "value": 9,
+              "unit": "count",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Waiver_without_owner_signoff": {
+              "value": 6,
+              "unit": "count",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "D-203": {
+          "id": "D-203",
+          "project_id": "PRJ-D1",
+          "title": "Genus 綜合 + Formality LEC（RTL vs netlist）",
+          "phase": "synthesis",
+          "effort_days": 5.0,
+          "progress": 80.0,
+          "status": "in_progress",
+          "due": "2026-12-24",
+          "deps": [],
+          "specs": [
+            {
+              "name": "Synth_WNS",
+              "op": ">=",
+              "target": -60,
+              "unit": "ps",
+              "cond": "SSGNP_0p675v_m40c, pre-layout wire load"
+            },
+            {
+              "name": "Area",
+              "op": "<=",
+              "target": 2.35,
+              "unit": "mm2",
+              "cond": "含 macro/SRAM"
+            },
+            {
+              "name": "ICG_coverage",
+              "op": ">=",
+              "target": 92,
+              "unit": "%",
+              "cond": "clock gating 比例"
+            },
+            {
+              "name": "LEC_failing_points",
+              "op": "<=",
+              "target": 0,
+              "unit": "count",
+              "cond": "Formality"
+            }
+          ],
+          "measured": {
+            "Synth_WNS": {
+              "value": -52,
+              "unit": "ps",
+              "date": "2026-12-13",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Area": {
+              "value": 2.31,
+              "unit": "mm2",
+              "date": "2026-12-13",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "ICG_coverage": {
+              "value": 90.5,
+              "unit": "%",
+              "date": "2026-12-13",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "LEC_failing_points": {
+              "value": 2,
+              "unit": "count",
+              "date": "2026-12-13",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "D-204": {
+          "id": "D-204",
+          "project_id": "PRJ-D1",
+          "title": "Innovus route-stage timing closure（setup/hold/DRV/congestion）",
+          "phase": "implementation",
+          "effort_days": 14.0,
+          "progress": 25.0,
+          "status": "in_progress",
+          "due": "2027-01-29",
+          "deps": [
+            "D-203"
+          ],
+          "specs": [
+            {
+              "name": "Setup_WNS",
+              "op": ">=",
+              "target": 0,
+              "unit": "ps",
+              "cond": "SSGNP_0p675v_m40c_cworst_CCworst_T"
+            },
+            {
+              "name": "Setup_TNS",
+              "op": ">=",
+              "target": 0,
+              "unit": "ps",
+              "cond": "同上"
+            },
+            {
+              "name": "Hold_WNS",
+              "op": ">=",
+              "target": 0,
+              "unit": "ps",
+              "cond": "FFGNP_0p825v_125c_cbest_CCbest"
+            },
+            {
+              "name": "DRV_violations",
+              "op": "<=",
+              "target": 0,
+              "unit": "count",
+              "cond": "max_tran/max_cap/max_fanout"
+            },
+            {
+              "name": "Congestion_overflow",
+              "op": "<=",
+              "target": 0.05,
+              "unit": "%",
+              "cond": "H+V GRC overflow"
+            }
+          ],
+          "measured": {
+            "Setup_WNS": {
+              "value": -38,
+              "unit": "ps",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Setup_TNS": {
+              "value": -4812,
+              "unit": "ps",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Hold_WNS": {
+              "value": -12,
+              "unit": "ps",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "DRV_violations": {
+              "value": 143,
+              "unit": "count",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Congestion_overflow": {
+              "value": 0.11,
+              "unit": "%",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "D-205": {
+          "id": "D-205",
+          "project_id": "PRJ-D1",
+          "title": "Power / IR / EM（PrimePower + Voltus）",
+          "phase": "signoff",
+          "effort_days": 7.0,
+          "progress": 20.0,
+          "status": "in_progress",
+          "due": "2027-02-04",
+          "deps": [
+            "D-204"
+          ],
+          "specs": [
+            {
+              "name": "Total_power_4K60_HEVC",
+              "op": "<=",
+              "target": 410,
+              "unit": "mW",
+              "cond": "TT 0.75V 85C, PrimePower + vector-based"
+            },
+            {
+              "name": "Leakage",
+              "op": "<=",
+              "target": 38,
+              "unit": "mW",
+              "cond": "TT 0.75V 85C"
+            },
+            {
+              "name": "Static_IR_drop",
+              "op": "<=",
+              "target": 2.5,
+              "unit": "%",
+              "cond": "of VDD"
+            },
+            {
+              "name": "Dynamic_IR_drop",
+              "op": "<=",
+              "target": 7.0,
+              "unit": "%",
+              "cond": "of VDD, vector-based worst window"
+            },
+            {
+              "name": "EM_violations",
+              "op": "<=",
+              "target": 0,
+              "unit": "count",
+              "cond": "signal+power EM"
+            }
+          ],
+          "measured": {
+            "Total_power_4K60_HEVC": {
+              "value": 436,
+              "unit": "mW",
+              "date": "2026-12-10",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Leakage": {
+              "value": 35.2,
+              "unit": "mW",
+              "date": "2026-12-10",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Static_IR_drop": {
+              "value": 2.1,
+              "unit": "%",
+              "date": "2026-12-10",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Dynamic_IR_drop": {
+              "value": 8.6,
+              "unit": "%",
+              "date": "2026-12-10",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "D-206": {
+          "id": "D-206",
+          "project_id": "PRJ-D1",
+          "title": "UPF 低功耗驗證（PSO / isolation / retention / level shifter）",
+          "phase": "verification",
+          "effort_days": 4.0,
+          "progress": 45.0,
+          "status": "in_progress",
+          "due": "2026-12-28",
+          "deps": [],
+          "specs": [
+            {
+              "name": "LP_static_errors",
+              "op": "<=",
+              "target": 0,
+              "unit": "count",
+              "cond": "VC LP"
+            },
+            {
+              "name": "PSO_sequence_sim_pass",
+              "op": ">=",
+              "target": 100,
+              "unit": "%",
+              "cond": "power on/off/retention sequences"
+            },
+            {
+              "name": "Missing_level_shifter",
+              "op": "<=",
+              "target": 0,
+              "unit": "count",
+              "cond": "multi-voltage 邊界"
+            }
+          ],
+          "measured": {
+            "LP_static_errors": {
+              "value": 14,
+              "unit": "count",
+              "date": "2026-12-13",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "PSO_sequence_sim_pass": {
+              "value": 88,
+              "unit": "%",
+              "date": "2026-12-13",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Missing_level_shifter": {
+              "value": 0,
+              "unit": "count",
+              "date": "2026-12-13",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        }
+      }
+    },
+    "PRJ-P1": {
+      "tasks": {
+        "P-301": {
+          "id": "P-301",
+          "project_id": "PRJ-P1",
+          "title": "Peak-current-mode 迴路：compensation + slope comp，跨 PVT 穩定度",
+          "phase": "post-layout sim",
+          "effort_days": 9.0,
+          "progress": 58.0,
+          "status": "in_progress",
+          "due": "2026-12-26",
+          "deps": [],
+          "specs": [
+            {
+              "name": "Phase_margin_worst",
+              "op": ">=",
+              "target": 55,
+              "unit": "deg",
+              "cond": "SS/-40C/VIN=2.5V/VOUT=1.1V/8A, fsw=2.4MHz"
+            },
+            {
+              "name": "Gain_margin_worst",
+              "op": ">=",
+              "target": 10,
+              "unit": "dB",
+              "cond": "同上"
+            },
+            {
+              "name": "Crossover_fc",
+              "op": "between",
+              "target": [
+                300,
+                450
+              ],
+              "unit": "kHz",
+              "cond": "fsw/8~fsw/5.3"
+            },
+            {
+              "name": "Subharmonic_oscillation",
+              "op": "<=",
+              "target": 0,
+              "unit": "count",
+              "cond": "D>50% 條件 (VIN=2.5V,VOUT=1.1V...)"
+            }
+          ],
+          "measured": {
+            "Phase_margin_worst": {
+              "value": 49,
+              "unit": "deg",
+              "date": "2026-12-12",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Gain_margin_worst": {
+              "value": 12.4,
+              "unit": "dB",
+              "date": "2026-12-12",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Crossover_fc": {
+              "value": 372,
+              "unit": "kHz",
+              "date": "2026-12-12",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Subharmonic_oscillation": {
+              "value": 0,
+              "unit": "count",
+              "date": "2026-12-12",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "P-302": {
+          "id": "P-302",
+          "project_id": "PRJ-P1",
+          "title": "Load transient 與 DVS（0.6↔1.0V）動態響應",
+          "phase": "post-layout sim",
+          "effort_days": 6.0,
+          "progress": 45.0,
+          "status": "in_progress",
+          "due": "2027-01-05",
+          "deps": [
+            "P-301"
+          ],
+          "specs": [
+            {
+              "name": "Undershoot",
+              "op": "<=",
+              "target": 35,
+              "unit": "mV",
+              "cond": "0.5→6A, 3A/us, VIN=3.8V, VOUT=0.9V"
+            },
+            {
+              "name": "Recovery_time_1pct",
+              "op": "<=",
+              "target": 5,
+              "unit": "us",
+              "cond": "回到 ±1%"
+            },
+            {
+              "name": "DVS_overshoot",
+              "op": "<=",
+              "target": 15,
+              "unit": "mV",
+              "cond": "0.6→1.0V @10mV/us, 滿載 4A"
+            }
+          ],
+          "measured": {
+            "Undershoot": {
+              "value": 41,
+              "unit": "mV",
+              "date": "2026-12-11",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Recovery_time_1pct": {
+              "value": 4.3,
+              "unit": "us",
+              "date": "2026-12-11",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "DVS_overshoot": {
+              "value": 12,
+              "unit": "mV",
+              "date": "2026-12-11",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "P-303": {
+          "id": "P-303",
+          "project_id": "PRJ-P1",
+          "title": "效率 / Iq（FPWM、PFM、ULP 模式），Dead-time 與 ZCD 調校",
+          "phase": "post-layout sim",
+          "effort_days": 5.0,
+          "progress": 60.0,
+          "status": "in_progress",
+          "due": "2026-12-30",
+          "deps": [],
+          "specs": [
+            {
+              "name": "Eff_peak",
+              "op": ">=",
+              "target": 91.5,
+              "unit": "%",
+              "cond": "VIN=3.8V VOUT=0.9V IOUT=2A, L=0.33uH DCR=9mΩ, 2.4MHz"
+            },
+            {
+              "name": "Eff_full_load_8A",
+              "op": ">=",
+              "target": 88.0,
+              "unit": "%",
+              "cond": "同上 IOUT=8A"
+            },
+            {
+              "name": "Eff_10mA_PFM",
+              "op": ">=",
+              "target": 78.0,
+              "unit": "%",
+              "cond": "VIN=3.8V VOUT=0.9V"
+            },
+            {
+              "name": "Iq_PFM",
+              "op": "<=",
+              "target": 28,
+              "unit": "uA",
+              "cond": "no load, VIN=3.8V"
+            }
+          ],
+          "measured": {
+            "Eff_peak": {
+              "value": 91.9,
+              "unit": "%",
+              "date": "2026-12-12",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Eff_full_load_8A": {
+              "value": 87.2,
+              "unit": "%",
+              "date": "2026-12-12",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Eff_10mA_PFM": {
+              "value": 77.1,
+              "unit": "%",
+              "date": "2026-12-12",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Iq_PFM": {
+              "value": 31,
+              "unit": "uA",
+              "date": "2026-12-12",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "P-304": {
+          "id": "P-304",
+          "project_id": "PRJ-P1",
+          "title": "保護機制 FMEA：OCP(peak+valley) / SCP hiccup / UVLO / OVP / OTP",
+          "phase": "design/sim",
+          "effort_days": 7.0,
+          "progress": 35.0,
+          "status": "in_progress",
+          "due": "2027-01-12",
+          "deps": [],
+          "specs": [
+            {
+              "name": "OCP_peak_limit",
+              "op": "between",
+              "target": [
+                10.1,
+                11.9
+              ],
+              "unit": "A",
+              "cond": "標稱 11A ±8%, 跨 PVT"
+            },
+            {
+              "name": "UVLO_rising",
+              "op": "between",
+              "target": [
+                2.3,
+                2.4
+              ],
+              "unit": "V",
+              "cond": "跨 PVT, hysteresis>=150mV"
+            },
+            {
+              "name": "OVP_threshold_over_VOUT",
+              "op": "between",
+              "target": [
+                9,
+                15
+              ],
+              "unit": "%",
+              "cond": "跨 PVT"
+            },
+            {
+              "name": "OTP_shutdown",
+              "op": "between",
+              "target": [
+                145,
+                155
+              ],
+              "unit": "C",
+              "cond": "OTP trim 後"
+            },
+            {
+              "name": "Hiccup_FMEA_cases_pass",
+              "op": ">=",
+              "target": 100,
+              "unit": "%",
+              "cond": "FMEA 表所有 case"
+            }
+          ],
+          "measured": {
+            "OCP_peak_limit": {
+              "value": 11.3,
+              "unit": "A",
+              "date": "2026-12-09",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "UVLO_rising": {
+              "value": 2.36,
+              "unit": "V",
+              "date": "2026-12-09",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "OTP_shutdown": {
+              "value": 151,
+              "unit": "C",
+              "date": "2026-12-09",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Hiccup_FMEA_cases_pass": {
+              "value": 72,
+              "unit": "%",
+              "date": "2026-12-09",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "P-305": {
+          "id": "P-305",
+          "project_id": "PRJ-P1",
+          "title": "Power stage layout：LDMOS Rdson/寄生、SW node ringing、EM、SOA、HV ESD",
+          "phase": "layout",
+          "effort_days": 8.0,
+          "progress": 40.0,
+          "status": "in_progress",
+          "due": "2027-01-19",
+          "deps": [],
+          "specs": [
+            {
+              "name": "Rdson_HS_125C",
+              "op": "<=",
+              "target": 24,
+              "unit": "mΩ",
+              "cond": "post-layout 擷取，含 metal+bond 路徑"
+            },
+            {
+              "name": "Rdson_LS_125C",
+              "op": "<=",
+              "target": 14,
+              "unit": "mΩ",
+              "cond": "同上"
+            },
+            {
+              "name": "SW_node_peak",
+              "op": "<=",
+              "target": 6.8,
+              "unit": "V",
+              "cond": "VIN=5.5V, 8A turn-off; LDMOS BVdss margin"
+            },
+            {
+              "name": "EM_margin_power_metal",
+              "op": ">=",
+              "target": 15,
+              "unit": "%",
+              "cond": "125C, 10 yr, Totem"
+            },
+            {
+              "name": "ESD_HBM",
+              "op": ">=",
+              "target": 2000,
+              "unit": "V",
+              "cond": "TLP/ESD sim, HV pin 與 SW"
+            }
+          ],
+          "measured": {
+            "Rdson_HS_125C": {
+              "value": 25.6,
+              "unit": "mΩ",
+              "date": "2026-12-10",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Rdson_LS_125C": {
+              "value": 13.2,
+              "unit": "mΩ",
+              "date": "2026-12-10",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "SW_node_peak": {
+              "value": 6.4,
+              "unit": "V",
+              "date": "2026-12-10",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "EM_margin_power_metal": {
+              "value": 11,
+              "unit": "%",
+              "date": "2026-12-10",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "P-306": {
+          "id": "P-306",
+          "project_id": "PRJ-P1",
+          "title": "SPMI slave / DVS controller / OTP trim readback 驗證（SV+UVM-lite）",
+          "phase": "verification",
+          "effort_days": 5.0,
+          "progress": 70.0,
+          "status": "in_progress",
+          "due": "2026-12-24",
+          "deps": [],
+          "specs": [
+            {
+              "name": "Reg_access_tests_pass",
+              "op": ">=",
+              "target": 100,
+              "unit": "%",
+              "cond": "SPMI R/W/ext-R/W/ARB"
+            },
+            {
+              "name": "Reg_coverage",
+              "op": ">=",
+              "target": 95,
+              "unit": "%",
+              "cond": "uvm_reg"
+            },
+            {
+              "name": "DVS_step_timing_violations",
+              "op": "<=",
+              "target": 0,
+              "unit": "count",
+              "cond": "6.25mV/step, 10mV/us slew config"
+            }
+          ],
+          "measured": {
+            "Reg_access_tests_pass": {
+              "value": 97,
+              "unit": "%",
+              "date": "2026-12-13",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Reg_coverage": {
+              "value": 91,
+              "unit": "%",
+              "date": "2026-12-13",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "DVS_step_timing_violations": {
+              "value": 1,
+              "unit": "count",
+              "date": "2026-12-13",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        }
+      }
+    },
+    "PRJ-S1": {
+      "tasks": {
+        "S-401": {
+          "id": "S-401",
+          "project_id": "PRJ-S1",
+          "title": "DFT：scan ATPG（stuck-at / transition）與 OCC、compression",
+          "phase": "DFT",
+          "effort_days": 6.0,
+          "progress": 78.0,
+          "status": "in_progress",
+          "due": "2026-12-22",
+          "deps": [],
+          "specs": [
+            {
+              "name": "SA_coverage",
+              "op": ">=",
+              "target": 99.2,
+              "unit": "%",
+              "cond": "test coverage, compressed"
+            },
+            {
+              "name": "TDF_coverage",
+              "op": ">=",
+              "target": 97.5,
+              "unit": "%",
+              "cond": "transition delay, OCC 啟用"
+            },
+            {
+              "name": "Pattern_count",
+              "op": "<=",
+              "target": 18000,
+              "unit": "count",
+              "cond": "SA+TDF 合計"
+            },
+            {
+              "name": "Compression_ratio",
+              "op": ">=",
+              "target": 60,
+              "unit": "x",
+              "cond": "XOR compressor"
+            }
+          ],
+          "measured": {
+            "SA_coverage": {
+              "value": 99.31,
+              "unit": "%",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "TDF_coverage": {
+              "value": 96.9,
+              "unit": "%",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Pattern_count": {
+              "value": 19400,
+              "unit": "count",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Compression_ratio": {
+              "value": 58,
+              "unit": "x",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "S-402": {
+          "id": "S-402",
+          "project_id": "PRJ-S1",
+          "title": "MBIST（482 instances）+ BIRA repair + 閘級模擬",
+          "phase": "DFT",
+          "effort_days": 5.0,
+          "progress": 85.0,
+          "status": "in_progress",
+          "due": "2026-12-18",
+          "deps": [],
+          "specs": [
+            {
+              "name": "MBIST_memory_coverage",
+              "op": ">=",
+              "target": 100,
+              "unit": "%",
+              "cond": "482/482"
+            },
+            {
+              "name": "MBIST_GLS_pass",
+              "op": ">=",
+              "target": 100,
+              "unit": "%",
+              "cond": "gate-level SDF sim, 全 corner 中選 3"
+            },
+            {
+              "name": "MBIST_test_time",
+              "op": "<=",
+              "target": 18,
+              "unit": "ms",
+              "cond": "parallel groups, 200MHz"
+            }
+          ],
+          "measured": {
+            "MBIST_memory_coverage": {
+              "value": 99.6,
+              "unit": "%",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "MBIST_GLS_pass": {
+              "value": 92,
+              "unit": "%",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "MBIST_test_time": {
+              "value": 16.8,
+              "unit": "ms",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "S-403": {
+          "id": "S-403",
+          "project_id": "PRJ-S1",
+          "title": "MCMM STA signoff（PrimeTime，14 scenarios，PBA + SI）",
+          "phase": "signoff",
+          "effort_days": 12.0,
+          "progress": 70.0,
+          "status": "in_progress",
+          "due": "2027-01-06",
+          "deps": [
+            "S-404"
+          ],
+          "specs": [
+            {
+              "name": "Setup_WNS_PBA",
+              "op": ">=",
+              "target": 0,
+              "unit": "ps",
+              "cond": "所有 setup scenarios"
+            },
+            {
+              "name": "Hold_WNS",
+              "op": ">=",
+              "target": 0,
+              "unit": "ps",
+              "cond": "所有 hold scenarios"
+            },
+            {
+              "name": "DRV_violations",
+              "op": "<=",
+              "target": 0,
+              "unit": "count",
+              "cond": "max_tran/cap"
+            },
+            {
+              "name": "MinPulse_ClockGating_viol",
+              "op": "<=",
+              "target": 0,
+              "unit": "count",
+              "cond": "min pulse width / clock gating"
+            }
+          ],
+          "measured": {
+            "Setup_WNS_PBA": {
+              "value": -14,
+              "unit": "ps",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Hold_WNS": {
+              "value": -9,
+              "unit": "ps",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "DRV_violations": {
+              "value": 6,
+              "unit": "count",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "MinPulse_ClockGating_viol": {
+              "value": 2,
+              "unit": "count",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "S-404": {
+          "id": "S-404",
+          "project_id": "PRJ-S1",
+          "title": "Metal-only ECO（spare cell）：setup/hold fix 迭代",
+          "phase": "ECO",
+          "effort_days": 8.0,
+          "progress": 50.0,
+          "status": "in_progress",
+          "due": "2027-01-08",
+          "deps": [],
+          "specs": [
+            {
+              "name": "ECO_iterations_remaining",
+              "op": "<=",
+              "target": 2,
+              "unit": "count",
+              "cond": "tapeout 前預算"
+            },
+            {
+              "name": "Spare_cell_utilization",
+              "op": "<=",
+              "target": 85,
+              "unit": "%",
+              "cond": "dedicated spare cells"
+            },
+            {
+              "name": "ECO_LEC_failing",
+              "op": "<=",
+              "target": 0,
+              "unit": "count",
+              "cond": "Formality/Conformal ECO"
+            },
+            {
+              "name": "Post_ECO_DRC",
+              "op": "<=",
+              "target": 0,
+              "unit": "count",
+              "cond": "ECO 後 incremental DRC"
+            }
+          ],
+          "measured": {
+            "ECO_iterations_remaining": {
+              "value": 3,
+              "unit": "count",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Spare_cell_utilization": {
+              "value": 78,
+              "unit": "%",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "ECO_LEC_failing": {
+              "value": 0,
+              "unit": "count",
+              "date": "2026-12-14",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "S-405": {
+          "id": "S-405",
+          "project_id": "PRJ-S1",
+          "title": "Physical signoff：Calibre DRC/LVS/ERC/antenna/density/DFM",
+          "phase": "signoff",
+          "effort_days": 6.0,
+          "progress": 35.0,
+          "status": "in_progress",
+          "due": "2027-01-12",
+          "deps": [
+            "S-404"
+          ],
+          "specs": [
+            {
+              "name": "DRC_violations",
+              "op": "<=",
+              "target": 0,
+              "unit": "count",
+              "cond": "waiver 需 foundry 核可"
+            },
+            {
+              "name": "LVS_mismatch",
+              "op": "<=",
+              "target": 0,
+              "unit": "count",
+              "cond": ""
+            },
+            {
+              "name": "Antenna_violations",
+              "op": "<=",
+              "target": 0,
+              "unit": "count",
+              "cond": "含 ECO 後"
+            },
+            {
+              "name": "Density_violations",
+              "op": "<=",
+              "target": 0,
+              "unit": "count",
+              "cond": "metal density window"
+            }
+          ],
+          "measured": {
+            "DRC_violations": {
+              "value": 214,
+              "unit": "count",
+              "date": "2026-12-13",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "LVS_mismatch": {
+              "value": 0,
+              "unit": "count",
+              "date": "2026-12-13",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Antenna_violations": {
+              "value": 17,
+              "unit": "count",
+              "date": "2026-12-13",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Density_violations": {
+              "value": 41,
+              "unit": "count",
+              "date": "2026-12-13",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "S-406": {
+          "id": "S-406",
+          "project_id": "PRJ-S1",
+          "title": "Package / PI / SI co-signoff（PDN impedance、SSO、package IR）",
+          "phase": "signoff",
+          "effort_days": 7.0,
+          "progress": 55.0,
+          "status": "in_progress",
+          "due": "2026-12-30",
+          "deps": [],
+          "specs": [
+            {
+              "name": "PDN_Z_target_flat",
+              "op": "<=",
+              "target": 3.1,
+              "unit": "mΩ",
+              "cond": "DC~300MHz, ΔV=5%·0.75V, ΔI=12A"
+            },
+            {
+              "name": "SSO_noise_pp",
+              "op": "<=",
+              "target": 50,
+              "unit": "mV",
+              "cond": "LPDDR5 IO bank"
+            },
+            {
+              "name": "Package_IR_drop",
+              "op": "<=",
+              "target": 15,
+              "unit": "mV",
+              "cond": "BGA substrate"
+            }
+          ],
+          "measured": {
+            "PDN_Z_target_flat": {
+              "value": 3.6,
+              "unit": "mΩ",
+              "date": "2026-12-12",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "SSO_noise_pp": {
+              "value": 46,
+              "unit": "mV",
+              "date": "2026-12-12",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Package_IR_drop": {
+              "value": 13,
+              "unit": "mV",
+              "date": "2026-12-12",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "S-407": {
+          "id": "S-407",
+          "project_id": "PRJ-S1",
+          "title": "Tapeout checklist / mask data prep（dummy fill、seal ring、GDS merge、TSMC-Online 提交）",
+          "phase": "tapeout prep",
+          "effort_days": 4.0,
+          "progress": 15.0,
+          "status": "in_progress",
+          "due": "2027-01-14",
+          "deps": [
+            "S-403",
+            "S-405"
+          ],
+          "specs": [],
+          "measured": {},
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        }
+      }
+    },
+    "PRJ-R1": {
+      "tasks": {
+        "R-501": {
+          "id": "R-501",
+          "project_id": "PRJ-R1",
+          "title": "LNA post-layout（EMX）：NF / Gain / S11 / IIP3（高增益模式）",
+          "phase": "post-layout sim",
+          "effort_days": 7.0,
+          "progress": 50.0,
+          "status": "in_progress",
+          "due": "2027-01-12",
+          "deps": [],
+          "specs": [
+            {
+              "name": "NF_worst",
+              "op": "<=",
+              "target": 2.0,
+              "unit": "dB",
+              "cond": "3.3~4.2GHz, 含 ESD+bond, SS/125C"
+            },
+            {
+              "name": "Gain_HG",
+              "op": ">=",
+              "target": 22,
+              "unit": "dB",
+              "cond": "TT/25C 中心頻"
+            },
+            {
+              "name": "S11_worst",
+              "op": "<=",
+              "target": -10,
+              "unit": "dB",
+              "cond": "3.3~4.2GHz"
+            },
+            {
+              "name": "IIP3_HG",
+              "op": ">=",
+              "target": -6,
+              "unit": "dBm",
+              "cond": "two-tone 100kHz 間隔, 中心頻"
+            },
+            {
+              "name": "Idc",
+              "op": "<=",
+              "target": 8.5,
+              "unit": "mA",
+              "cond": "VDD=1.0V"
+            }
+          ],
+          "measured": {
+            "NF_worst": {
+              "value": 2.15,
+              "unit": "dB",
+              "date": "2026-12-11",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Gain_HG": {
+              "value": 21.6,
+              "unit": "dB",
+              "date": "2026-12-11",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "S11_worst": {
+              "value": -9.1,
+              "unit": "dB",
+              "date": "2026-12-11",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "IIP3_HG": {
+              "value": -7.2,
+              "unit": "dBm",
+              "date": "2026-12-11",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Idc": {
+              "value": 8.1,
+              "unit": "mA",
+              "date": "2026-12-11",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "R-502": {
+          "id": "R-502",
+          "project_id": "PRJ-R1",
+          "title": "VCO（6.6–8.4GHz，÷2 → LO 3.3–4.2GHz）：相位雜訊 / 調頻範圍 / KVCO / FoM",
+          "phase": "post-layout sim",
+          "effort_days": 8.0,
+          "progress": 45.0,
+          "status": "in_progress",
+          "due": "2027-01-08",
+          "deps": [],
+          "specs": [
+            {
+              "name": "PN_1MHz_LO3p7G",
+              "op": "<=",
+              "target": -119,
+              "unit": "dBc/Hz",
+              "cond": "÷2 後 LO=3.7GHz, PSS/PNOISE, TT/25C"
+            },
+            {
+              "name": "Tuning_range",
+              "op": ">=",
+              "target": 26,
+              "unit": "%",
+              "cond": "6.6~8.4GHz + margin, 全 corner"
+            },
+            {
+              "name": "KVCO_variation",
+              "op": "<=",
+              "target": 15,
+              "unit": "%",
+              "cond": "±, 整段頻率"
+            },
+            {
+              "name": "VCO_FoM",
+              "op": ">=",
+              "target": 183,
+              "unit": "dBc/Hz",
+              "cond": "VCO 核心 @1MHz"
+            },
+            {
+              "name": "VCO_Idc",
+              "op": "<=",
+              "target": 9.0,
+              "unit": "mA",
+              "cond": "VDD=0.9V"
+            }
+          ],
+          "measured": {
+            "PN_1MHz_LO3p7G": {
+              "value": -117.4,
+              "unit": "dBc/Hz",
+              "date": "2026-12-10",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Tuning_range": {
+              "value": 25.1,
+              "unit": "%",
+              "date": "2026-12-10",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "KVCO_variation": {
+              "value": 17,
+              "unit": "%",
+              "date": "2026-12-10",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "VCO_FoM": {
+              "value": 181.7,
+              "unit": "dBc/Hz",
+              "date": "2026-12-10",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "VCO_Idc": {
+              "value": 8.8,
+              "unit": "mA",
+              "date": "2026-12-10",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "R-503": {
+          "id": "R-503",
+          "project_id": "PRJ-R1",
+          "title": "Fractional-N ΔΣ PLL（ref 38.4MHz，MASH 1-1-1）：jitter / spur / lock time",
+          "phase": "design/sim",
+          "effort_days": 9.0,
+          "progress": 35.0,
+          "status": "in_progress",
+          "due": "2027-01-15",
+          "deps": [
+            "R-502"
+          ],
+          "specs": [
+            {
+              "name": "Jitter_rms_10k_100M",
+              "op": "<=",
+              "target": 90,
+              "unit": "fs",
+              "cond": "整合 10kHz~100MHz, LO=3.7GHz"
+            },
+            {
+              "name": "Frac_spur_inband",
+              "op": "<=",
+              "target": -58,
+              "unit": "dBc",
+              "cond": "≤1MHz offset"
+            },
+            {
+              "name": "Lock_time",
+              "op": "<=",
+              "target": 25,
+              "unit": "us",
+              "cond": "跳頻 ±200MHz → 頻差<1kHz"
+            },
+            {
+              "name": "PLL_PM",
+              "op": ">=",
+              "target": 55,
+              "unit": "deg",
+              "cond": "loop BW≈600kHz"
+            }
+          ],
+          "measured": {
+            "Jitter_rms_10k_100M": {
+              "value": 104,
+              "unit": "fs",
+              "date": "2026-12-11",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Frac_spur_inband": {
+              "value": -55,
+              "unit": "dBc",
+              "date": "2026-12-11",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Lock_time": {
+              "value": 21,
+              "unit": "us",
+              "date": "2026-12-11",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "PLL_PM": {
+              "value": 58,
+              "unit": "deg",
+              "date": "2026-12-11",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "R-504": {
+          "id": "R-504",
+          "project_id": "PRJ-R1",
+          "title": "TX chain（DAC→BBF→upconv→PA driver）+ 系統 EVM budget（NR 100MHz, 256QAM）",
+          "phase": "system/sim",
+          "effort_days": 8.0,
+          "progress": 30.0,
+          "status": "in_progress",
+          "due": "2027-01-22",
+          "deps": [
+            "R-503"
+          ],
+          "specs": [
+            {
+              "name": "EVM_rms_256QAM",
+              "op": "<=",
+              "target": -38,
+              "unit": "dB",
+              "cond": "NR 100MHz, 30kHz SCS, TRX 自身 budget"
+            },
+            {
+              "name": "ACLR_adj",
+              "op": ">=",
+              "target": 47,
+              "unit": "dBc",
+              "cond": "含 PA driver 非線性 (AM-AM/AM-PM)"
+            },
+            {
+              "name": "LO_leakage",
+              "op": "<=",
+              "target": -45,
+              "unit": "dBc",
+              "cond": "校正後"
+            },
+            {
+              "name": "Image_rejection",
+              "op": ">=",
+              "target": 40,
+              "unit": "dBc",
+              "cond": "IQ calibration 後"
+            }
+          ],
+          "measured": {
+            "EVM_rms_256QAM": {
+              "value": -35.9,
+              "unit": "dB",
+              "date": "2026-12-09",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "ACLR_adj": {
+              "value": 45.2,
+              "unit": "dBc",
+              "date": "2026-12-09",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "LO_leakage": {
+              "value": -47,
+              "unit": "dBc",
+              "date": "2026-12-09",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "Image_rejection": {
+              "value": 38,
+              "unit": "dBc",
+              "date": "2026-12-09",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "R-505": {
+          "id": "R-505",
+          "project_id": "PRJ-R1",
+          "title": "EM 建模與隔離（電感 Q、VCO↔LNA 耦合、基板雜訊、VCO pulling）",
+          "phase": "post-layout sim",
+          "effort_days": 6.0,
+          "progress": 40.0,
+          "status": "in_progress",
+          "due": "2027-01-20",
+          "deps": [],
+          "specs": [
+            {
+              "name": "VCO_tank_Q",
+              "op": ">=",
+              "target": 18,
+              "unit": "",
+              "cond": "7.5GHz, EMX"
+            },
+            {
+              "name": "VCO_LNA_isolation",
+              "op": ">=",
+              "target": 50,
+              "unit": "dB",
+              "cond": "7.4GHz 耦合 S21, 含 deep n-well/guard ring"
+            },
+            {
+              "name": "VCO_pulling_spur",
+              "op": "<=",
+              "target": -60,
+              "unit": "dBc",
+              "cond": "PA driver 輸出 pulling 情境"
+            }
+          ],
+          "measured": {
+            "VCO_tank_Q": {
+              "value": 16.5,
+              "unit": "",
+              "date": "2026-12-08",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            },
+            "VCO_LNA_isolation": {
+              "value": 46,
+              "unit": "dB",
+              "date": "2026-12-08",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        },
+        "R-506": {
+          "id": "R-506",
+          "project_id": "PRJ-R1",
+          "title": "ESD-RF co-design：LNA input ESD cap、HBM/CDM、PERC",
+          "phase": "layout",
+          "effort_days": 4.0,
+          "progress": 20.0,
+          "status": "in_progress",
+          "due": "2027-01-26",
+          "deps": [
+            "R-501"
+          ],
+          "specs": [
+            {
+              "name": "ESD_cap_LNA_in",
+              "op": "<=",
+              "target": 75,
+              "unit": "fF",
+              "cond": "ESD + pad 總電容"
+            },
+            {
+              "name": "ESD_HBM",
+              "op": ">=",
+              "target": 2000,
+              "unit": "V",
+              "cond": "TLP/ESD sim"
+            },
+            {
+              "name": "ESD_CDM",
+              "op": ">=",
+              "target": 500,
+              "unit": "V",
+              "cond": "CDM sim"
+            }
+          ],
+          "measured": {
+            "ESD_cap_LNA_in": {
+              "value": 88,
+              "unit": "fF",
+              "date": "2026-12-07",
+              "provenance": "baseline",
+              "condition": "前週基準值（kickoff 時匯入）",
+              "run_id": "",
+              "log_path": ""
+            }
+          },
+          "priority": "P2",
+          "today_goal": "",
+          "history": [],
+          "rework_count": 0
+        }
+      }
+    }
+  }
+}

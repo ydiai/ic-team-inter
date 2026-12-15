@@ -1,0 +1,15 @@
+{"date": "2026-12-15", "kind": "change_request", "project_id": "PRJ-A1", "summary": "CR-20261215-A1-1 reject：Spec relaxation for Bandgap TC", "detail": "Spec relaxation to 28 ppm compromises reference accuracy at -40°C; alternative curvature techniques exist. Require engineering solution before spec change."}
+{"date": "2026-12-15", "kind": "issue", "project_id": "PRJ-A1", "summary": "I-A1-01 → assign", "detail": "Assign to layout team lead to coordinate with foundry PDK contact; target acquisition by 2026-12-28."}
+{"date": "2026-12-15", "kind": "task_verdict", "project_id": "PRJ-A1", "summary": "A-103 rework", "detail": "Missing MC data and low‑VDD corner; spec not met."}
+{"date": "2026-12-15", "kind": "task_verdict", "project_id": "PRJ-A1", "summary": "A-101 rework", "detail": "Model‑only SNDR; need full post‑layout extraction and MC."}
+{"date": "2026-12-15", "kind": "next_round", "project_id": "PRJ-A1", "summary": "A-103 P0：Achieve Bandgap TC <=25 ppm (3σ) and PSRR >=50 dB at TT and SS corners."}
+{"date": "2026-12-15", "kind": "next_round", "project_id": "PRJ-A1", "summary": "A-101 P0：Reach SNDR >=66 dB and ENOB >=10.6 bits post‑layout across all corners."}
+{"date": "2026-12-15", "kind": "task_verdict", "project_id": "PRJ-D1", "summary": "daily_report_20261215 rework", "detail": "Report missing; cannot verify progress."}
+{"date": "2026-12-15", "kind": "next_round", "project_id": "PRJ-D1", "summary": "STA-20261216 P0：Run post‑layout STA for SS, TT, FF corners at -40C/25C/125C, capture WNS and TNS."}
+{"date": "2026-12-15", "kind": "next_round", "project_id": "PRJ-D1", "summary": "CDC-20261216 P1：Finalize CDC waiver owner sign‑off and update CDC tracker."}
+{"date": "2026-12-15", "kind": "task_verdict", "project_id": "PRJ-P1", "summary": "T-POSTLAYOUT-LOOP rework", "detail": "Missing deliverables; cannot accept current status."}
+{"date": "2026-12-15", "kind": "next_round", "project_id": "PRJ-P1", "summary": "T-POSTLAYOUT-LOOP P0：Run post-layout closed-loop transient simulation for SS/-40C (VIN=2.5V, VOUT=0.5V, 8A) and FF/150C (VIN=5.5V, VOUT=1.1V, 8A)."}
+{"date": "2026-12-15", "kind": "task_verdict", "project_id": "PRJ-S1", "summary": "T-EC-20261215 rework", "detail": "Report missing; need evidence before acceptance."}
+{"date": "2026-12-15", "kind": "next_round", "project_id": "PRJ-S1", "summary": "TASK-MCMM-ANALYSIS-20261216 P0：Submit run IDs for MCMM timing analysis (pre/post-layout) covering SS, -40C, low VDD corners; include Monte Carlo runs (≥1000 runs, σ report)."}
+{"date": "2026-12-15", "kind": "task_verdict", "project_id": "PRJ-R1", "summary": "task_emco_signoff rework", "detail": "No evidence submitted; cannot accept progress."}
+{"date": "2026-12-15", "kind": "next_round", "project_id": "PRJ-R1", "summary": "task_emco_signoff P0：Run post‑layout EM co‑simulation for LNA/VCO/PLL across SS/-40C, TT/27C, and High‑Temp corners; collect NF, PN, and EVM contributions."}

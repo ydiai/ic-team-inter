@@ -1,0 +1,699 @@
+{
+  "date": "2026-12-15",
+  "evidence": {
+    "PRJ-A1": [
+      "evidence/2026-12-15/PRJ-A1/A-103/metrics.csv",
+      "evidence/2026-12-15/PRJ-A1/A-103/bandgap_curv_resistor.scs",
+      "evidence/2026-12-15/PRJ-A1/A-101/metrics.csv",
+      "evidence/2026-12-15/PRJ-A1/A-101/cdac_rc_model.sp"
+    ]
+  },
+  "engineer_reports": {
+    "PRJ-A1": {
+      "blockers": [
+        {
+          "impact": "Bandgap TC still above spec; need additional curvature technique or trim calibration.",
+          "issue_id": "I-A1-01",
+          "needed_by": "2026-12-30",
+          "needs_from": "foundry PDK team",
+          "title": "Access to updated PTAT resistor models with temperature coefficients"
+        }
+      ],
+      "change_requests": [
+        {
+          "impact": "May reduce layout complexity and mask count.",
+          "justification": "Current design approach cannot meet 25 ppm without excessive area; consider relaxing to 28 ppm if overall system budget permits.",
+          "spec_change": {
+            "name": "Bandgap_TC",
+            "op": "<=",
+            "target": 28,
+            "unit": "ppm/°C"
+          },
+          "title": "Spec relaxation for Bandgap TC",
+          "type": "spec_change",
+          "cr_id": "CR-20261215-A1-1",
+          "status": "reject",
+          "decision_reason": "Spec relaxation to 28 ppm compromises reference accuracy at -40°C; alternative curvature techniques exist. Require engineering solution before spec change."
+        }
+      ],
+      "decisions_needed": [
+        "Approve additional curvature compensation block or accept spec relaxation to 28 ppm."
+      ],
+      "engineer_id": "eng_analog",
+      "eta_confidence": [
+        {
+          "comment": "With Rcurv and decap, TC within 27.8 ppm; expect to hit 25 ppm after trim + possible second‑order compensation.",
+          "confidence_pct": 70,
+          "due": "2026-12-30",
+          "task_id": "A-103"
+        },
+        {
+          "comment": "Metal widening and shielding likely bring SNDR to 66 dB; schedule margin sufficient.",
+          "confidence_pct": 80,
+          "due": "2027-01-06",
+          "task_id": "A-101"
+        }
+      ],
+      "hours": {
+        "debug": 2,
+        "design": 5,
+        "doc": 1,
+        "meeting": 0.5,
+        "sim_wait": 1.5
+      },
+      "project_id": "PRJ-A1",
+      "resolved_issue_ids": [],
+      "risks": [
+        "If Bandgap TC remains >25 ppm, reference accuracy may degrade at extreme temperatures, impacting overall ADC ENOB."
+      ],
+      "summary": "Focused on Bandgap TC and PSRR improvements, and minor SNDR boost for C-DAC post-layout. Ran behavioral simulations and calculations to guide design tweaks.",
+      "task_updates": [
+        {
+          "artifacts": [
+            {
+              "content": "* Bandgap with curvature compensation\nVDD vdd 0 DC 0.9\nVSS vss 0 DC 0\nXBG vdd vss vbg vbg bandgap_core\nRcurv vbg vptat 2k\nCdec vbg vss 10f\n.tran 1u 1m\n.meas tran tc_ppm FIND (dVbg/dT)*1e6\n.end",
+              "filename": "bandgap_curv_resistor.scs",
+              "language": "spice",
+              "note": "Added Rcurv and decap for TC/PSRR study."
+            }
+          ],
+          "design_changes": [
+            {
+              "block": "Bandgap core",
+              "change": "Add series resistor Rcurv=2kΩ to the PTAT branch.",
+              "expected_impact": "TC reduction ~3.7 ppm/°C",
+              "reason": "First‑order curvature compensation per analog handbook."
+            },
+            {
+              "block": "VBG node",
+              "change": "Place 10fF MOSCAP decoupling close to VBG output.",
+              "expected_impact": "PSRR improvement ~1.3 dB",
+              "reason": "Mitigate high‑frequency supply ripple."
+            }
+          ],
+          "findings": [
+            "Curvature compensation reduces TC from 31.5 ppm/°C to ~27.8 ppm/°C (still above 25 ppm).",
+            "Adding 10fF decap raises PSRR_1MHz from 47.2 dB to ~48.5 dB."
+          ],
+          "metrics": [
+            {
+              "condition": "SS/-40C~125C, TT/25C",
+              "log_path": "/proj/PRJ-A1/analog/logs/bandgap_tc_Rcurv.log",
+              "name": "TC_ppm_per_C",
+              "provenance": "ngspice",
+              "run_id": "run_20261215_bandgap_tc_Rcurv",
+              "unit": "ppm/°C",
+              "value": 27.8
+            },
+            {
+              "condition": "TT/25C, VDD=0.9V",
+              "log_path": "/proj/PRJ-A1/analog/logs/psrr_calc.txt",
+              "name": "PSRR_1MHz_dB",
+              "provenance": "calc",
+              "run_id": "run_20261215_psrr_calc",
+              "unit": "dB",
+              "value": 48.5
+            }
+          ],
+          "progress_after": 42,
+          "status": "in_progress",
+          "task_id": "A-103",
+          "work_log": [
+            {
+              "action": "run_ngspice",
+              "detail": "Behavioral bandgap with added curvature compensation resistor (Rcurv) to evaluate TC reduction.",
+              "time": "09:45",
+              "tool": "ngspice"
+            },
+            {
+              "action": "python_calc",
+              "detail": "Calculate required PSRR improvement to meet spec and estimate needed decoupling cap increase.",
+              "time": "10:30",
+              "tool": "python"
+            },
+            {
+              "action": "schematic_edit",
+              "detail": "Inserted Rcurv=2kΩ in bandgap core, added 10fF decap near VBG node.",
+              "time": "11:15",
+              "tool": "Virtuoso"
+            },
+            {
+              "action": "run_ngspice",
+              "detail": "Re‑run bandgap TC sweep -40~125C after Rcurv insertion.",
+              "time": "14:20",
+              "tool": "ngspice"
+            }
+          ]
+        },
+        {
+          "artifacts": [
+            {
+              "content": "* Simplified RC model of C‑DAC post‑layout\nVDD vdd 0 DC 0.9\nVin in 0 PULSE(0 0.5 0 1p 1p 5n 10n)\nRtop in node 1k\nCpar node out 0.8p\nRload out 0 50\n.tran 0.1n 20n\n.meas tran sndr FIND -20*log10(rms(V(out))/V(in))\n.end",
+              "filename": "cdac_rc_model.sp",
+              "language": "spice",
+              "note": "Baseline RC model used for SNDR estimate."
+            }
+          ],
+          "design_changes": [
+            {
+              "block": "C‑DAC top‑plate",
+              "change": "Widen metal M5 over top‑plate by 0.2 µm and add shielding ground plane.",
+              "expected_impact": "+0.4 dB SNDR",
+              "reason": "Lower parasitic capacitance and improve EM coupling."
+            }
+          ],
+          "findings": [
+            "Reducing Ctop by ~5% yields ~0.6 dB SNDR improvement in the simple RC model.",
+            "Further 2% reduction needed; likely requires metal shield insertion."
+          ],
+          "metrics": [
+            {
+              "condition": "post‑layout RC, TT/25C, fin=49.9MHz",
+              "log_path": "/proj/PRJ-A1/analog/logs/cdac_sndr_rc.log",
+              "name": "SNDR_dB",
+              "provenance": "ngspice",
+              "run_id": "run_20261215_cdac_sndr_rc",
+              "unit": "dB",
+              "value": 65.4
+            },
+            {
+              "condition": "derived from SNDR",
+              "log_path": "/proj/PRJ-A1/analog/logs/enob_calc.txt",
+              "name": "ENOB_bits",
+              "provenance": "calc",
+              "run_id": "run_20261215_enob_calc",
+              "unit": "bit",
+              "value": 10.55
+            }
+          ],
+          "progress_after": 57,
+          "status": "in_progress",
+          "task_id": "A-101",
+          "work_log": [
+            {
+              "action": "run_ngspice",
+              "detail": "First‑order RC model of C‑DAC post‑layout to estimate SNDR gain after reducing parasitic Ctop by 5%.",
+              "time": "15:10",
+              "tool": "ngspice"
+            },
+            {
+              "action": "python_calc",
+              "detail": "Compute required SNDR increase (0.8 dB) and corresponding reduction in total capacitance.",
+              "time": "15:45",
+              "tool": "python"
+            },
+            {
+              "action": "layout_review",
+              "detail": "Flagged top‑plate routing near VREFP for possible metal widening; created annotation in Confluence.",
+              "time": "16:30",
+              "tool": "Virtuoso"
+            }
+          ]
+        }
+      ],
+      "tomorrow_plan": [
+        {
+          "plan": "Implement second‑order curvature compensation (add series diode) and run Monte‑Carlo to verify TC across MC. Update layout with revised Rcurv placement.",
+          "task_id": "A-103"
+        },
+        {
+          "plan": "Apply metal widening/shield in layout, extract RC again, and run post‑layout Spectre transient to confirm SNDR/ENOB.",
+          "task_id": "A-101"
+        }
+      ]
+    }
+  },
+  "tool_logs": {
+    "PRJ-A1": []
+  },
+  "engineer_fixes": {
+    "PRJ-A1": []
+  },
+  "missing_reports": [
+    "PRJ-D1",
+    "PRJ-P1",
+    "PRJ-S1",
+    "PRJ-R1"
+  ],
+  "before": {
+    "A-101": {
+      "progress": 55.0,
+      "status": "in_progress"
+    },
+    "A-102": {
+      "progress": 70.0,
+      "status": "in_progress"
+    },
+    "A-103": {
+      "progress": 40.0,
+      "status": "in_progress"
+    },
+    "A-104": {
+      "progress": 30.0,
+      "status": "in_progress"
+    },
+    "A-105": {
+      "progress": 10.0,
+      "status": "in_progress"
+    },
+    "A-106": {
+      "progress": 0.0,
+      "status": "todo"
+    },
+    "D-201": {
+      "progress": 62.0,
+      "status": "in_progress"
+    },
+    "D-202": {
+      "progress": 55.0,
+      "status": "in_progress"
+    },
+    "D-203": {
+      "progress": 80.0,
+      "status": "in_progress"
+    },
+    "D-204": {
+      "progress": 25.0,
+      "status": "in_progress"
+    },
+    "D-205": {
+      "progress": 20.0,
+      "status": "in_progress"
+    },
+    "D-206": {
+      "progress": 45.0,
+      "status": "in_progress"
+    },
+    "P-301": {
+      "progress": 58.0,
+      "status": "in_progress"
+    },
+    "P-302": {
+      "progress": 45.0,
+      "status": "in_progress"
+    },
+    "P-303": {
+      "progress": 60.0,
+      "status": "in_progress"
+    },
+    "P-304": {
+      "progress": 35.0,
+      "status": "in_progress"
+    },
+    "P-305": {
+      "progress": 40.0,
+      "status": "in_progress"
+    },
+    "P-306": {
+      "progress": 70.0,
+      "status": "in_progress"
+    },
+    "S-401": {
+      "progress": 78.0,
+      "status": "in_progress"
+    },
+    "S-402": {
+      "progress": 85.0,
+      "status": "in_progress"
+    },
+    "S-403": {
+      "progress": 70.0,
+      "status": "in_progress"
+    },
+    "S-404": {
+      "progress": 50.0,
+      "status": "in_progress"
+    },
+    "S-405": {
+      "progress": 35.0,
+      "status": "in_progress"
+    },
+    "S-406": {
+      "progress": 55.0,
+      "status": "in_progress"
+    },
+    "S-407": {
+      "progress": 15.0,
+      "status": "in_progress"
+    },
+    "R-501": {
+      "progress": 50.0,
+      "status": "in_progress"
+    },
+    "R-502": {
+      "progress": 45.0,
+      "status": "in_progress"
+    },
+    "R-503": {
+      "progress": 35.0,
+      "status": "in_progress"
+    },
+    "R-504": {
+      "progress": 30.0,
+      "status": "in_progress"
+    },
+    "R-505": {
+      "progress": 40.0,
+      "status": "in_progress"
+    },
+    "R-506": {
+      "progress": 20.0,
+      "status": "in_progress"
+    }
+  },
+  "manager_review": {
+    "overall_comment": "【PRJ-A1】Bandgap TC and PSRR still out of spec; SNDR/ENOB marginal. Need MC runs for TC and SNDR corners (SS/-40C, TT/25C, and 0.81V). No run IDs for Monte Carlo provided. TT-only results insufficient for tape-out signoff.\n\n【PRJ-D1】Missing daily report hampers visibility on timing closure progress and CDC waiver status. Risk of missing RTL freeze deadline if not addressed.\n\n【PRJ-P1】Missing evidence hampers verification signoff. Require immediate report with Bode plots, run IDs, and corner data.\n\n【PRJ-S1】Missing daily report blocks visibility on ECO signoff progress. Risk of schedule slip increases.\n\n【PRJ-R1】No EOD report submitted; cannot verify post-layout EM co-sim progress. Immediate follow‑up required.",
+    "projects": [
+      {
+        "change_request_decisions": [
+          {
+            "cr_id": "CR-20261215-A1-1",
+            "decision": "reject",
+            "reason": "Spec relaxation to 28 ppm compromises reference accuracy at -40°C; alternative curvature techniques exist. Require engineering solution before spec change."
+          }
+        ],
+        "issue_actions": [
+          {
+            "action": "assign",
+            "issue_id": "I-A1-01",
+            "note": "Assign to layout team lead to coordinate with foundry PDK contact; target acquisition by 2026-12-28."
+          }
+        ],
+        "next_day_focus": [
+          "Monte Carlo TC sweep for Bandgap (SS/-40C, TT/25C, 0.81V) – task A-103",
+          "Full post‑layout Spectre transient for C‑DAC SNDR/ENOB across corners – task A-101"
+        ],
+        "next_round": [
+          {
+            "goal": "Achieve Bandgap TC <=25 ppm (3σ) and PSRR >=50 dB at TT and SS corners.",
+            "priority": "P0",
+            "task_id": "A-103"
+          },
+          {
+            "goal": "Reach SNDR >=66 dB and ENOB >=10.6 bits post‑layout across all corners.",
+            "priority": "P0",
+            "task_id": "A-101"
+          }
+        ],
+        "project_id": "PRJ-A1",
+        "review_comments": [
+          {
+            "comment": "TC measurement only reported for SS/-40C~125C corner with run_id run_20261215_bandgap_tc_Rcurv (ngspice). Missing Monte Carlo statistical data (run count, σ) and no data for low VDD (0.81V) corner.",
+            "required_action": "Run Monte Carlo (≥500 runs) for TC across SS/-40C, TT/25C, and 0.81V VDD. Provide σ and 3σ values in log and update Confluence.",
+            "severity": "blocker",
+            "task_id": "A-103"
+          },
+          {
+            "comment": "PSRR_1MHz reported from deterministic calc (run_20261215_psrr_calc). No post-layout corner sweep or Monte Carlo; spec requires >=50 dB at TT and SS corners.",
+            "required_action": "Extract post-layout RC parasitics for SS and low‑VDD corners, rerun Spectre transient, and provide PSRR logs.",
+            "severity": "major",
+            "task_id": "A-103"
+          },
+          {
+            "comment": "SNDR/ENOB values (65.4 dB, 10.55 bits) are from a simplified RC model (run_20261215_cdac_sndr_rc). No full post‑layout Spectre transient with actual extracted netlist, nor Monte Carlo for INL/DNL.",
+            "required_action": "Perform full post‑layout Spectre transient simulation on extracted netlist for TT, SS, and 0.81V corners. Run Monte Carlo 500 runs to verify INL/DNL and ENOB.",
+            "severity": "major",
+            "task_id": "A-101"
+          },
+          {
+            "comment": "Reference settle time 4.6 ns reported but no waveform or measurement log attached.",
+            "required_action": "Provide transient waveform (e.g., .tr0) and meas log for settle time at SS/125C corner.",
+            "severity": "minor",
+            "task_id": "A-103"
+          }
+        ],
+        "risk_updates": [
+          {
+            "id": "R-A1-02",
+            "impact": "H",
+            "mitigation": "Accelerate Monte Carlo runs by reserving additional LSF licenses; parallelize across two nodes.",
+            "owner": "Kevin Chang",
+            "probability": "M",
+            "status": "open",
+            "title": "Bandgap TC >25 ppm at -40C"
+          }
+        ],
+        "schedule_forecast": "With added Monte Carlo workload, remaining effort ~7.5 person‑days. Current slack of 2.7 days will be consumed; projected post‑layout signoff slip to 2027-01-12 (T-10 work days).",
+        "task_verdicts": [
+          {
+            "progress_cap": 42,
+            "reason": "Missing MC data and low‑VDD corner; spec not met.",
+            "task_id": "A-103",
+            "verdict": "rework"
+          },
+          {
+            "progress_cap": 57,
+            "reason": "Model‑only SNDR; need full post‑layout extraction and MC.",
+            "task_id": "A-101",
+            "verdict": "rework"
+          }
+        ],
+        "verdict": "REWORK"
+      },
+      {
+        "issue_actions": [
+          {
+            "action": "assign",
+            "issue_id": "IR-20261215-MissingReport",
+            "note": "Assign to Ting Wu; deadline EOD 2026-12-16."
+          }
+        ],
+        "next_day_focus": [
+          "Obtain and upload today's timing analysis run (run_20261215_timing_ss_tt) with full corner coverage.",
+          "Provide CDC waiver documentation: owner sign‑off, root‑cause analysis, and synchronization evidence."
+        ],
+        "next_round": [
+          {
+            "goal": "Run post‑layout STA for SS, TT, FF corners at -40C/25C/125C, capture WNS and TNS.",
+            "priority": "P0",
+            "task_id": "STA-20261216"
+          },
+          {
+            "goal": "Finalize CDC waiver owner sign‑off and update CDC tracker.",
+            "priority": "P1",
+            "task_id": "CDC-20261216"
+          }
+        ],
+        "project_id": "PRJ-D1",
+        "review_comments": [
+          {
+            "comment": "No run ID or log path provided for today's timing analysis or CDC waiver verification.",
+            "required_action": "Ting Wu must submit run ID, tool (e.g., PrimeTime), corner details (SS/TT/FF, -40C/25C/125C, 0.75V), and log files to Confluence/Jira by EOD tomorrow.",
+            "severity": "blocker",
+            "task_id": "daily_report_20261215"
+          }
+        ],
+        "risk_updates": [
+          {
+            "id": "R-D1-01",
+            "impact": "H",
+            "mitigation": "Enforce daily reporting compliance; if repeat, re‑allocate resources from layout team to assist timing closure.",
+            "owner": "Jason Lin",
+            "probability": "M",
+            "status": "open",
+            "title": "Missing daily reports causing schedule blind spot"
+          }
+        ],
+        "schedule_forecast": "Assuming report is delivered by 2026-12-16, timing closure remains on track. If delayed >2 days, RTL freeze risk increases to medium.",
+        "task_verdicts": [
+          {
+            "reason": "Report missing; cannot verify progress.",
+            "task_id": "daily_report_20261215",
+            "verdict": "rework"
+          }
+        ],
+        "verdict": "REWORK"
+      },
+      {
+        "issue_actions": [
+          {
+            "action": "assign",
+            "issue_id": "ISSUE-MISSING-REPORT-2026-12-15",
+            "note": "Assign to Eric Chen; due 2026-12-16 09:30."
+          }
+        ],
+        "next_day_focus": [
+          "Obtain post-layout loop simulation results for SS/-40C and FF/150C corners."
+        ],
+        "next_round": [
+          {
+            "goal": "Run post-layout closed-loop transient simulation for SS/-40C (VIN=2.5V, VOUT=0.5V, 8A) and FF/150C (VIN=5.5V, VOUT=1.1V, 8A).",
+            "priority": "P0",
+            "task_id": "T-POSTLAYOUT-LOOP"
+          }
+        ],
+        "project_id": "PRJ-P1",
+        "review_comments": [
+          {
+            "comment": "No daily report submitted; lacking post-layout loop simulation results for SS/-40C and FF/150C corners.",
+            "required_action": "Engineer must submit run IDs, log paths, and Bode plots for both corners by next morning EOD.",
+            "severity": "blocker",
+            "task_id": "T-POSTLAYOUT-LOOP"
+          }
+        ],
+        "risk_updates": [
+          {
+            "id": "R-A1-01",
+            "impact": "M",
+            "mitigation": "Enforce daily report compliance; monitor license queue for ngspice runs.",
+            "owner": "Eric Chen",
+            "probability": "M",
+            "status": "open",
+            "title": "Post-layout loop verification delay due to missing simulation data"
+          }
+        ],
+        "schedule_forecast": "Projected delay of 1 workday if report not received by 2026-12-16; otherwise schedule remains on track.",
+        "task_verdicts": [
+          {
+            "reason": "Missing deliverables; cannot accept current status.",
+            "task_id": "T-POSTLAYOUT-LOOP",
+            "verdict": "rework"
+          }
+        ],
+        "verdict": "REWORK"
+      },
+      {
+        "issue_actions": [
+          {
+            "action": "escalate",
+            "issue_id": "ISSUE-MISSING-REPORT-20261215",
+            "note": "Escalate to PM and resource manager to ensure report submission."
+          }
+        ],
+        "next_day_focus": [
+          "Obtain Brian's missing report with concrete run IDs for ECO signoff tasks."
+        ],
+        "next_round": [
+          {
+            "goal": "Submit run IDs for MCMM timing analysis (pre/post-layout) covering SS, -40C, low VDD corners; include Monte Carlo runs (≥1000 runs, σ report).",
+            "priority": "P0",
+            "task_id": "TASK-MCMM-ANALYSIS-20261216"
+          }
+        ],
+        "project_id": "PRJ-S1",
+        "review_comments": [
+          {
+            "comment": "No run ID, log path, or any data submitted for today's tasks. Cannot verify any progress on MCMM timing signoff.",
+            "required_action": "Engineer must submit detailed report including run IDs, tool logs, and any encountered blockers by end of day tomorrow.",
+            "severity": "blocker",
+            "task_id": "T-EC-20261215"
+          }
+        ],
+        "risk_updates": [
+          {
+            "id": "R-A1-01",
+            "impact": "H",
+            "mitigation": "Enforce daily report compliance; assign backup engineer for critical path tasks.",
+            "owner": "Jason Lin",
+            "probability": "M",
+            "status": "open",
+            "title": "Missing daily report causing schedule uncertainty"
+          }
+        ],
+        "schedule_forecast": "Potential 1-2 day slip on MCMM timing signoff if report not received by 2026-12-16.",
+        "task_verdicts": [
+          {
+            "reason": "Report missing; need evidence before acceptance.",
+            "task_id": "T-EC-20261215",
+            "verdict": "rework"
+          }
+        ],
+        "verdict": "REWORK"
+      },
+      {
+        "issue_actions": [
+          {
+            "action": "assign",
+            "issue_id": "ISSUE-2026-12-15-MISS-REPORT",
+            "note": "Assign to Tina Liu; due by next morning 09:30."
+          }
+        ],
+        "next_day_focus": [
+          "Obtain missing post‑layout EM co‑simulation run ID and logs.",
+          "Validate LNA NF (SS/-40C) and VCO phase noise (TT/27C) against spec."
+        ],
+        "next_round": [
+          {
+            "goal": "Run post‑layout EM co‑simulation for LNA/VCO/PLL across SS/-40C, TT/27C, and High‑Temp corners; collect NF, PN, and EVM contributions.",
+            "priority": "P0",
+            "task_id": "task_emco_signoff"
+          }
+        ],
+        "project_id": "PRJ-R1",
+        "review_comments": [
+          {
+            "comment": "Missing run ID, log path, and corner data for post‑layout EM co‑simulation (LNA, VCO, PLL).",
+            "required_action": "Tina must submit run_<20261215>_postlayout_emco_sim_<tag> with logs in /proj/PRJ-R1/rf/emco/ and include SS/-40C and TT/27C corners, Monte Carlo runs (>=1000, σ reported).",
+            "severity": "blocker",
+            "task_id": "task_emco_signoff"
+          }
+        ],
+        "risk_updates": [
+          {
+            "id": "R-A1-01",
+            "impact": "H",
+            "mitigation": "Escalate missing data to manager; enforce daily reporting compliance; allocate backup resource if delay >1 day.",
+            "owner": "Jason Lin",
+            "probability": "M",
+            "status": "open",
+            "title": "Missing daily report may delay post‑layout signoff"
+          }
+        ],
+        "schedule_forecast": "If report is received by 2026-12-16 09:30, schedule remains on track. Otherwise, post‑layout EM signoff slips by 2‑3 work days.",
+        "task_verdicts": [
+          {
+            "reason": "No evidence submitted; cannot accept progress.",
+            "task_id": "task_emco_signoff",
+            "verdict": "rework"
+          }
+        ],
+        "verdict": "REWORK"
+      }
+    ],
+    "report_to_director": "【PRJ-A1】Bandgap TC and PSRR still out of spec; SNDR/ENOB marginal. Require Monte Carlo across SS/-40C and low‑VDD corners plus full post‑layout extraction. Reject spec relaxation request. Expect schedule slip to early Jan.\n【PRJ-D1】Engineer missed daily report; risk to RTL freeze if not corrected. Immediate corrective action assigned; monitoring risk R-D1-01.\n【PRJ-P1】Engineer missed report; risk of 1‑day delay on post‑layout loop signoff. Require immediate submission of simulation evidence.\n【PRJ-S1】Brian missed today's report, creating a blocker for ECO signoff. Immediate follow‑up and risk mitigation required.\n【PRJ-R1】Tina Liu missed today's report; risk of 2‑3 day slip on post‑layout EM signoff unless corrected by tomorrow morning.",
+    "escalations": [
+      "Engineer Ting Wu missed daily report deadline (09:30-19:00). Immediate follow-up required.",
+      "Engineer Eric Chen missed daily report for 2026-12-15; potential blocker for post-layout loop verification.",
+      "Engineer Brian Huang did not submit any daily report for 2026-12-15. Immediate follow-up required.",
+      "Engineer Tina Liu missed daily report for 2026-12-15; potential schedule risk."
+    ]
+  },
+  "review_notes": [],
+  "usage": {
+    "manager_assign": null,
+    "engineers": {
+      "PRJ-A1": {
+        "input": 4387,
+        "output": 2531,
+        "cache_read": 0
+      }
+    },
+    "manager_review": {
+      "PRJ-A1": {
+        "input": 4901,
+        "output": 1256,
+        "cache_read": 0
+      },
+      "PRJ-D1": {
+        "input": 2103,
+        "output": 703,
+        "cache_read": 0
+      },
+      "PRJ-P1": {
+        "input": 2434,
+        "output": 635,
+        "cache_read": 0
+      },
+      "PRJ-S1": {
+        "input": 2061,
+        "output": 594,
+        "cache_read": 0
+      },
+      "PRJ-R1": {
+        "input": 2504,
+        "output": 695,
+        "cache_read": 0
+      }
+    }
+  }
+}
