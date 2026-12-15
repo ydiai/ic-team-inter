@@ -108,16 +108,18 @@ class GroqLLM:
 
         from openai import OpenAI
 
-        # 依序建立可用後端清單：groq -> openrouter -> mistral -> gemini
         self.providers: list[dict[str, Any]] = []
+        self.client: Any = None
 
         groq_key = os.environ.get("GROQ_API_KEY", "").strip()
         if groq_key:
             from groq import Groq
+            groq_client = Groq(api_key=groq_key, max_retries=3, timeout=300.0)
+            self.client = groq_client
             self.providers.append({
                 "name": "groq",
                 "model": self.model,
-                "client": Groq(api_key=groq_key, max_retries=3, timeout=300.0),
+                "client": groq_client,
                 "exhausted": False,
                 "supports_reasoning_effort": True,
             })
@@ -168,11 +170,31 @@ class GroqLLM:
             })
 
         if not self.providers:
-            raise RuntimeError("未設定任何可用的 API Key（GROQ_API_KEY / OPENROUTER_API_KEY / MISTRAL_API_KEY / GEMINI_API_KEY）。")
+            raise RuntimeError(
+                "未設定任何可用的 API Key（GROQ_API_KEY / OPENROUTER_API_KEY / MISTRAL_API_KEY / GEMINI_API_KEY）。"
+            )
+
+    def _ensure_providers(self) -> list[dict[str, Any]]:
+        """相容以 __new__ 繞過 __init__ 並直接注入 self.client 的測試物件。"""
+        provs = getattr(self, "providers", None)
+        if provs:
+            return provs
+        stub_client = getattr(self, "client", None)
+        if stub_client is not None:
+            self.providers = [{
+                "name": "groq",
+                "model": getattr(self, "model", DEFAULT_MODEL),
+                "client": stub_client,
+                "exhausted": False,
+                "supports_reasoning_effort": True,
+            }]
+            return self.providers
+        self.providers = []
+        return self.providers
 
     @property
     def active_provider(self) -> dict[str, Any] | None:
-        for p in self.providers:
+        for p in self._ensure_providers():
             if not p["exhausted"]:
                 return p
         return None
@@ -261,7 +283,7 @@ class GroqLLM:
         """依序嘗試 groq -> openrouter -> mistral -> gemini；遇到額度/限流則切下一個。"""
         last_exc: Exception | None = None
 
-        for p in self.providers:
+        for p in self._ensure_providers():
             if p["exhausted"]:
                 continue
 
