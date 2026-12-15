@@ -106,8 +106,6 @@ class GroqLLM:
         if self.tpm:
             self.reasoning = os.environ.get("MTK_REASONING", "low")
 
-        from openai import OpenAI
-
         self.providers: list[dict[str, Any]] = []
         self.client: Any = None
 
@@ -124,50 +122,31 @@ class GroqLLM:
                 "supports_reasoning_effort": True,
             })
 
-        openrouter_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
-        if openrouter_key:
-            self.providers.append({
-                "name": "openrouter",
-                "model": DEFAULT_OPENROUTER_MODEL,
-                "client": OpenAI(
-                    api_key=openrouter_key,
-                    base_url=OPENROUTER_BASE_URL,
-                    max_retries=2,
-                    timeout=300.0,
-                ),
-                "exhausted": False,
-                "supports_reasoning_effort": False,
-            })
-
-        mistral_key = os.environ.get("MISTRAL_API_KEY", "").strip()
-        if mistral_key:
-            self.providers.append({
-                "name": "mistral",
-                "model": DEFAULT_MISTRAL_MODEL,
-                "client": OpenAI(
-                    api_key=mistral_key,
-                    base_url=MISTRAL_BASE_URL,
-                    max_retries=2,
-                    timeout=300.0,
-                ),
-                "exhausted": False,
-                "supports_reasoning_effort": False,
-            })
-
-        gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
-        if gemini_key:
-            self.providers.append({
-                "name": "gemini",
-                "model": DEFAULT_GEMINI_MODEL,
-                "client": OpenAI(
-                    api_key=gemini_key,
-                    base_url=GEMINI_BASE_URL,
-                    max_retries=2,
-                    timeout=300.0,
-                ),
-                "exhausted": False,
-                "supports_reasoning_effort": False,
-            })
+        fallback_keys = [
+            ("openrouter", "OPENROUTER_API_KEY", DEFAULT_OPENROUTER_MODEL, OPENROUTER_BASE_URL),
+            ("mistral", "MISTRAL_API_KEY", DEFAULT_MISTRAL_MODEL, MISTRAL_BASE_URL),
+            ("gemini", "GEMINI_API_KEY", DEFAULT_GEMINI_MODEL, GEMINI_BASE_URL),
+        ]
+        active_fallbacks = [
+            (name, os.environ.get(env_key, "").strip(), model, base_url)
+            for name, env_key, model, base_url in fallback_keys
+            if os.environ.get(env_key, "").strip()
+        ]
+        if active_fallbacks:
+            from openai import OpenAI
+            for name, api_key, model, base_url in active_fallbacks:
+                self.providers.append({
+                    "name": name,
+                    "model": model,
+                    "client": OpenAI(
+                        api_key=api_key,
+                        base_url=base_url,
+                        max_retries=2,
+                        timeout=300.0,
+                    ),
+                    "exhausted": False,
+                    "supports_reasoning_effort": False,
+                })
 
         if not self.providers:
             raise RuntimeError(
