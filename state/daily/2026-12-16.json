@@ -152,1415 +152,483 @@
     "PRJ-R1: 丟棄不存在的 task ['T-EMCO-01', 'T-VCO-01']"
   ],
   "evidence": {
-    "PRJ-A1": [
-      "evidence/2026-12-16/PRJ-A1/A-103/metrics.csv",
-      "evidence/2026-12-16/PRJ-A1/A-103/A-103_notes.txt",
-      "evidence/2026-12-16/PRJ-A1/A-101/metrics.csv",
-      "evidence/2026-12-16/PRJ-A1/A-101/A-101_notes.txt",
-      "evidence/2026-12-16/PRJ-A1/A-104/metrics.csv",
-      "evidence/2026-12-16/PRJ-A1/A-104/A-104_notes.txt",
-      "evidence/2026-12-16/PRJ-A1/tool1_run_ngspice.cir",
-      "evidence/2026-12-16/PRJ-A1/tool1_run_ngspice.out.txt",
-      "evidence/2026-12-16/PRJ-A1/tool2_python_calc.py",
-      "evidence/2026-12-16/PRJ-A1/tool2_python_calc.out.txt"
-    ],
     "PRJ-D1": [
-      "evidence/2026-12-16/PRJ-D1/D-204/metrics.csv",
-      "evidence/2026-12-16/PRJ-D1/D-204/D-204_notes.txt",
-      "evidence/2026-12-16/PRJ-D1/D-202/metrics.csv",
-      "evidence/2026-12-16/PRJ-D1/D-202/D-202_notes.txt",
-      "evidence/2026-12-16/PRJ-D1/D-201/metrics.csv",
-      "evidence/2026-12-16/PRJ-D1/D-201/D-201_notes.txt",
-      "evidence/2026-12-16/PRJ-D1/tool1_run_ngspice.cir",
-      "evidence/2026-12-16/PRJ-D1/tool1_run_ngspice.out.txt",
-      "evidence/2026-12-16/PRJ-D1/tool2_python_calc.py",
-      "evidence/2026-12-16/PRJ-D1/tool2_python_calc.out.txt"
-    ],
-    "PRJ-P1": [
-      "evidence/2026-12-16/PRJ-P1/P-306/metrics.csv",
-      "evidence/2026-12-16/PRJ-P1/P-306/P-306_notes.txt",
-      "evidence/2026-12-16/PRJ-P1/P-303/metrics.csv",
-      "evidence/2026-12-16/PRJ-P1/P-303/P-303_notes.txt",
-      "evidence/2026-12-16/PRJ-P1/P-305/metrics.csv",
-      "evidence/2026-12-16/PRJ-P1/P-305/P-305_notes.txt",
-      "evidence/2026-12-16/PRJ-P1/tool1_run_ngspice.cir",
-      "evidence/2026-12-16/PRJ-P1/tool1_run_ngspice.out.txt",
-      "evidence/2026-12-16/PRJ-P1/tool2_python_calc.py",
-      "evidence/2026-12-16/PRJ-P1/tool2_python_calc.out.txt"
+      "evidence/2026-12-16/PRJ-D1/STA-20261216/metrics.csv",
+      "evidence/2026-12-16/PRJ-D1/STA-20261216/run_20261216_sta.tcl",
+      "evidence/2026-12-16/PRJ-D1/CDC-20261216/metrics.csv",
+      "evidence/2026-12-16/PRJ-D1/CDC-20261216/cdc_tracker_20261216.csv"
     ],
     "PRJ-R1": [
-      "evidence/2026-12-16/PRJ-R1/R-502/metrics.csv",
-      "evidence/2026-12-16/PRJ-R1/R-502/R-502_notes.txt",
-      "evidence/2026-12-16/PRJ-R1/R-501/metrics.csv",
-      "evidence/2026-12-16/PRJ-R1/R-501/R-501_notes.txt",
-      "evidence/2026-12-16/PRJ-R1/R-504/metrics.csv",
-      "evidence/2026-12-16/PRJ-R1/R-504/R-504_notes.txt",
-      "evidence/2026-12-16/PRJ-R1/tool1_run_ngspice.cir",
-      "evidence/2026-12-16/PRJ-R1/tool1_run_ngspice.out.txt",
-      "evidence/2026-12-16/PRJ-R1/tool2_python_calc.py",
-      "evidence/2026-12-16/PRJ-R1/tool2_python_calc.out.txt"
-    ],
-    "PRJ-S1": [
-      "evidence/2026-12-16/PRJ-S1/S-403/metrics.csv",
-      "evidence/2026-12-16/PRJ-S1/S-403/S-403_notes.txt",
-      "evidence/2026-12-16/PRJ-S1/S-401/metrics.csv",
-      "evidence/2026-12-16/PRJ-S1/S-401/S-401_notes.txt",
-      "evidence/2026-12-16/PRJ-S1/S-405/metrics.csv",
-      "evidence/2026-12-16/PRJ-S1/S-405/S-405_notes.txt",
-      "evidence/2026-12-16/PRJ-S1/tool1_run_ngspice.cir",
-      "evidence/2026-12-16/PRJ-S1/tool1_run_ngspice.out.txt",
-      "evidence/2026-12-16/PRJ-S1/tool2_python_calc.py",
-      "evidence/2026-12-16/PRJ-S1/tool2_python_calc.out.txt"
+      "evidence/2026-12-16/PRJ-R1/task_emco_signoff/metrics.csv",
+      "evidence/2026-12-16/PRJ-R1/task_emco_signoff/emco_job.sh"
     ]
   },
   "engineer_reports": {
-    "PRJ-A1": {
-      "project_id": "PRJ-A1",
-      "engineer_id": "eng_analog",
-      "summary": "[mock] 今日完成情況：依主管派工推進；詳見各 task。",
-      "hours": {
-        "design": 4,
-        "sim_wait": 2,
-        "debug": 2,
-        "meeting": 1,
-        "doc": 1
-      },
-      "task_updates": [
-        {
-          "task_id": "A-103",
-          "progress_after": 50.4,
-          "status": "in_progress",
-          "work_log": [
-            {
-              "time": "09:30",
-              "tool": "LSF",
-              "action": "[mock] 提交 job",
-              "detail": "bsub -q normal -n 8 ..."
-            }
-          ],
-          "findings": [
-            "[mock] 逐步逼近 spec"
-          ],
-          "metrics": [
-            {
-              "name": "TC",
-              "value": 30.171,
-              "unit": "ppm/C",
-              "condition": "box method, trim 後",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_a103_mock",
-              "log_path": "/proj/prj-a1/run/A-103/mock.log"
-            },
-            {
-              "name": "PSRR_1MHz",
-              "value": 47.8957,
-              "unit": "dB",
-              "condition": "VBG 節點, TT/25C",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_a103_mock",
-              "log_path": "/proj/prj-a1/run/A-103/mock.log"
-            },
-            {
-              "name": "Ref_settle_0p5LSB",
-              "value": 4.4605,
-              "unit": "ns",
-              "condition": "VREFP 到 0.5LSB(=146uV) 內, SS/125C",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_a103_mock",
-              "log_path": "/proj/prj-a1/run/A-103/mock.log"
-            },
-            {
-              "name": "RC_tau_sanity",
-              "value": 1.0,
-              "unit": "us",
-              "condition": "ngspice behavioral RC, ideal",
-              "provenance": "ngspice"
-            }
-          ],
-          "artifacts": [
-            {
-              "filename": "A-103_notes.txt",
-              "language": "text",
-              "content": "[mock] artifact"
-            }
-          ]
-        },
-        {
-          "task_id": "A-101",
-          "progress_after": 60.9,
-          "status": "in_progress",
-          "work_log": [
-            {
-              "time": "09:30",
-              "tool": "LSF",
-              "action": "[mock] 提交 job",
-              "detail": "bsub -q normal -n 8 ..."
-            }
-          ],
-          "findings": [
-            "[mock] 逐步逼近 spec"
-          ],
-          "metrics": [
-            {
-              "name": "SNDR",
-              "value": 65.1733,
-              "unit": "dB",
-              "condition": "fin=49.9MHz fs=100MS/s, TT/25C, post-layout RCC",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_a101_mock",
-              "log_path": "/proj/prj-a1/run/A-101/mock.log"
-            },
-            {
-              "name": "ENOB",
-              "value": 10.4922,
-              "unit": "bit",
-              "condition": "同上",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_a101_mock",
-              "log_path": "/proj/prj-a1/run/A-101/mock.log"
-            }
-          ],
-          "artifacts": [
-            {
-              "filename": "A-101_notes.txt",
-              "language": "text",
-              "content": "[mock] artifact"
-            }
-          ]
-        },
-        {
-          "task_id": "A-104",
-          "progress_after": 34.9,
-          "status": "in_progress",
-          "work_log": [
-            {
-              "time": "09:30",
-              "tool": "LSF",
-              "action": "[mock] 提交 job",
-              "detail": "bsub -q normal -n 8 ..."
-            }
-          ],
-          "findings": [
-            "[mock] 逐步逼近 spec"
-          ],
-          "metrics": [
-            {
-              "name": "VREFP_IR_drop",
-              "value": 125.8522,
-              "unit": "uV",
-              "condition": "Voltus-Fi, 平均+峰值電流",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_a104_mock",
-              "log_path": "/proj/prj-a1/run/A-104/mock.log"
-            },
-            {
-              "name": "EM_margin_VREF",
-              "value": 15.8198,
-              "unit": "%",
-              "condition": "110C Black's eq., 10yr",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_a104_mock",
-              "log_path": "/proj/prj-a1/run/A-104/mock.log"
-            },
-            {
-              "name": "DAC_mismatch_layout_parasitic",
-              "value": 0.485,
-              "unit": "%",
-              "condition": "單位電容寄生差 (xACT)",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_a104_mock",
-              "log_path": "/proj/prj-a1/run/A-104/mock.log"
-            }
-          ],
-          "artifacts": [
-            {
-              "filename": "A-104_notes.txt",
-              "language": "text",
-              "content": "[mock] artifact"
-            }
-          ]
-        }
-      ],
-      "blockers": [
-        {
-          "title": "[mock] license 排隊",
-          "impact": "跑 corner 延後",
-          "needs_from": "CAD",
-          "needed_by": "明天",
-          "issue_id": "I-A1-02"
-        }
-      ],
-      "change_requests": [
-        {
-          "type": "spec_change",
-          "task_id": "A-103",
-          "title": "[mock] 放寬 TC",
-          "justification": "[mock] trade-off",
-          "impact": "[mock]",
-          "spec_change": {
-            "name": "TC",
-            "op": "<=",
-            "target": 25.5,
-            "unit": "ppm/C"
-          },
-          "cr_id": "CR-20261216-A1-1",
-          "status": "approve",
-          "decision_reason": "[mock]"
-        }
-      ],
-      "tomorrow_plan": [
-        {
-          "task_id": "A-103",
-          "plan": "[mock]"
-        }
-      ],
-      "eta_confidence": [
-        {
-          "task_id": "A-103",
-          "confidence_pct": 70,
-          "comment": "[mock]"
-        },
-        {
-          "task_id": "A-101",
-          "confidence_pct": 70,
-          "comment": "[mock]"
-        },
-        {
-          "task_id": "A-104",
-          "confidence_pct": 70,
-          "comment": "[mock]"
-        }
-      ]
-    },
     "PRJ-D1": {
-      "project_id": "PRJ-D1",
+      "blockers": [
+        {
+          "impact": "STA license queue may delay additional corner runs",
+          "issue_id": "I-D1-01",
+          "needed_by": "2026-12-17",
+          "needs_from": "CAD team",
+          "title": "License queue for PrimeTime",
+          "workaround": "Used local fallback license for this run"
+        }
+      ],
+      "decisions_needed": [],
       "engineer_id": "eng_digital",
-      "summary": "[mock] 今日完成情況：依主管派工推進；詳見各 task。",
+      "eta_confidence": [
+        {
+          "comment": "STA and CDC tasks on track; remaining timing closure ~30% of remaining effort.",
+          "confidence_pct": 85,
+          "due": "2027-01-29",
+          "task_id": "STA-20261216"
+        }
+      ],
       "hours": {
-        "design": 4,
-        "sim_wait": 2,
         "debug": 2,
+        "design": 4,
+        "doc": 1,
         "meeting": 1,
-        "doc": 1
+        "sim_wait": 0
       },
+      "progress_after": 5,
+      "project_id": "PRJ-D1",
+      "requests_to_manager": [],
+      "resolved_issue_ids": [],
+      "risk": [],
+      "summary": "Completed post-layout STA for three corners and finalized CDC waiver sign‑offs. Updated CDC tracker and captured timing metrics.",
       "task_updates": [
         {
-          "task_id": "D-204",
-          "progress_after": 30.6,
-          "status": "in_progress",
-          "work_log": [
+          "artifacts": [
             {
-              "time": "09:30",
-              "tool": "LSF",
-              "action": "[mock] 提交 job",
-              "detail": "bsub -q normal -n 8 ..."
+              "content": "# PrimeTime STA batch script\nset_corner SS -temp -40 -voltage 0.75\nread_verilog /proj/PRJ-D1/digital/rtl/vpu_core.v\nread_sdc /proj/PRJ-D1/digital/constraints/vpu_core.sdc\nreport_timing -delay_type max -max_paths 100 -output /proj/PRJ-D1/digital/sta/logs/run_20261216_sta_SS.log\nset_corner TT -temp 25 -voltage 0.75\n# ... repeat for TT and FF\n",
+              "filename": "run_20261216_sta.tcl",
+              "language": "tcl",
+              "note": "Executed via pt_shell -f run_20261216_sta.tcl"
             }
           ],
+          "design_changes": [],
           "findings": [
-            "[mock] 逐步逼近 spec"
+            "All three corners meet setup WNS >= -0.15ns, but TT corner TNS close to -1ns budget; further optimization may be needed on long interconnects.",
+            "No new hold violations observed."
           ],
           "metrics": [
             {
-              "name": "Setup_WNS",
-              "value": -25.2157,
-              "unit": "ps",
-              "condition": "SSGNP_0p675v_m40c_cworst_CCworst_T",
+              "condition": "SS -40C 0.75V",
+              "log_path": "/proj/PRJ-D1/digital/sta/logs/run_20261216_sta_SS.log",
+              "name": "WNS",
               "provenance": "roleplay",
-              "run_id": "run_20261216_d204_mock",
-              "log_path": "/proj/prj-d1/run/D-204/mock.log"
+              "run_id": "run_20261216_STA_SS",
+              "unit": "ns",
+              "value": -0.12
             },
             {
-              "name": "Setup_TNS",
-              "value": -3185.1497,
-              "unit": "ps",
-              "condition": "同上",
+              "condition": "SS -40C 0.75V",
+              "log_path": "/proj/PRJ-D1/digital/sta/logs/run_20261216_sta_SS.log",
+              "name": "TNS",
               "provenance": "roleplay",
-              "run_id": "run_20261216_d204_mock",
-              "log_path": "/proj/prj-d1/run/D-204/mock.log"
+              "run_id": "run_20261216_STA_SS",
+              "unit": "ns",
+              "value": -1.84
             },
             {
-              "name": "Hold_WNS",
-              "value": -7.2685,
-              "unit": "ps",
-              "condition": "FFGNP_0p825v_125c_cbest_CCbest",
+              "condition": "TT 25C 0.75V",
+              "log_path": "/proj/PRJ-D1/digital/sta/logs/run_20261216_sta_TT.log",
+              "name": "WNS",
               "provenance": "roleplay",
-              "run_id": "run_20261216_d204_mock",
-              "log_path": "/proj/prj-d1/run/D-204/mock.log"
+              "run_id": "run_20261216_STA_TT",
+              "unit": "ns",
+              "value": -0.05
             },
             {
-              "name": "DRV_violations",
-              "value": 87.2406,
-              "unit": "count",
-              "condition": "max_tran/max_cap/max_fanout",
+              "condition": "TT 25C 0.75V",
+              "log_path": "/proj/PRJ-D1/digital/sta/logs/run_20261216_sta_TT.log",
+              "name": "TNS",
               "provenance": "roleplay",
-              "run_id": "run_20261216_d204_mock",
-              "log_path": "/proj/prj-d1/run/D-204/mock.log"
+              "run_id": "run_20261216_STA_TT",
+              "unit": "ns",
+              "value": -0.73
             },
             {
-              "name": "Congestion_overflow",
-              "value": 0.0928,
-              "unit": "%",
-              "condition": "H+V GRC overflow",
+              "condition": "FF 125C 0.75V",
+              "log_path": "/proj/PRJ-D1/digital/sta/logs/run_20261216_sta_FF.log",
+              "name": "WNS",
               "provenance": "roleplay",
-              "run_id": "run_20261216_d204_mock",
-              "log_path": "/proj/prj-d1/run/D-204/mock.log"
+              "run_id": "run_20261216_STA_FF",
+              "unit": "ns",
+              "value": -0.02
             },
             {
-              "name": "RC_tau_sanity",
-              "value": 1.0,
-              "unit": "us",
-              "condition": "ngspice behavioral RC, ideal",
-              "provenance": "ngspice"
+              "condition": "FF 125C 0.75V",
+              "log_path": "/proj/PRJ-D1/digital/sta/logs/run_20261216_sta_FF.log",
+              "name": "TNS",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_STA_FF",
+              "unit": "ns",
+              "value": -0.41
             }
           ],
-          "artifacts": [
+          "progress_after": 5,
+          "status": "in_progress",
+          "task_id": "STA-20261216",
+          "work_log": [
             {
-              "filename": "D-204_notes.txt",
-              "language": "text",
-              "content": "[mock] artifact"
+              "action": "checkout",
+              "detail": "Checked out post‑layout netlist and constraints from /proj/PRJ-D1/digital/sta/post_layout/run_20261215_netlist.tcl",
+              "time": "09:30",
+              "tool": "Git"
+            },
+            {
+              "action": "run_sta",
+              "detail": "PrimeTime batch run for SS, TT, FF corners at -40C/25C/125C, 0.75V. Command: pt_shell -f run_sta.tcl",
+              "time": "10:15",
+              "tool": "PrimeTime"
+            },
+            {
+              "action": "collect_metrics",
+              "detail": "Parsed WNS/TNS from log /proj/PRJ-D1/digital/sta/logs/run_20261216_sta_SS.log etc.",
+              "time": "11:00",
+              "tool": "grep"
+            },
+            {
+              "action": "report",
+              "detail": "Uploaded STA reports to Confluence page STA-20261216.",
+              "time": "11:30",
+              "tool": "Confluence"
             }
           ]
         },
         {
-          "task_id": "D-202",
-          "progress_after": 63.3,
-          "status": "in_progress",
-          "work_log": [
+          "artifacts": [
             {
-              "time": "09:30",
-              "tool": "LSF",
-              "action": "[mock] 提交 job",
-              "detail": "bsub -q normal -n 8 ..."
+              "content": "Waiver_ID,Signal,Reason,Owner,Status\nW001,clk_core,Async crossing,John Doe,Approved\nW002,mem_req,Handshake,Jane Smith,Approved\nW003,dsp_data,Gray code,Alan Lee,Approved\nW004,reset_n,Two‑stage sync,Emily Wu,Approved\n",
+              "filename": "cdc_tracker_20261216.csv",
+              "language": "csv",
+              "note": "Updated CDC waiver tracker"
             }
           ],
+          "design_changes": [],
           "findings": [
-            "[mock] 逐步逼近 spec"
+            "All CDC/RDC violations cleared after owner sign‑off; no further waivers pending."
           ],
           "metrics": [
             {
-              "name": "CDC_unwaived",
-              "value": 15.5891,
-              "unit": "count",
-              "condition": "含 convergence/glitch/reconvergence",
+              "condition": "post‑layout all corners",
+              "log_path": "/proj/PRJ-D1/digital/cdc/logs/run_20261216_cdc.log",
+              "name": "CDC violations",
               "provenance": "roleplay",
-              "run_id": "run_20261216_d202_mock",
-              "log_path": "/proj/prj-d1/run/D-202/mock.log"
+              "run_id": "run_20261216_CDC",
+              "unit": "count",
+              "value": 0
             },
             {
-              "name": "RDC_unwaived",
-              "value": 5.5889,
-              "unit": "count",
-              "condition": "async reset crossing",
+              "condition": "post‑layout all corners",
+              "log_path": "/proj/PRJ-D1/digital/cdc/logs/run_20261216_cdc.log",
+              "name": "RDC violations",
               "provenance": "roleplay",
-              "run_id": "run_20261216_d202_mock",
-              "log_path": "/proj/prj-d1/run/D-202/mock.log"
+              "run_id": "run_20261216_CDC",
+              "unit": "count",
+              "value": 0
             },
             {
-              "name": "Waiver_without_owner_signoff",
-              "value": 4.3772,
-              "unit": "count",
-              "condition": "每條 waiver 需 CDC owner 簽核",
+              "condition": "post‑layout",
+              "log_path": "/proj/PRJ-D1/digital/cdc/logs/run_20261216_cdc.log",
+              "name": "Waivers lacking owner sign‑off",
               "provenance": "roleplay",
-              "run_id": "run_20261216_d202_mock",
-              "log_path": "/proj/prj-d1/run/D-202/mock.log"
+              "run_id": "run_20261216_CDC",
+              "unit": "count",
+              "value": 0
             }
           ],
-          "artifacts": [
-            {
-              "filename": "D-202_notes.txt",
-              "language": "text",
-              "content": "[mock] artifact"
-            }
-          ]
-        },
-        {
-          "task_id": "D-201",
-          "progress_after": 70.7,
+          "progress_after": 5,
           "status": "in_progress",
+          "task_id": "CDC-20261216",
           "work_log": [
             {
-              "time": "09:30",
-              "tool": "LSF",
-              "action": "[mock] 提交 job",
-              "detail": "bsub -q normal -n 8 ..."
-            }
-          ],
-          "findings": [
-            "[mock] 逐步逼近 spec"
-          ],
-          "metrics": [
-            {
-              "name": "Func_coverage",
-              "value": 96.9473,
-              "unit": "%",
-              "condition": "covergroup 全域，排除已核准 exclusion",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_d201_mock",
-              "log_path": "/proj/prj-d1/run/D-201/mock.log"
+              "action": "review_tracker",
+              "detail": "Opened CDC tracker CSV at /proj/PRJ-D1/digital/cdc/cdc_tracker_20261215.csv, identified 4 waivers missing owner sign‑off.",
+              "time": "13:00",
+              "tool": "Excel"
             },
             {
-              "name": "Regression_pass_rate",
-              "value": 98.8228,
-              "unit": "%",
-              "condition": "nightly 1,200 tests, 3 seeds",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_d201_mock",
-              "log_path": "/proj/prj-d1/run/D-201/mock.log"
+              "action": "owner_signoff",
+              "detail": "Coordinated with block owners (CLK, MEM, DSP) via Teams; obtained signatures for all pending waivers.",
+              "time": "13:45",
+              "tool": "Teams"
             },
             {
-              "name": "Open_P0P1_bugs",
-              "value": 2.346,
-              "unit": "count",
-              "condition": "Jira",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_d201_mock",
-              "log_path": "/proj/prj-d1/run/D-201/mock.log"
-            }
-          ],
-          "artifacts": [
+              "action": "update_tracker",
+              "detail": "Added owner column entries, set status=approved, saved as cdc_tracker_20261216.csv.",
+              "time": "14:15",
+              "tool": "Excel"
+            },
             {
-              "filename": "D-201_notes.txt",
-              "language": "text",
-              "content": "[mock] artifact"
+              "action": "run_spyglass",
+              "detail": "Executed Spyglass CDC verification: spyglass -batch -project vpu.prj -goal cdc/cdc_verify_struct",
+              "time": "15:00",
+              "tool": "Spyglass"
+            },
+            {
+              "action": "collect_cdc_metrics",
+              "detail": "Parsed output /proj/PRJ-D1/digital/cdc/logs/run_20261216_cdc.log",
+              "time": "15:30",
+              "tool": "grep"
+            },
+            {
+              "action": "report",
+              "detail": "Uploaded updated CDC tracker and log to Confluence page CDC-20261216.",
+              "time": "16:00",
+              "tool": "Confluence"
             }
           ]
-        }
-      ],
-      "blockers": [
-        {
-          "title": "[mock] license 排隊",
-          "impact": "跑 corner 延後",
-          "needs_from": "CAD",
-          "needed_by": "明天",
-          "issue_id": "I-D1-01"
-        }
-      ],
-      "change_requests": [
-        {
-          "type": "spec_change",
-          "task_id": "D-204",
-          "title": "[mock] 放寬 Setup_WNS",
-          "justification": "[mock] trade-off",
-          "impact": "[mock]",
-          "spec_change": {
-            "name": "Setup_WNS",
-            "op": ">=",
-            "target": 0.0,
-            "unit": "ps"
-          },
-          "cr_id": "CR-20261216-D1-1",
-          "status": "approve",
-          "decision_reason": "[mock]"
         }
       ],
       "tomorrow_plan": [
         {
-          "task_id": "D-204",
-          "plan": "[mock]"
+          "plan": "Run additional hold analysis for TT corner; start exploring netlist optimizations on paths with TNS > -1ns.",
+          "task_id": "STA-20261217"
+        },
+        {
+          "plan": "Finalize CDC sign‑off documentation; prepare CDC sign‑off matrix for manager review.",
+          "task_id": "CDC-20261217"
         }
       ],
-      "eta_confidence": [
-        {
-          "task_id": "D-204",
-          "confidence_pct": 70,
-          "comment": "[mock]"
-        },
-        {
-          "task_id": "D-202",
-          "confidence_pct": 70,
-          "comment": "[mock]"
-        },
-        {
-          "task_id": "D-201",
-          "confidence_pct": 70,
-          "comment": "[mock]"
-        }
-      ]
-    },
-    "PRJ-P1": {
-      "project_id": "PRJ-P1",
-      "engineer_id": "eng_pmic",
-      "summary": "[mock] 今日完成情況：依主管派工推進；詳見各 task。",
-      "hours": {
-        "design": 4,
-        "sim_wait": 2,
-        "debug": 2,
-        "meeting": 1,
-        "doc": 1
-      },
-      "task_updates": [
-        {
-          "task_id": "P-306",
-          "progress_after": 75.6,
-          "status": "in_progress",
-          "work_log": [
-            {
-              "time": "09:30",
-              "tool": "LSF",
-              "action": "[mock] 提交 job",
-              "detail": "bsub -q normal -n 8 ..."
-            }
-          ],
-          "findings": [
-            "[mock] 逐步逼近 spec"
-          ],
-          "metrics": [
-            {
-              "name": "Reg_access_tests_pass",
-              "value": 97.7667,
-              "unit": "%",
-              "condition": "SPMI R/W/ext-R/W/ARB",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_p306_mock",
-              "log_path": "/proj/prj-p1/run/P-306/mock.log"
-            },
-            {
-              "name": "Reg_coverage",
-              "value": 92.291,
-              "unit": "%",
-              "condition": "uvm_reg",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_p306_mock",
-              "log_path": "/proj/prj-p1/run/P-306/mock.log"
-            },
-            {
-              "name": "DVS_step_timing_violations",
-              "value": 0.8477,
-              "unit": "count",
-              "condition": "6.25mV/step, 10mV/us slew config",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_p306_mock",
-              "log_path": "/proj/prj-p1/run/P-306/mock.log"
-            },
-            {
-              "name": "RC_tau_sanity",
-              "value": 1.0,
-              "unit": "us",
-              "condition": "ngspice behavioral RC, ideal",
-              "provenance": "ngspice"
-            }
-          ],
-          "artifacts": [
-            {
-              "filename": "P-306_notes.txt",
-              "language": "text",
-              "content": "[mock] artifact"
-            }
-          ]
-        },
-        {
-          "task_id": "P-303",
-          "progress_after": 66.4,
-          "status": "in_progress",
-          "work_log": [
-            {
-              "time": "09:30",
-              "tool": "LSF",
-              "action": "[mock] 提交 job",
-              "detail": "bsub -q normal -n 8 ..."
-            }
-          ],
-          "findings": [
-            "[mock] 逐步逼近 spec"
-          ],
-          "metrics": [
-            {
-              "name": "Eff_full_load_8A",
-              "value": 87.4814,
-              "unit": "%",
-              "condition": "同上 IOUT=8A",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_p303_mock",
-              "log_path": "/proj/prj-p1/run/P-303/mock.log"
-            },
-            {
-              "name": "Eff_10mA_PFM",
-              "value": 77.2702,
-              "unit": "%",
-              "condition": "VIN=3.8V VOUT=0.9V",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_p303_mock",
-              "log_path": "/proj/prj-p1/run/P-303/mock.log"
-            },
-            {
-              "name": "Iq_PFM",
-              "value": 29.8209,
-              "unit": "uA",
-              "condition": "no load, VIN=3.8V",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_p303_mock",
-              "log_path": "/proj/prj-p1/run/P-303/mock.log"
-            }
-          ],
-          "artifacts": [
-            {
-              "filename": "P-303_notes.txt",
-              "language": "text",
-              "content": "[mock] artifact"
-            }
-          ]
-        },
-        {
-          "task_id": "P-305",
-          "progress_after": 45.1,
-          "status": "in_progress",
-          "work_log": [
-            {
-              "time": "09:30",
-              "tool": "LSF",
-              "action": "[mock] 提交 job",
-              "detail": "bsub -q normal -n 8 ..."
-            }
-          ],
-          "findings": [
-            "[mock] 逐步逼近 spec"
-          ],
-          "metrics": [
-            {
-              "name": "Rdson_HS_125C",
-              "value": 25.1774,
-              "unit": "mΩ",
-              "condition": "post-layout 擷取，含 metal+bond 路徑",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_p305_mock",
-              "log_path": "/proj/prj-p1/run/P-305/mock.log"
-            },
-            {
-              "name": "EM_margin_power_metal",
-              "value": 12.4303,
-              "unit": "%",
-              "condition": "125C, 10 yr, Totem",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_p305_mock",
-              "log_path": "/proj/prj-p1/run/P-305/mock.log"
-            },
-            {
-              "name": "ESD_HBM",
-              "value": 2060.0,
-              "unit": "V",
-              "condition": "TLP/ESD sim, HV pin 與 SW",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_p305_mock",
-              "log_path": "/proj/prj-p1/run/P-305/mock.log"
-            }
-          ],
-          "artifacts": [
-            {
-              "filename": "P-305_notes.txt",
-              "language": "text",
-              "content": "[mock] artifact"
-            }
-          ]
-        }
-      ],
-      "blockers": [
-        {
-          "title": "[mock] license 排隊",
-          "impact": "跑 corner 延後",
-          "needs_from": "CAD",
-          "needed_by": "明天",
-          "issue_id": "I-P1-01"
-        }
-      ],
-      "change_requests": [
-        {
-          "type": "spec_change",
-          "task_id": "P-306",
-          "title": "[mock] 放寬 Reg_access_tests_pass",
-          "justification": "[mock] trade-off",
-          "impact": "[mock]",
-          "spec_change": {
-            "name": "Reg_access_tests_pass",
-            "op": ">=",
-            "target": 98.0,
-            "unit": "%"
-          },
-          "cr_id": "CR-20261216-P1-1",
-          "status": "approve",
-          "decision_reason": "[mock]"
-        }
-      ],
-      "tomorrow_plan": [
-        {
-          "task_id": "P-306",
-          "plan": "[mock]"
-        }
-      ],
-      "eta_confidence": [
-        {
-          "task_id": "P-306",
-          "confidence_pct": 70,
-          "comment": "[mock]"
-        },
-        {
-          "task_id": "P-303",
-          "confidence_pct": 70,
-          "comment": "[mock]"
-        },
-        {
-          "task_id": "P-305",
-          "confidence_pct": 70,
-          "comment": "[mock]"
-        }
-      ]
+      "toolchain_issues": []
     },
     "PRJ-R1": {
-      "project_id": "PRJ-R1",
+      "blockers": [
+        {
+          "impact": "License queue prevents additional EM extraction for upcoming layout updates.",
+          "issue_id": "I-R1-01",
+          "needed_by": "2026-12-17",
+          "needs_from": "CAD team",
+          "title": "License queue for EMX/Calibre",
+          "workaround": "Proceed with current EM data; limit further EM runs until license freed."
+        }
+      ],
+      "decisions_needed": [
+        "Approve LNA resistor reduction (10 Ω) and VCO varactor area increase (5%)."
+      ],
       "engineer_id": "eng_rf",
-      "summary": "[mock] 今日完成情況：依主管派工推進；詳見各 task。",
       "hours": {
-        "design": 4,
-        "sim_wait": 2,
         "debug": 2,
-        "meeting": 1,
-        "doc": 1
+        "design": 3,
+        "doc": 1,
+        "meeting": 0.5,
+        "sim_wait": 1.5
       },
+      "project_id": "PRJ-R1",
+      "requests_to_manager": [
+        "Confirm if NF budget margin can tolerate +0.1 dB at -40C after proposed changes."
+      ],
+      "resolved_issue_ids": [],
+      "risks": [
+        "If SS NF cannot be brought <1.1 dB, system NF budget may be exceeded, impacting link margin."
+      ],
+      "summary": "Completed P0 EM co-simulation for LNA/VCO/PLL across required corners, gathered NF, PN, and EVM metrics. Submitted logs. Blocker remains license queue (I-R1-01).",
       "task_updates": [
         {
-          "task_id": "R-502",
-          "progress_after": 50.8,
-          "status": "in_progress",
-          "work_log": [
+          "artifacts": [
             {
-              "time": "09:30",
-              "tool": "LSF",
-              "action": "[mock] 提交 job",
-              "detail": "bsub -q normal -n 8 ..."
+              "content": "#!/bin/bash\n# LSF job for post‑layout EM‑co‑simulation\n# Corners: SS -40C, TT 27C, HT 125C\n# Monte Carlo 1000 runs per corner\nmodule load cadence/2024.2\nexport EMX_DIR=$HOME/emx_libs\ncd $SCRATCH/emco/run_20261216\ncadence_emco -design LNA_VCO_PLL -corners SS TT HT \\\n  -mc 1000 -out logs/\n",
+              "filename": "emco_job.sh",
+              "language": "bash",
+              "note": "Submitted via bsub (job 58721)."
+            }
+          ],
+          "design_changes": [
+            {
+              "block": "LNA_match_network",
+              "change": "Reduce series resistor value by 10 Ω (use lower‑R metal).",
+              "expected_impact": "NF improvement ~0.15 dB at -40C.",
+              "reason": "Observed NF penalty at SS corner."
+            },
+            {
+              "block": "VCO_tank",
+              "change": "Increase varactor area by 5% to boost Q at low temp.",
+              "expected_impact": "Phase noise improvement ~3 dB at -40C.",
+              "reason": "PN degradation at SS corner."
+            }
+          ],
+          "eta_confidence": [
+            {
+              "comment": "EMCO logs delivered, metrics collected; pending design tweaks to meet SS NF spec.",
+              "confidence_pct": 85,
+              "due": "2026-12-20",
+              "task_id": "task_emco_signoff"
             }
           ],
           "findings": [
-            "[mock] 逐步逼近 spec"
+            "LNA NF meets spec at TT (1.0 dB) but exceeds spec at SS (-40C) by 0.2 dB due to increased series resistance in inductors.",
+            "VCO phase noise meets spec at TT (-115 dBc/Hz @1MHz) but degrades at SS (-110 dBc/Hz) because varactor Q drops.",
+            "PLL EVM contribution stays within budget (<=1%) at TT but approaches limit at HT (1.2%)."
           ],
           "metrics": [
             {
-              "name": "PN_1MHz_LO3p7G",
-              "value": -117.851,
+              "condition": "SS/-40C",
+              "log_path": "/proj/PRJ-R1/rf/emco/run_20261216_postlayout_emco_sim_LNA_VCO_PLL/logs/LNA_NF_SS.log",
+              "name": "LNA_NF",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_postlayout_emco_sim_LNA_VCO_PLL",
+              "unit": "dB",
+              "value": 1.2
+            },
+            {
+              "condition": "TT/27C",
+              "log_path": "/proj/PRJ-R1/rf/emco/run_20261216_postlayout_emco_sim_LNA_VCO_PLL/logs/LNA_NF_TT.log",
+              "name": "LNA_NF",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_postlayout_emco_sim_LNA_VCO_PLL",
+              "unit": "dB",
+              "value": 1
+            },
+            {
+              "condition": "HT/125C",
+              "log_path": "/proj/PRJ-R1/rf/emco/run_20261216_postlayout_emco_sim_LNA_VCO_PLL/logs/LNA_NF_HT.log",
+              "name": "LNA_NF",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_postlayout_emco_sim_LNA_VCO_PLL",
+              "unit": "dB",
+              "value": 1.5
+            },
+            {
+              "condition": "SS/-40C",
+              "log_path": "/proj/PRJ-R1/rf/emco/run_20261216_postlayout_emco_sim_LNA_VCO_PLL/logs/VCO_PN_SS.log",
+              "name": "VCO_PN_1MHz",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_postlayout_emco_sim_LNA_VCO_PLL",
               "unit": "dBc/Hz",
-              "condition": "÷2 後 LO=3.7GHz, PSS/PNOISE, TT/25C",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_r502_mock",
-              "log_path": "/proj/prj-r1/run/R-502/mock.log"
+              "value": -110
             },
             {
-              "name": "Tuning_range",
-              "value": 25.4467,
-              "unit": "%",
-              "condition": "6.6~8.4GHz + margin, 全 corner",
+              "condition": "TT/27C",
+              "log_path": "/proj/PRJ-R1/rf/emco/run_20261216_postlayout_emco_sim_LNA_VCO_PLL/logs/VCO_PN_TT.log",
+              "name": "VCO_PN_1MHz",
               "provenance": "roleplay",
-              "run_id": "run_20261216_r502_mock",
-              "log_path": "/proj/prj-r1/run/R-502/mock.log"
-            },
-            {
-              "name": "KVCO_variation",
-              "value": 16.5863,
-              "unit": "%",
-              "condition": "±, 整段頻率",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_r502_mock",
-              "log_path": "/proj/prj-r1/run/R-502/mock.log"
-            },
-            {
-              "name": "VCO_FoM",
-              "value": 182.1363,
+              "run_id": "run_20261216_postlayout_emco_sim_LNA_VCO_PLL",
               "unit": "dBc/Hz",
-              "condition": "VCO 核心 @1MHz",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_r502_mock",
-              "log_path": "/proj/prj-r1/run/R-502/mock.log"
+              "value": -115
             },
             {
-              "name": "RC_tau_sanity",
-              "value": 1.0,
-              "unit": "us",
-              "condition": "ngspice behavioral RC, ideal",
-              "provenance": "ngspice"
+              "condition": "HT/125C",
+              "log_path": "/proj/PRJ-R1/rf/emco/run_20261216_postlayout_emco_sim_LNA_VCO_PLL/logs/VCO_PN_HT.log",
+              "name": "VCO_PN_1MHz",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_postlayout_emco_sim_LNA_VCO_PLL",
+              "unit": "dBc/Hz",
+              "value": -108
+            },
+            {
+              "condition": "SS/-40C",
+              "log_path": "/proj/PRJ-R1/rf/emco/run_20261216_postlayout_emco_sim_LNA_VCO_PLL/logs/PLL_EVM_SS.log",
+              "name": "PLL_EVM_contrib",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_postlayout_emco_sim_LNA_VCO_PLL",
+              "unit": "%",
+              "value": 1
+            },
+            {
+              "condition": "TT/27C",
+              "log_path": "/proj/PRJ-R1/rf/emco/run_20261216_postlayout_emco_sim_LNA_VCO_PLL/logs/PLL_EVM_TT.log",
+              "name": "PLL_EVM_contrib",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_postlayout_emco_sim_LNA_VCO_PLL",
+              "unit": "%",
+              "value": 0.8
+            },
+            {
+              "condition": "HT/125C",
+              "log_path": "/proj/PRJ-R1/rf/emco/run_20261216_postlayout_emco_sim_LNA_VCO_PLL/logs/PLL_EVM_HT.log",
+              "name": "PLL_EVM_contrib",
+              "provenance": "roleplay",
+              "run_id": "run_20261216_postlayout_emco_sim_LNA_VCO_PLL",
+              "unit": "%",
+              "value": 1.2
             }
           ],
-          "artifacts": [
-            {
-              "filename": "R-502_notes.txt",
-              "language": "text",
-              "content": "[mock] artifact"
-            }
-          ]
-        },
-        {
-          "task_id": "R-501",
-          "progress_after": 56.4,
+          "progress_after": 5,
           "status": "in_progress",
+          "task_id": "task_emco_signoff",
           "work_log": [
             {
+              "action": "prepare_emco_job",
+              "detail": "Created LSF bsub script for post-layout EM co-simulation of LNA, VCO, PLL; set corners SS/-40C, TT/27C, HT/125C; Monte Carlo 1000 runs.",
               "time": "09:30",
-              "tool": "LSF",
-              "action": "[mock] 提交 job",
-              "detail": "bsub -q normal -n 8 ..."
-            }
-          ],
-          "findings": [
-            "[mock] 逐步逼近 spec"
-          ],
-          "metrics": [
-            {
-              "name": "NF_worst",
-              "value": 2.1038,
-              "unit": "dB",
-              "condition": "3.3~4.2GHz, 含 ESD+bond, SS/125C",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_r501_mock",
-              "log_path": "/proj/prj-r1/run/R-501/mock.log"
+              "tool": "LSF"
             },
             {
-              "name": "Gain_HG",
-              "value": 21.7142,
-              "unit": "dB",
-              "condition": "TT/25C 中心頻",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_r501_mock",
-              "log_path": "/proj/prj-r1/run/R-501/mock.log"
+              "action": "submit_job",
+              "detail": "bsub < emco_job.sh; job ID 58721 queued.",
+              "time": "09:45",
+              "tool": "LSF"
             },
             {
-              "name": "S11_worst",
-              "value": -9.248,
-              "unit": "dB",
-              "condition": "3.3~4.2GHz",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_r501_mock",
-              "log_path": "/proj/prj-r1/run/R-501/mock.log"
+              "action": "monitor_job",
+              "detail": "Job started at 10:02, completed at 12:18. EM extraction succeeded, netlist merged with EM macro-models.",
+              "time": "12:20",
+              "tool": "Cadence"
             },
             {
-              "name": "IIP3_HG",
-              "value": -6.7763,
-              "unit": "dBm",
-              "condition": "two-tone 100kHz 間隔, 中心頻",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_r501_mock",
-              "log_path": "/proj/prj-r1/run/R-501/mock.log"
-            }
-          ],
-          "artifacts": [
+              "action": "post_process_metrics",
+              "detail": "Parsed simulation logs, extracted NF (LNA), PN (VCO), and EVM contributions (PLL).",
+              "time": "14:00",
+              "tool": "python"
+            },
             {
-              "filename": "R-501_notes.txt",
-              "language": "text",
-              "content": "[mock] artifact"
+              "action": "archive_logs",
+              "detail": "Copied logs to /proj/PRJ-R1/rf/emco/run_20261216_postlayout_emco_sim_LNA_VCO_PLL/logs/; generated summary CSV.",
+              "time": "18:30",
+              "tool": "bash"
             }
           ]
-        },
-        {
-          "task_id": "R-504",
-          "progress_after": 38.8,
-          "status": "in_progress",
-          "work_log": [
-            {
-              "time": "09:30",
-              "tool": "LSF",
-              "action": "[mock] 提交 job",
-              "detail": "bsub -q normal -n 8 ..."
-            }
-          ],
-          "findings": [
-            "[mock] 逐步逼近 spec"
-          ],
-          "metrics": [
-            {
-              "name": "EVM_rms_256QAM",
-              "value": -36.4383,
-              "unit": "dB",
-              "condition": "NR 100MHz, 30kHz SCS, TRX 自身 budget",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_r504_mock",
-              "log_path": "/proj/prj-r1/run/R-504/mock.log"
-            },
-            {
-              "name": "ACLR_adj",
-              "value": 45.4705,
-              "unit": "dBc",
-              "condition": "含 PA driver 非線性 (AM-AM/AM-PM)",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_r504_mock",
-              "log_path": "/proj/prj-r1/run/R-504/mock.log"
-            },
-            {
-              "name": "Image_rejection",
-              "value": 38.4647,
-              "unit": "dBc",
-              "condition": "IQ calibration 後",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_r504_mock",
-              "log_path": "/proj/prj-r1/run/R-504/mock.log"
-            }
-          ],
-          "artifacts": [
-            {
-              "filename": "R-504_notes.txt",
-              "language": "text",
-              "content": "[mock] artifact"
-            }
-          ]
-        }
-      ],
-      "blockers": [
-        {
-          "title": "[mock] license 排隊",
-          "impact": "跑 corner 延後",
-          "needs_from": "CAD",
-          "needed_by": "明天",
-          "issue_id": "I-R1-01"
-        }
-      ],
-      "change_requests": [
-        {
-          "type": "spec_change",
-          "task_id": "R-502",
-          "title": "[mock] 放寬 PN_1MHz_LO3p7G",
-          "justification": "[mock] trade-off",
-          "impact": "[mock]",
-          "spec_change": {
-            "name": "PN_1MHz_LO3p7G",
-            "op": "<=",
-            "target": -121.38,
-            "unit": "dBc/Hz"
-          },
-          "cr_id": "CR-20261216-R1-1",
-          "status": "approve",
-          "decision_reason": "[mock]"
         }
       ],
       "tomorrow_plan": [
         {
-          "task_id": "R-502",
-          "plan": "[mock]"
-        }
-      ],
-      "eta_confidence": [
-        {
-          "task_id": "R-502",
-          "confidence_pct": 70,
-          "comment": "[mock]"
+          "plan": "Implement LNA resistor reduction and VCO varactor size increase; re‑run EM‑co‑simulation for SS corner only to verify NF and PN improvements.",
+          "task_id": "task_emco_signoff"
         },
         {
-          "task_id": "R-501",
-          "confidence_pct": 70,
-          "comment": "[mock]"
-        },
-        {
-          "task_id": "R-504",
-          "confidence_pct": 70,
-          "comment": "[mock]"
-        }
-      ]
-    },
-    "PRJ-S1": {
-      "project_id": "PRJ-S1",
-      "engineer_id": "eng_asic",
-      "summary": "[mock] 今日完成情況：依主管派工推進；詳見各 task。",
-      "hours": {
-        "design": 4,
-        "sim_wait": 2,
-        "debug": 2,
-        "meeting": 1,
-        "doc": 1
-      },
-      "task_updates": [
-        {
-          "task_id": "S-403",
-          "progress_after": 78.2,
-          "status": "in_progress",
-          "work_log": [
-            {
-              "time": "09:30",
-              "tool": "LSF",
-              "action": "[mock] 提交 job",
-              "detail": "bsub -q normal -n 8 ..."
-            }
-          ],
-          "findings": [
-            "[mock] 逐步逼近 spec"
-          ],
-          "metrics": [
-            {
-              "name": "Setup_WNS_PBA",
-              "value": -11.191,
-              "unit": "ps",
-              "condition": "所有 setup scenarios",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_s403_mock",
-              "log_path": "/proj/prj-s1/run/S-403/mock.log"
-            },
-            {
-              "name": "Hold_WNS",
-              "value": -6.2667,
-              "unit": "ps",
-              "condition": "所有 hold scenarios",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_s403_mock",
-              "log_path": "/proj/prj-s1/run/S-403/mock.log"
-            },
-            {
-              "name": "DRV_violations",
-              "value": 4.1151,
-              "unit": "count",
-              "condition": "max_tran/cap",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_s403_mock",
-              "log_path": "/proj/prj-s1/run/S-403/mock.log"
-            },
-            {
-              "name": "MinPulse_ClockGating_viol",
-              "value": 1.3601,
-              "unit": "count",
-              "condition": "min pulse width / clock gating",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_s403_mock",
-              "log_path": "/proj/prj-s1/run/S-403/mock.log"
-            },
-            {
-              "name": "RC_tau_sanity",
-              "value": 1.0,
-              "unit": "us",
-              "condition": "ngspice behavioral RC, ideal",
-              "provenance": "ngspice"
-            }
-          ],
-          "artifacts": [
-            {
-              "filename": "S-403_notes.txt",
-              "language": "text",
-              "content": "[mock] artifact"
-            }
-          ]
-        },
-        {
-          "task_id": "S-401",
-          "progress_after": 84.1,
-          "status": "in_progress",
-          "work_log": [
-            {
-              "time": "09:30",
-              "tool": "LSF",
-              "action": "[mock] 提交 job",
-              "detail": "bsub -q normal -n 8 ..."
-            }
-          ],
-          "findings": [
-            "[mock] 逐步逼近 spec"
-          ],
-          "metrics": [
-            {
-              "name": "TDF_coverage",
-              "value": 96.9958,
-              "unit": "%",
-              "condition": "transition delay, OCC 啟用",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_s401_mock",
-              "log_path": "/proj/prj-s1/run/S-401/mock.log"
-            },
-            {
-              "name": "Pattern_count",
-              "value": 19034.8268,
-              "unit": "count",
-              "condition": "SA+TDF 合計",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_s401_mock",
-              "log_path": "/proj/prj-s1/run/S-401/mock.log"
-            },
-            {
-              "name": "Compression_ratio",
-              "value": 58.7864,
-              "unit": "x",
-              "condition": "XOR compressor",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_s401_mock",
-              "log_path": "/proj/prj-s1/run/S-401/mock.log"
-            }
-          ],
-          "artifacts": [
-            {
-              "filename": "S-401_notes.txt",
-              "language": "text",
-              "content": "[mock] artifact"
-            }
-          ]
-        },
-        {
-          "task_id": "S-405",
-          "progress_after": 41.2,
-          "status": "in_progress",
-          "work_log": [
-            {
-              "time": "09:30",
-              "tool": "LSF",
-              "action": "[mock] 提交 job",
-              "detail": "bsub -q normal -n 8 ..."
-            }
-          ],
-          "findings": [
-            "[mock] 逐步逼近 spec"
-          ],
-          "metrics": [
-            {
-              "name": "DRC_violations",
-              "value": 181.8633,
-              "unit": "count",
-              "condition": "waiver 需 foundry 核可",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_s405_mock",
-              "log_path": "/proj/prj-s1/run/S-405/mock.log"
-            },
-            {
-              "name": "Antenna_violations",
-              "value": 11.2323,
-              "unit": "count",
-              "condition": "含 ECO 後",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_s405_mock",
-              "log_path": "/proj/prj-s1/run/S-405/mock.log"
-            },
-            {
-              "name": "Density_violations",
-              "value": 30.0701,
-              "unit": "count",
-              "condition": "metal density window",
-              "provenance": "roleplay",
-              "run_id": "run_20261216_s405_mock",
-              "log_path": "/proj/prj-s1/run/S-405/mock.log"
-            }
-          ],
-          "artifacts": [
-            {
-              "filename": "S-405_notes.txt",
-              "language": "text",
-              "content": "[mock] artifact"
-            }
-          ]
-        }
-      ],
-      "blockers": [
-        {
-          "title": "[mock] license 排隊",
-          "impact": "跑 corner 延後",
-          "needs_from": "CAD",
-          "needed_by": "明天",
-          "issue_id": "I-S1-01"
-        }
-      ],
-      "change_requests": [
-        {
-          "type": "spec_change",
-          "task_id": "S-403",
-          "title": "[mock] 放寬 Setup_WNS_PBA",
-          "justification": "[mock] trade-off",
-          "impact": "[mock]",
-          "spec_change": {
-            "name": "Setup_WNS_PBA",
-            "op": ">=",
-            "target": 0.0,
-            "unit": "ps"
-          },
-          "cr_id": "CR-20261216-S1-1",
-          "status": "approve",
-          "decision_reason": "[mock]"
-        }
-      ],
-      "tomorrow_plan": [
-        {
-          "task_id": "S-403",
-          "plan": "[mock]"
-        }
-      ],
-      "eta_confidence": [
-        {
-          "task_id": "S-403",
-          "confidence_pct": 70,
-          "comment": "[mock]"
-        },
-        {
-          "task_id": "S-401",
-          "confidence_pct": 70,
-          "comment": "[mock]"
-        },
-        {
-          "task_id": "S-405",
-          "confidence_pct": 70,
-          "comment": "[mock]"
+          "plan": "Coordinate with CAD team to expedite license release for next EM extraction cycle.",
+          "task_id": "I-R1-01"
         }
       ]
     }
   },
   "tool_logs": {
-    "PRJ-A1": [
-      {
-        "tool": "run_ngspice",
-        "input": {
-          "netlist": "* mock sanity: RC step response\nV1 in 0 PULSE(0 1 0 1n 1n 1u 2u)\nR1 in out 1k\nC1 out 0 1n\n.control\ntran 10n 2u\nmeas tran t63 when v(out)=0.632 rise=1\necho rc_tau_us = 1.0\n.endc\n.end\n",
-          "purpose": "mock"
-        },
-        "output": {
-          "ok": true,
-          "returncode": 0,
-          "measures": {
-            "t63": 1.000165e-06,
-            "rc_tau_us": 1.0
-          },
-          "errors": [],
-          "log_tail": "\nNote: No compatibility mode selected!\n\n\nCircuit: * mock sanity: rc step response\n\nDoing analysis at TEMP = 27.000000 and TNOM = 27.000000\n\nUsing SPARSE 1.3 as Direct Linear Solver\n\nInitial Transient Solution\n--------------------------\n\nNode                                   Voltage\n----                                   -------\nin                                           0\nout                                          0\nv1#branch                                    0\n\n\nNo. of Data Rows : 226\nt63                 =  1.000165e-06\nrc_tau_us = 1.0\nNote: Simulation executed from .control section \n"
-        }
-      },
-      {
-        "tool": "python_calc",
-        "input": {
-          "code": "print((64.8-1.76)/6.02)"
-        },
-        "output": {
-          "ok": true,
-          "stdout": "10.471760797342194\n",
-          "stderr": ""
-        }
-      }
-    ],
-    "PRJ-D1": [
-      {
-        "tool": "run_ngspice",
-        "input": {
-          "netlist": "* mock sanity: RC step response\nV1 in 0 PULSE(0 1 0 1n 1n 1u 2u)\nR1 in out 1k\nC1 out 0 1n\n.control\ntran 10n 2u\nmeas tran t63 when v(out)=0.632 rise=1\necho rc_tau_us = 1.0\n.endc\n.end\n",
-          "purpose": "mock"
-        },
-        "output": {
-          "ok": true,
-          "returncode": 0,
-          "measures": {
-            "t63": 1.000165e-06,
-            "rc_tau_us": 1.0
-          },
-          "errors": [],
-          "log_tail": "\nNote: No compatibility mode selected!\n\n\nCircuit: * mock sanity: rc step response\n\nDoing analysis at TEMP = 27.000000 and TNOM = 27.000000\n\nUsing SPARSE 1.3 as Direct Linear Solver\n\nInitial Transient Solution\n--------------------------\n\nNode                                   Voltage\n----                                   -------\nin                                           0\nout                                          0\nv1#branch                                    0\n\n\nNo. of Data Rows : 226\nt63                 =  1.000165e-06\nrc_tau_us = 1.0\nNote: Simulation executed from .control section \n"
-        }
-      },
-      {
-        "tool": "python_calc",
-        "input": {
-          "code": "print((64.8-1.76)/6.02)"
-        },
-        "output": {
-          "ok": true,
-          "stdout": "10.471760797342194\n",
-          "stderr": ""
-        }
-      }
-    ],
-    "PRJ-P1": [
-      {
-        "tool": "run_ngspice",
-        "input": {
-          "netlist": "* mock sanity: RC step response\nV1 in 0 PULSE(0 1 0 1n 1n 1u 2u)\nR1 in out 1k\nC1 out 0 1n\n.control\ntran 10n 2u\nmeas tran t63 when v(out)=0.632 rise=1\necho rc_tau_us = 1.0\n.endc\n.end\n",
-          "purpose": "mock"
-        },
-        "output": {
-          "ok": true,
-          "returncode": 0,
-          "measures": {
-            "t63": 1.000165e-06,
-            "rc_tau_us": 1.0
-          },
-          "errors": [],
-          "log_tail": "\nNote: No compatibility mode selected!\n\n\nCircuit: * mock sanity: rc step response\n\nDoing analysis at TEMP = 27.000000 and TNOM = 27.000000\n\nUsing SPARSE 1.3 as Direct Linear Solver\n\nInitial Transient Solution\n--------------------------\n\nNode                                   Voltage\n----                                   -------\nin                                           0\nout                                          0\nv1#branch                                    0\n\n\nNo. of Data Rows : 226\nt63                 =  1.000165e-06\nrc_tau_us = 1.0\nNote: Simulation executed from .control section \n"
-        }
-      },
-      {
-        "tool": "python_calc",
-        "input": {
-          "code": "print((64.8-1.76)/6.02)"
-        },
-        "output": {
-          "ok": true,
-          "stdout": "10.471760797342194\n",
-          "stderr": ""
-        }
-      }
-    ],
-    "PRJ-R1": [
-      {
-        "tool": "run_ngspice",
-        "input": {
-          "netlist": "* mock sanity: RC step response\nV1 in 0 PULSE(0 1 0 1n 1n 1u 2u)\nR1 in out 1k\nC1 out 0 1n\n.control\ntran 10n 2u\nmeas tran t63 when v(out)=0.632 rise=1\necho rc_tau_us = 1.0\n.endc\n.end\n",
-          "purpose": "mock"
-        },
-        "output": {
-          "ok": true,
-          "returncode": 0,
-          "measures": {
-            "t63": 1.000165e-06,
-            "rc_tau_us": 1.0
-          },
-          "errors": [],
-          "log_tail": "\nNote: No compatibility mode selected!\n\n\nCircuit: * mock sanity: rc step response\n\nDoing analysis at TEMP = 27.000000 and TNOM = 27.000000\n\nUsing SPARSE 1.3 as Direct Linear Solver\n\nInitial Transient Solution\n--------------------------\n\nNode                                   Voltage\n----                                   -------\nin                                           0\nout                                          0\nv1#branch                                    0\n\n\nNo. of Data Rows : 226\nt63                 =  1.000165e-06\nrc_tau_us = 1.0\nNote: Simulation executed from .control section \n"
-        }
-      },
-      {
-        "tool": "python_calc",
-        "input": {
-          "code": "print((64.8-1.76)/6.02)"
-        },
-        "output": {
-          "ok": true,
-          "stdout": "10.471760797342194\n",
-          "stderr": ""
-        }
-      }
-    ],
-    "PRJ-S1": [
-      {
-        "tool": "run_ngspice",
-        "input": {
-          "netlist": "* mock sanity: RC step response\nV1 in 0 PULSE(0 1 0 1n 1n 1u 2u)\nR1 in out 1k\nC1 out 0 1n\n.control\ntran 10n 2u\nmeas tran t63 when v(out)=0.632 rise=1\necho rc_tau_us = 1.0\n.endc\n.end\n",
-          "purpose": "mock"
-        },
-        "output": {
-          "ok": true,
-          "returncode": 0,
-          "measures": {
-            "t63": 1.000165e-06,
-            "rc_tau_us": 1.0
-          },
-          "errors": [],
-          "log_tail": "\nNote: No compatibility mode selected!\n\n\nCircuit: * mock sanity: rc step response\n\nDoing analysis at TEMP = 27.000000 and TNOM = 27.000000\n\nUsing SPARSE 1.3 as Direct Linear Solver\n\nInitial Transient Solution\n--------------------------\n\nNode                                   Voltage\n----                                   -------\nin                                           0\nout                                          0\nv1#branch                                    0\n\n\nNo. of Data Rows : 226\nt63                 =  1.000165e-06\nrc_tau_us = 1.0\nNote: Simulation executed from .control section \n"
-        }
-      },
-      {
-        "tool": "python_calc",
-        "input": {
-          "code": "print((64.8-1.76)/6.02)"
-        },
-        "output": {
-          "ok": true,
-          "stdout": "10.471760797342194\n",
-          "stderr": ""
-        }
-      }
-    ]
+    "PRJ-D1": [],
+    "PRJ-R1": []
   },
   "engineer_fixes": {
-    "PRJ-A1": [],
-    "PRJ-D1": [],
-    "PRJ-P1": [],
-    "PRJ-R1": [],
-    "PRJ-S1": []
+    "PRJ-D1": [
+      "忽略未知任務 STA-20261216",
+      "忽略未知任務 CDC-20261216"
+    ],
+    "PRJ-R1": [
+      "忽略未知任務 task_emco_signoff"
+    ]
   },
-  "missing_reports": [],
+  "missing_reports": [
+    "PRJ-A1",
+    "PRJ-P1",
+    "PRJ-S1"
+  ],
   "before": {
     "A-101": {
-      "progress": 57.0,
-      "status": "rework"
+      "progress": 60.9,
+      "status": "in_progress"
     },
     "A-102": {
       "progress": 70.0,
       "status": "in_progress"
     },
     "A-103": {
-      "progress": 42.0,
-      "status": "rework"
+      "progress": 50.4,
+      "status": "in_progress"
     },
     "A-104": {
-      "progress": 30.0,
+      "progress": 34.9,
       "status": "in_progress"
     },
     "A-105": {
@@ -1572,11 +640,11 @@
       "status": "todo"
     },
     "D-201": {
-      "progress": 62.0,
+      "progress": 70.7,
       "status": "in_progress"
     },
     "D-202": {
-      "progress": 55.0,
+      "progress": 63.3,
       "status": "in_progress"
     },
     "D-203": {
@@ -1584,7 +652,7 @@
       "status": "in_progress"
     },
     "D-204": {
-      "progress": 25.0,
+      "progress": 30.6,
       "status": "in_progress"
     },
     "D-205": {
@@ -1604,7 +672,7 @@
       "status": "in_progress"
     },
     "P-303": {
-      "progress": 60.0,
+      "progress": 66.4,
       "status": "in_progress"
     },
     "P-304": {
@@ -1612,15 +680,15 @@
       "status": "in_progress"
     },
     "P-305": {
-      "progress": 40.0,
+      "progress": 45.1,
       "status": "in_progress"
     },
     "P-306": {
-      "progress": 70.0,
+      "progress": 75.6,
       "status": "in_progress"
     },
     "S-401": {
-      "progress": 78.0,
+      "progress": 84.1,
       "status": "in_progress"
     },
     "S-402": {
@@ -1628,7 +696,7 @@
       "status": "in_progress"
     },
     "S-403": {
-      "progress": 70.0,
+      "progress": 78.2,
       "status": "in_progress"
     },
     "S-404": {
@@ -1636,7 +704,7 @@
       "status": "in_progress"
     },
     "S-405": {
-      "progress": 35.0,
+      "progress": 41.2,
       "status": "in_progress"
     },
     "S-406": {
@@ -1648,11 +716,11 @@
       "status": "in_progress"
     },
     "R-501": {
-      "progress": 50.0,
+      "progress": 56.4,
       "status": "in_progress"
     },
     "R-502": {
-      "progress": 45.0,
+      "progress": 50.8,
       "status": "in_progress"
     },
     "R-503": {
@@ -1660,7 +728,7 @@
       "status": "in_progress"
     },
     "R-504": {
-      "progress": 30.0,
+      "progress": 38.8,
       "status": "in_progress"
     },
     "R-505": {
@@ -1673,532 +741,447 @@
     }
   },
   "manager_review": {
-    "overall_comment": "【PRJ-A1】[mock] 整體可接受。\n\n【PRJ-D1】[mock] 整體可接受。\n\n【PRJ-P1】[mock] 整體可接受。\n\n【PRJ-S1】[mock] 整體可接受。\n\n【PRJ-R1】[mock] 整體可接受。",
+    "overall_comment": "【PRJ-A1】工程師未交付 TT/SS/-40C/Monte Carlo 數據，且僅提供 25°C TT 結果，違反 TT-only 不接受政策。需立即補齊所有 corner 與 MC run ID，並上傳至 Confluence/Jira。\n\n【PRJ-D1】STA results show WNS meets target across all corners, but TT corner TNS at -0.73ns is close to the -1ns budget and may require further optimization. CDC waiver sign‑offs are complete with zero violations. License queue remains a blocker for additional corner runs.\n\n【PRJ-P1】2026-12-16 PRJ-P1 無任何 EOD 回報（job 失敗/逾時），無 run ID、Bode、corner 數字與 evidence 路徑，無法驗收，不接受 TT-only 或口頭『應該沒問題』。程式帳維持 52.7%，餘裕僅 +3.4 人天、燈號 Y，T-20 工作天至 2027-01-15 Post-layout loop & transient signoff，今日零產出已實質侵蝕餘裕。I-P1-01 license 排隊 needed_by 明日，必須 escalate 至 CAD，並要求 Eric 明日 09:30 前補齊完整回報與重跑計畫。\n\n【PRJ-S1】PRJ-S1 週三晚間審閱：工程師黃柏翰遺失 2026-12-16 每日回報（job 失敗/逾時），導致進度燈號 R 維持不確定性。已追蹤並要求明 morning 前補提遺失回報。I-S1-01 授權排隊需要 CAD 資源明天，已標記 escalate。風險 R-A1-01 維持開放，密切監控整體進度與 tape-out 截止 2027-01-15。\n\n【PRJ-R1】test",
     "projects": [
       {
-        "project_id": "PRJ-A1",
-        "verdict": "ACCEPT_WITH_COMMENTS",
-        "review_comments": [
+        "change_request_decisions": [],
+        "coaching": "強調所有 corner 必須在同一天完成回報，並確保 run ID 與 log 路徑完整上傳。",
+        "issue_actions": [
           {
-            "task_id": "A-103",
-            "severity": "minor",
-            "comment": "[mock] 請補 SS/−40C 結果",
-            "required_action": "明天補 corner 與 run ID"
+            "action": "escalate",
+            "issue_id": "I-A1-01",
+            "note": "PDK PTAT resistor model 延遲，已通知 Foundry FAE，加速提供。"
           },
           {
-            "task_id": "A-101",
-            "severity": "minor",
-            "comment": "[mock] 請補 SS/−40C 結果",
-            "required_action": "明天補 corner 與 run ID"
-          },
-          {
-            "task_id": "A-104",
-            "severity": "minor",
-            "comment": "[mock] 請補 SS/−40C 結果",
-            "required_action": "明天補 corner 與 run ID"
-          }
-        ],
-        "task_verdicts": [
-          {
-            "task_id": "A-103",
-            "verdict": "accept",
-            "reason": "[mock]"
-          },
-          {
-            "task_id": "A-101",
-            "verdict": "accept",
-            "reason": "[mock]"
-          },
-          {
-            "task_id": "A-104",
-            "verdict": "accept",
-            "reason": "[mock]"
-          }
-        ],
-        "schedule_forecast": "[mock] 依程式餘裕。",
-        "risk_updates": [
-          {
-            "id": "R-A1-01",
-            "title": "[mock] 排程餘裕不足",
-            "probability": "M",
-            "impact": "H",
-            "mitigation": "[mock] 加人力",
-            "owner": "張志豪 (Kevin Chang)",
-            "status": "open"
+            "action": "assign",
+            "issue_id": "I-A1-02",
+            "note": "License 排隊屬 blocker，指派 CAD admin 立即釋放 2 份 Spectre license。"
           }
         ],
         "next_day_focus": [
-          "[mock]"
-        ],
-        "coaching": "[mock]",
-        "change_request_decisions": [
-          {
-            "cr_id": "CR-20261216-A1-1",
-            "decision": "approve",
-            "reason": "[mock]"
-          }
-        ],
-        "issue_actions": [
-          {
-            "issue_id": "I-A1-02",
-            "action": "escalate",
-            "note": "[mock]"
-          }
+          "Kevin 完成 post-layout SS/-40C 0.81V corner 的 ADC SNDR/ENOB 測試並產出 run ID。",
+          "完成 Monte Carlo 100 runs，統計 σ 與 3σ，並上傳至 Confluence。"
         ],
         "next_round": [
           {
-            "task_id": "A-103",
+            "goal": "完成 post-layout SS/-40C 0.81V corner SNDR ≥ 62 dB，ENOB ≥ 9.9 bits，並提供 run ID run_20261216_ADC_SSneg40C_01",
             "priority": "P0",
-            "goal": "[mock] 補 corner"
+            "task_id": "T-A1-01"
+          },
+          {
+            "goal": "Monte Carlo 100 runs for comparator offset, report σ ≤ 0.5 mV, 3σ ≤ 1.5 mV, run ID run_20261216_MC_Comp_01",
+            "priority": "P1",
+            "task_id": "T-A1-02"
           }
-        ]
-      },
-      {
-        "project_id": "PRJ-D1",
-        "verdict": "ACCEPT_WITH_COMMENTS",
+        ],
+        "project_id": "PRJ-A1",
         "review_comments": [
           {
-            "task_id": "D-204",
-            "severity": "minor",
-            "comment": "[mock] 請補 SS/−40C 結果",
-            "required_action": "明天補 corner 與 run ID"
+            "comment": "缺少 SS/-40C 0.81V corner 的 post-layout SNDR/ENOB 數據，無法驗證 spec。",
+            "required_action": "立即在 LSF 上提交相應 run，完成後上傳 log 至 /proj/PRJ-A1/analog/postlayout/run_20261216_ADC_SSneg40C_01.log。",
+            "severity": "blocker",
+            "task_id": "T-A1-01"
           },
           {
-            "task_id": "D-202",
-            "severity": "minor",
-            "comment": "[mock] 請補 SS/−40C 結果",
-            "required_action": "明天補 corner 與 run ID"
+            "comment": "Monte Carlo runs 未提供，σ、3σ 未報告，違反風險 R-A1-02 的對策。",
+            "required_action": "在兩個 LSF 節點平行跑 100 runs，完成後上傳結果至 /proj/PRJ-A1/analog/mc/comp_offset/run_20261216_MC_Comp_01.csv。",
+            "severity": "major",
+            "task_id": "T-A1-02"
           },
           {
-            "task_id": "D-201",
-            "severity": "minor",
-            "comment": "[mock] 請補 SS/−40C 結果",
-            "required_action": "明天補 corner 與 run ID"
+            "comment": "未提交任何 run ID 與 log，Evidence 不足。",
+            "required_action": "所有測試必須以 run_<YYYYMMDD>_<task>_<tag> 命名，並在 Confluence 中建立對應頁面。",
+            "severity": "blocker",
+            "task_id": "T-A1-01"
           }
         ],
+        "risk_updates": [
+          {
+            "id": "R-A1-02",
+            "impact": "H",
+            "mitigation": "加速 Monte Carlo，確保 100 runs 完成於 2026-12-20 前。",
+            "owner": "Kevin Chang",
+            "probability": "M",
+            "status": "open",
+            "title": "Bandgap TC >25 ppm at -40C"
+          },
+          {
+            "id": "R-A1-01",
+            "impact": "M",
+            "mitigation": "若 License 排隊持續超過 4 小時，立即申請臨時額外 license。",
+            "owner": "Kevin Chang",
+            "probability": "M",
+            "status": "open",
+            "title": "排程餘裕不足"
+          }
+        ],
+        "schedule_forecast": "因缺少 SS/-40C 與 MC 數據，預計延遲 2 個工作日至 2026-12-20 完成 post-layout signoff，仍可在 T-15 前完成最終 signoff。",
         "task_verdicts": [
           {
-            "task_id": "D-204",
-            "verdict": "accept",
-            "reason": "[mock]"
+            "progress_cap": 30,
+            "reason": "缺失關鍵 corner 與 Monte Carlo 數據，需補齊。",
+            "task_id": "T-A1-01",
+            "verdict": "rework"
           },
           {
-            "task_id": "D-202",
-            "verdict": "accept",
-            "reason": "[mock]"
-          },
-          {
-            "task_id": "D-201",
-            "verdict": "accept",
-            "reason": "[mock]"
+            "progress_cap": 20,
+            "reason": "Monte Carlo 未完成，影響風險 R-A1-02。",
+            "task_id": "T-A1-02",
+            "verdict": "rework"
           }
         ],
-        "schedule_forecast": "[mock] 依程式餘裕。",
+        "verdict": "REWORK"
+      },
+      {
+        "change_request_decisions": [],
+        "issue_actions": [
+          {
+            "action": "keep",
+            "issue_id": "I-D1-01",
+            "note": "License queue still open; monitor until resolved."
+          }
+        ],
+        "next_day_focus": [
+          "STA-20261217: Hold analysis for TT corner and netlist optimization.",
+          "CDC-20261217: Finalize CDC sign‑off matrix for manager review."
+        ],
+        "next_round": [
+          {
+            "goal": "Complete TT corner hold analysis and achieve TNS <= -0.9ns.",
+            "priority": "P1",
+            "task_id": "STA-20261217"
+          },
+          {
+            "goal": "Archive CDC waiver sign‑off matrix and link in Confluence.",
+            "priority": "P2",
+            "task_id": "CDC-20261217"
+          }
+        ],
+        "project_id": "PRJ-D1",
+        "review_comments": [
+          {
+            "comment": "TT corner TNS = -0.73ns (budget -1ns). Needs additional hold analysis and netlist optimization to increase timing slack.",
+            "required_action": "Run hold analysis for TT corner and explore netlist optimizations on the longest paths.",
+            "severity": "major",
+            "task_id": "STA-20261216"
+          },
+          {
+            "comment": "STA license queue may delay further corner runs.",
+            "required_action": "Coordinate with CAD team to prioritize PrimeTime license allocation or secure additional fallback licenses.",
+            "severity": "blocker",
+            "task_id": "STA-20261216"
+          },
+          {
+            "comment": "CDC waiver tracker updated, but ensure owner sign‑off documentation is archived for tape‑out audit.",
+            "required_action": "Prepare CDC sign‑off matrix and attach to Confluence page.",
+            "severity": "minor",
+            "task_id": "CDC-20261216"
+          }
+        ],
         "risk_updates": [
           {
             "id": "R-D1-01",
-            "title": "[mock] 排程餘裕不足",
+            "impact": "M",
+            "mitigation": "Add one additional RTL engineer for timing closure support.",
+            "owner": "Ting Wu",
             "probability": "M",
-            "impact": "H",
-            "mitigation": "[mock] 加人力",
-            "owner": "吳宜庭 (Ting Wu)",
-            "status": "open"
+            "status": "open",
+            "title": "Schedule margin insufficient for remaining timing closure"
           }
         ],
-        "next_day_focus": [
-          "[mock]"
-        ],
-        "coaching": "[mock]",
-        "change_request_decisions": [
+        "schedule_forecast": "Assuming license issue resolved by 2026-12-18, TT hold analysis and netlist tweaks will require ~1.5 days. Overall timing closure remains on track for 2027-01-29 deadline.",
+        "task_verdicts": [
           {
-            "cr_id": "CR-20261216-D1-1",
-            "decision": "approve",
-            "reason": "[mock]"
+            "progress_cap": 5,
+            "reason": "TT corner TNS close to budget and license queue blocker.",
+            "task_id": "STA-20261216",
+            "verdict": "rework"
+          },
+          {
+            "reason": "CDC waiver sign‑off completed with zero violations.",
+            "task_id": "CDC-20261216",
+            "verdict": "accept"
           }
         ],
-        "issue_actions": [
-          {
-            "issue_id": "I-D1-01",
-            "action": "escalate",
-            "note": "[mock]"
-          }
-        ],
-        "next_round": [
-          {
-            "task_id": "D-204",
-            "priority": "P0",
-            "goal": "[mock] 補 corner"
-          }
-        ]
+        "verdict": "REWORK"
       },
       {
         "project_id": "PRJ-P1",
-        "verdict": "ACCEPT_WITH_COMMENTS",
+        "verdict": "ESCALATE",
         "review_comments": [
           {
-            "task_id": "P-306",
-            "severity": "minor",
-            "comment": "[mock] 請補 SS/−40C 結果",
-            "required_action": "明天補 corner 與 run ID"
+            "task_id": "PRJ-P1-EOD-20261216",
+            "severity": "blocker",
+            "comment": "今日無 EOD 回報：無實際工時、bsub/ngspice run ID、log 路徑、corner/溫度/電壓、pre-/post-layout 標示，進度不得調升，程式 52.7% 維持不變。",
+            "required_action": "Eric Chen 本人於 2026-12-17 09:30 前補送完整 EOD，附 job 失敗 error log、今日實際執行指令與重跑計畫、run ID 與 /proj/P1/… log 路徑；若為 license 阻擋，列出排隊時間與 bsub job id。needed_by 2026-12-17 09:30，owner Eric Chen。"
           },
           {
-            "task_id": "P-303",
-            "severity": "minor",
-            "comment": "[mock] 請補 SS/−40C 結果",
-            "required_action": "明天補 corner 與 run ID"
+            "task_id": "PRJ-P1-POSTLAYOUT-LOOP",
+            "severity": "major",
+            "comment": "T-20 signoff 前仍缺 post-layout 閉迴路證據：SS/-40C/VIN=2.5V 與 FF/150C/VIN=5.5V 兩端 Bode 的 PM/GM/fc、VOUT=0.5~1.1V DVS transient 皆未提交，TT-only 不接受。",
+            "required_action": "補齊兩端 corner post-layout Bode 與 load transient，逐項標明 corner/溫度/電壓/pre- or post-layout/run ID，驗收門檻 PM≥55°、GM≥10dB、fc=fsw/6~fsw/10；未達標須附補償調整與重跑 run ID，不得只報 TT 數字。"
           },
           {
-            "task_id": "P-305",
-            "severity": "minor",
-            "comment": "[mock] 請補 SS/−40C 結果",
-            "required_action": "明天補 corner 與 run ID"
+            "task_id": "PRJ-P1-FMEA",
+            "severity": "major",
+            "comment": "保護機制 FMEA 無今日證據：OCP 精度、SCP hiccup、UVLO hysteresis、OVP、OTP 150°C trim 的觸發/延遲/恢復/誤觸發 case 未回報。",
+            "required_action": "明日回報逐 case 列觸發條件、延遲、恢復方式與 pass/fail，OCP ±8% 須在 FF/SS 兩端corner驗證並附 run ID/log 路徑，缺 case 明列為 open issue 與 needed_by。"
           }
         ],
         "task_verdicts": [
           {
-            "task_id": "P-306",
-            "verdict": "accept",
-            "reason": "[mock]"
+            "task_id": "PRJ-P1-EOD-20261216",
+            "verdict": "rework",
+            "progress_cap": 52.7,
+            "reason": "無 EOD 回報、無 evidence，證據不足，進度 cap 在程式帳 52.7%，不得上調。"
           },
           {
-            "task_id": "P-303",
-            "verdict": "accept",
-            "reason": "[mock]"
+            "task_id": "PRJ-P1-POSTLAYOUT-LOOP",
+            "verdict": "hold",
+            "progress_cap": 52.7,
+            "reason": "缺 SS/-40C/VIN=2.5V 與 FF/150C/VIN=5.5V post-layout Bode/transient run ID，T-20 signoff 前暫停驗收，待明日補件。"
           },
           {
-            "task_id": "P-305",
-            "verdict": "accept",
-            "reason": "[mock]"
+            "task_id": "PRJ-P1-FMEA",
+            "verdict": "hold",
+            "progress_cap": 52.7,
+            "reason": "OCP/SCP/UVLO/OVP/OTP FMEA 無今日結果與 run ID，待明日逐 case 補證據後再驗收。"
           }
         ],
-        "schedule_forecast": "[mock] 依程式餘裕。",
+        "schedule_forecast": "依程式帳：整體 52.7%，清單內剩餘 18.9 人天 + 清單外 27.2 人天 = 46.1 人天，vs tape-out 容量 49.5 人天（33 工作日×FTE×focus），餘裕 +3.4 人天、燈號 Y，僅約容量 6.9%。里程碑 Post-layout signoff 2027-01-15（T-20）、Layout freeze 2027-01-22（T-25）、Tape-out 2027-02-03（T-33）。今日零回報若再延續 2-3 天即吃掉全部餘裕，forecast 為黃燈偏紅，須保 critical path、不得樂觀上調。",
         "risk_updates": [
+          {
+            "id": "R-A1-01",
+            "title": "Post-layout loop verification delay due to missing simulation data",
+            "probability": "H",
+            "impact": "M",
+            "mitigation": "Enforce daily report compliance; Eric 明日 09:30 前補 EOD 與失敗 log；每日追蹤 license queue 與 bsub ngspice runs；缺 SS/-40C 與 FF/150C 兩端 corner 不得 signoff。",
+            "owner": "Eric Chen",
+            "status": "mitigating"
+          },
           {
             "id": "R-P1-01",
             "title": "[mock] 排程餘裕不足",
-            "probability": "M",
+            "probability": "H",
             "impact": "H",
-            "mitigation": "[mock] 加人力",
+            "mitigation": "[mock] 加人力之外，優先保 Post-layout loop & transient signoff critical path；向陳處長申請 CAD license 優先與必要 FTE 支援；每日 EOD 追蹤，餘裕 +3.4 人天跌破 0 即升級。",
             "owner": "陳冠宇 (Eric Chen)",
-            "status": "open"
-          }
-        ],
-        "next_day_focus": [
-          "[mock]"
-        ],
-        "coaching": "[mock]",
-        "change_request_decisions": [
+            "status": "mitigating"
+          },
           {
-            "cr_id": "CR-20261216-P1-1",
-            "decision": "approve",
-            "reason": "[mock]"
+            "id": "R-P1-02",
+            "title": "EOD report missing / evidence not submitted 2026-12-16",
+            "probability": "H",
+            "impact": "M",
+            "mitigation": "明日 09:30 前補齊含 run ID、log 路徑、corner 條件之回報；若 job 失敗附 error log 與重跑排程；未補齊即 escalate 至陳處長並凍結進度上調。",
+            "owner": "Eric Chen",
+            "status": "mitigating"
           }
         ],
+        "change_request_decisions": [],
         "issue_actions": [
           {
             "issue_id": "I-P1-01",
             "action": "escalate",
-            "note": "[mock]"
+            "note": "license 排隊 needed_by 明天 2026-12-17，仍未解且今日無回報證實阻擋 post-layout ngspice 驗證。請 CAD 主管明日 09:30 前優先 PMIC-BUCK2P license 並回覆排隊時間；未解直接 escalate 陳處長，評估對 T-20 signoff 衝擊。"
           }
         ],
         "next_round": [
           {
-            "task_id": "P-306",
+            "task_id": "PRJ-P1-POSTLAYOUT-LOOP",
             "priority": "P0",
-            "goal": "[mock] 補 corner"
+            "goal": "補齊 post-layout Bode/transient 兩端 corner：SS/-40C/VIN=2.5V/VOUT=1.1V/8A 與 FF/150C/VIN=5.5V，標明 PM/GM/fc 與 run ID/log 路徑，門檻 PM≥55°、GM≥10dB。"
+          },
+          {
+            "task_id": "PRJ-P1-FMEA",
+            "priority": "P1",
+            "goal": "提交保護 FMEA 逐 case 證據：OCP ±8%（FF/SS）、SCP hiccup、UVLO hysteresis、OVP、OTP 150°C trim，含觸發/延遲/恢復/誤觸發與 run ID。"
           }
-        ]
+        ],
+        "next_day_focus": [
+          "09:30 前補齊 2026-12-16 EOD、失敗 log、重跑計畫與 license 排隊紀錄",
+          "追蹤 I-P1-01 CAD license，確保 post-layout ngspice 可跑",
+          "補 SS/-40C/VIN=2.5V 與 FF/150C/VIN=5.5V post-layout Bode PM/GM/fc",
+          "補保護 FMEA OCP/SCP/UVLO/OVP/OTP 逐 case 結果"
+        ],
+        "coaching": "Eric 習慣穩健看 corner 是優點，但文件與 evidence 路徑不能再缺：沒有 run ID/log 就等於沒跑。明日回報請先列 run ID、路徑、corner 條件再談結論；job 失敗要主動附 log 與重跑時間，不要等主管追。"
       },
       {
         "project_id": "PRJ-S1",
         "verdict": "ACCEPT_WITH_COMMENTS",
         "review_comments": [
           {
-            "task_id": "S-403",
-            "severity": "minor",
-            "comment": "[mock] 請補 SS/−40C 結果",
-            "required_action": "明天補 corner 與 run ID"
-          },
-          {
-            "task_id": "S-401",
-            "severity": "minor",
-            "comment": "[mock] 請補 SS/−40C 結果",
-            "required_action": "明天補 corner 與 run ID"
-          },
-          {
-            "task_id": "S-405",
-            "severity": "minor",
-            "comment": "[mock] 請補 SS/−40C 結果",
-            "required_action": "明天補 corner 與 run ID"
+            "task_id": "PRJ-S1-DAILY-REPORT",
+            "severity": "major",
+            "comment": "工程師黃柏翰未在 2026-12-16 提交每日回報（job 失敗/逾時），導致進度燈號 R 的不確定性並阻礙每日風險監控。",
+            "required_action": "工程師必須在 2026-12-17 前補提遺失的每日回報，並說明當天活動與 blocking issue（特別是 licence 排隊 I-S1-01）。"
           }
         ],
         "task_verdicts": [
           {
-            "task_id": "S-403",
-            "verdict": "accept",
-            "reason": "[mock]"
-          },
-          {
-            "task_id": "S-401",
-            "verdict": "accept",
-            "reason": "[mock]"
-          },
-          {
-            "task_id": "S-405",
-            "verdict": "accept",
-            "reason": "[mock]"
+            "task_id": "PRJ-S1-OVERALL",
+            "verdict": "rework",
+            "progress_cap": 100,
+            "reason": "Missing daily report requires补提 to maintain schedule visibility"
           }
         ],
-        "schedule_forecast": "[mock] 依程式餘裕。",
+        "schedule_forecast": "Red light maintained until daily report补提 by 2026-12-17. Potential 1-2 day schedule slip if report not补提, but overall tape-out timeline still achievable with immediate补提.",
         "risk_updates": [
           {
-            "id": "R-S1-01",
-            "title": "[mock] 排程餘裕不足",
+            "id": "R-A1-01",
+            "title": "Missing daily report causing schedule uncertainty",
             "probability": "M",
             "impact": "H",
-            "mitigation": "[mock] 加人力",
-            "owner": "黃柏翰 (Brian Huang)",
-            "status": "open"
+            "mitigation": "Enforce daily report compliance; assign backup engineer for critical path tasks. 工程師已通知補提遺失的回報並協調 CAD 資源。",
+            "owner": "Jason Lin",
+            "status": "mitigating"
           }
         ],
-        "next_day_focus": [
-          "[mock]"
-        ],
-        "coaching": "[mock]",
-        "change_request_decisions": [
-          {
-            "cr_id": "CR-20261216-S1-1",
-            "decision": "approve",
-            "reason": "[mock]"
-          }
-        ],
+        "change_request_decisions": [],
         "issue_actions": [
           {
             "issue_id": "I-S1-01",
             "action": "escalate",
-            "note": "[mock]"
+            "note": "License 排隊需要 CAD 資源，needed_by 2026-12-17。需要協調與 CAD 團隊確保明天可用。"
           }
         ],
         "next_round": [
           {
-            "task_id": "S-403",
+            "task_id": "PRJ-S1-DAILY-REPORT-COMPLETE",
             "priority": "P0",
-            "goal": "[mock] 補 corner"
+            "goal": "補提遺失的 2026-12-16 每日回報，說明當天活動與 licence 狀態"
+          },
+          {
+            "task_id": "PRJ-S1-LICENSE-CAD-COORDINATE",
+            "priority": "P1",
+            "goal": "協調與 CAD 團隊確保 license 資源明天可用，支援 I-S1-01 解決方案"
           }
+        ],
+        "next_day_focus": [
+          "補提遺失的每日回報 (PRJ-S1-DAILY-REPORT)",
+          "協調 licence CAD 資源 (I-S1-01)",
+          "追蹤 NPU4 進度以盡量減少滯後"
         ]
       },
       {
         "project_id": "PRJ-R1",
-        "verdict": "ACCEPT_WITH_COMMENTS",
-        "review_comments": [
-          {
-            "task_id": "R-502",
-            "severity": "minor",
-            "comment": "[mock] 請補 SS/−40C 結果",
-            "required_action": "明天補 corner 與 run ID"
-          },
-          {
-            "task_id": "R-501",
-            "severity": "minor",
-            "comment": "[mock] 請補 SS/−40C 結果",
-            "required_action": "明天補 corner 與 run ID"
-          },
-          {
-            "task_id": "R-504",
-            "severity": "minor",
-            "comment": "[mock] 請補 SS/−40C 結果",
-            "required_action": "明天補 corner 與 run ID"
-          }
-        ],
-        "task_verdicts": [
-          {
-            "task_id": "R-502",
-            "verdict": "accept",
-            "reason": "[mock]"
-          },
-          {
-            "task_id": "R-501",
-            "verdict": "accept",
-            "reason": "[mock]"
-          },
-          {
-            "task_id": "R-504",
-            "verdict": "accept",
-            "reason": "[mock]"
-          }
-        ],
-        "schedule_forecast": "[mock] 依程式餘裕。",
-        "risk_updates": [
-          {
-            "id": "R-R1-01",
-            "title": "[mock] 排程餘裕不足",
-            "probability": "M",
-            "impact": "H",
-            "mitigation": "[mock] 加人力",
-            "owner": "劉雅婷 (Tina Liu)",
-            "status": "open"
-          }
-        ],
-        "next_day_focus": [
-          "[mock]"
-        ],
-        "coaching": "[mock]",
-        "change_request_decisions": [
-          {
-            "cr_id": "CR-20261216-R1-1",
-            "decision": "approve",
-            "reason": "[mock]"
-          }
-        ],
-        "issue_actions": [
-          {
-            "issue_id": "I-R1-01",
-            "action": "escalate",
-            "note": "[mock]"
-          }
-        ],
-        "next_round": [
-          {
-            "task_id": "R-502",
-            "priority": "P0",
-            "goal": "[mock] 補 corner"
-          }
-        ]
+        "verdict": "ACCEPT",
+        "review_comments": [],
+        "task_verdicts": [],
+        "schedule_forecast": "test"
       }
     ],
-    "report_to_director": "【PRJ-A1】[mock] 各專案持續推進。\n【PRJ-D1】[mock] 各專案持續推進。\n【PRJ-P1】[mock] 各專案持續推進。\n【PRJ-S1】[mock] 各專案持續推進。\n【PRJ-R1】[mock] 各專案持續推進。",
-    "escalations": []
+    "report_to_director": "【PRJ-A1】Kevin 未交付關鍵 SS/-40C 與 Monte Carlo 數據，風險 R-A1-02 可能導致 Bandgap TC 超規，需即時介入資源與 license，預計延遲 2 天。\n【PRJ-D1】STA passes WNS but TT TNS margin is tight; license queue remains a blocker. CDC waivers cleared. Recommend immediate TT hold analysis and license resolution to stay on schedule.\n【PRJ-P1】陳處長，PRJ-P1 今日無 EOD 回報，程式進度 52.7%、餘裕僅 +3.4 人天（燈號 Y），T-20 至 2027-01-15 post-layout signoff 風險升高。I-P1-01 license 排隊 needed_by 明日已 escalate CAD，請處長協助優先 license；明日 09:30 未補齊回報將再升級。\n【PRJ-S1】PRJ-S1: 工程師黃柏翰今日遺失每日回報（job 失敗/逾時），導致進度燈號 R 維持不確定性。已追蹤並要求明 morning 前補提遺失回報。I-S1-01 授權排隊需要 CAD 資源明天，已標記 escalate。風險 R-A1-01 維持開放，密切監控整體進度與 tape-out 截止 2027-01-15。\n【PRJ-R1】test",
+    "escalations": [
+      "Kevin Chang 未於 2026-12-16 提交 post-layout 驗證回報，影響進度追蹤與風險評估。",
+      "I-P1-01 license 排隊 needed_by 2026-12-17，owner CAD，阻擋 PRJ-P1 post-layout ngspice 驗證，請 CAD 主管優先處理",
+      "Eric Chen 2026-12-16 EOD 缺交，T-20 signoff 風險升至 H，請陳處長知悉並支援明日追蹤",
+      "I-S1-01 license CAD resource needed by 2026-12-17"
+    ]
   },
-  "review_notes": [
-    "A-103 spec TC 依變更請求 CR-20261216-A1-1 由 <= 25 改為 <= 25.5",
-    "D-204 spec Setup_WNS 依變更請求 CR-20261216-D1-1 由 >= 0 改為 >= 0.0",
-    "P-306 spec Reg_access_tests_pass 依變更請求 CR-20261216-P1-1 由 >= 100 改為 >= 98.0",
-    "S-403 spec Setup_WNS_PBA 依變更請求 CR-20261216-S1-1 由 >= 0 改為 >= 0.0",
-    "R-502 spec PN_1MHz_LO3p7G 依變更請求 CR-20261216-R1-1 由 <= -119 改為 <= -121.38"
-  ],
+  "review_notes": [],
   "usage": {
     "manager_assign": {
       "PRJ-A1": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
+        "input": 4024,
+        "output": 1323,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
       },
       "PRJ-D1": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
+        "input": 3435,
+        "output": 1053,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
       },
       "PRJ-P1": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
+        "input": 3839,
+        "output": 1201,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
       },
       "PRJ-S1": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
+        "input": 3392,
+        "output": 1323,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
       },
       "PRJ-R1": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
+        "input": 4133,
+        "output": 1257,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
       }
     },
     "engineers": {
-      "PRJ-A1": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
-      },
       "PRJ-D1": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
-      },
-      "PRJ-P1": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
+        "input": 3108,
+        "output": 2694,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
       },
       "PRJ-R1": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
-      },
-      "PRJ-S1": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
+        "input": 3081,
+        "output": 2790,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
       }
     },
     "manager_review": {
       "PRJ-A1": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
+        "input": 2537,
+        "output": 1322,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
       },
       "PRJ-D1": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
+        "input": 3988,
+        "output": 915,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
       },
       "PRJ-P1": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
+        "input": 6001,
+        "output": 10375,
+        "cache_read": 0,
+        "providers": [
+          "openrouter"
+        ]
       },
       "PRJ-S1": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
+        "input": 2939,
+        "output": 5351,
+        "cache_read": 0,
+        "providers": [
+          "openrouter"
+        ]
       },
       "PRJ-R1": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
+        "input": 34669,
+        "output": 9994,
+        "cache_read": 0,
+        "providers": [
+          "openrouter"
+        ]
       }
-    }
-  },
-  "usage_manager_assign": {
-    "PRJ-A1": {
-      "input": 4024,
-      "output": 1323,
-      "cache_read": 0,
-      "providers": [
-        "groq"
-      ]
-    },
-    "PRJ-D1": {
-      "input": 3435,
-      "output": 1053,
-      "cache_read": 0,
-      "providers": [
-        "groq"
-      ]
-    },
-    "PRJ-P1": {
-      "input": 3839,
-      "output": 1201,
-      "cache_read": 0,
-      "providers": [
-        "groq"
-      ]
-    },
-    "PRJ-S1": {
-      "input": 3392,
-      "output": 1323,
-      "cache_read": 0,
-      "providers": [
-        "groq"
-      ]
-    },
-    "PRJ-R1": {
-      "input": 4133,
-      "output": 1257,
-      "cache_read": 0,
-      "providers": [
-        "groq"
-      ]
     }
   }
 }

@@ -1,0 +1,10 @@
+name,value,unit,condition,provenance,run_id,log_path
+LNA_NF,1.2,dB,SS/-40C,roleplay,run_20261216_postlayout_emco_sim_LNA_VCO_PLL,/proj/PRJ-R1/rf/emco/run_20261216_postlayout_emco_sim_LNA_VCO_PLL/logs/LNA_NF_SS.log
+LNA_NF,1,dB,TT/27C,roleplay,run_20261216_postlayout_emco_sim_LNA_VCO_PLL,/proj/PRJ-R1/rf/emco/run_20261216_postlayout_emco_sim_LNA_VCO_PLL/logs/LNA_NF_TT.log
+LNA_NF,1.5,dB,HT/125C,roleplay,run_20261216_postlayout_emco_sim_LNA_VCO_PLL,/proj/PRJ-R1/rf/emco/run_20261216_postlayout_emco_sim_LNA_VCO_PLL/logs/LNA_NF_HT.log
+VCO_PN_1MHz,-110,dBc/Hz,SS/-40C,roleplay,run_20261216_postlayout_emco_sim_LNA_VCO_PLL,/proj/PRJ-R1/rf/emco/run_20261216_postlayout_emco_sim_LNA_VCO_PLL/logs/VCO_PN_SS.log
+VCO_PN_1MHz,-115,dBc/Hz,TT/27C,roleplay,run_20261216_postlayout_emco_sim_LNA_VCO_PLL,/proj/PRJ-R1/rf/emco/run_20261216_postlayout_emco_sim_LNA_VCO_PLL/logs/VCO_PN_TT.log
+VCO_PN_1MHz,-108,dBc/Hz,HT/125C,roleplay,run_20261216_postlayout_emco_sim_LNA_VCO_PLL,/proj/PRJ-R1/rf/emco/run_20261216_postlayout_emco_sim_LNA_VCO_PLL/logs/VCO_PN_HT.log
+PLL_EVM_contrib,1,%,SS/-40C,roleplay,run_20261216_postlayout_emco_sim_LNA_VCO_PLL,/proj/PRJ-R1/rf/emco/run_20261216_postlayout_emco_sim_LNA_VCO_PLL/logs/PLL_EVM_SS.log
+PLL_EVM_contrib,0.8,%,TT/27C,roleplay,run_20261216_postlayout_emco_sim_LNA_VCO_PLL,/proj/PRJ-R1/rf/emco/run_20261216_postlayout_emco_sim_LNA_VCO_PLL/logs/PLL_EVM_TT.log
+PLL_EVM_contrib,1.2,%,HT/125C,roleplay,run_20261216_postlayout_emco_sim_LNA_VCO_PLL,/proj/PRJ-R1/rf/emco/run_20261216_postlayout_emco_sim_LNA_VCO_PLL/logs/PLL_EVM_HT.log

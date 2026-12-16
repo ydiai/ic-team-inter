@@ -1,0 +1,5 @@
+Waiver_ID,Signal,Reason,Owner,Status
+W001,clk_core,Async crossing,John Doe,Approved
+W002,mem_req,Handshake,Jane Smith,Approved
+W003,dsp_data,Gray code,Alan Lee,Approved
+W004,reset_n,Two‑stage sync,Emily Wu,Approved

@@ -63,3 +63,28 @@
 {"date": "2026-12-16", "kind": "assignment", "project_id": "PRJ-S1", "summary": ""}
 {"date": "2026-12-16", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=high", "detail": "P0 EMCO sign‑off required for LNA/VCO/PLL; risk of tape‑out delay."}
 {"date": "2026-12-16", "kind": "assignment", "project_id": "PRJ-R1", "summary": ""}
+{"date": "2026-12-16", "kind": "issue", "project_id": "PRJ-A1", "summary": "I-A1-01 → escalate", "detail": "PDK PTAT resistor model 延遲，已通知 Foundry FAE，加速提供。"}
+{"date": "2026-12-16", "kind": "issue", "project_id": "PRJ-A1", "summary": "I-A1-02 → assign", "detail": "License 排隊屬 blocker，指派 CAD admin 立即釋放 2 份 Spectre license。"}
+{"date": "2026-12-16", "kind": "task_verdict", "project_id": "PRJ-A1", "summary": "T-A1-01 rework", "detail": "缺失關鍵 corner 與 Monte Carlo 數據，需補齊。"}
+{"date": "2026-12-16", "kind": "task_verdict", "project_id": "PRJ-A1", "summary": "T-A1-02 rework", "detail": "Monte Carlo 未完成，影響風險 R-A1-02。"}
+{"date": "2026-12-16", "kind": "next_round", "project_id": "PRJ-A1", "summary": "T-A1-01 P0：完成 post-layout SS/-40C 0.81V corner SNDR ≥ 62 dB，ENOB ≥ 9.9 bits，並提供 run ID run_20261216_ADC_SSneg40C_01"}
+{"date": "2026-12-16", "kind": "next_round", "project_id": "PRJ-A1", "summary": "T-A1-02 P1：Monte Carlo 100 runs for comparator offset, report σ ≤ 0.5 mV, 3σ ≤ 1.5 mV, run ID run_20261216_MC_Comp_01"}
+{"date": "2026-12-16", "kind": "issue", "project_id": "PRJ-D1", "summary": "I-D1-01 → keep", "detail": "License queue still open; monitor until resolved."}
+{"date": "2026-12-16", "kind": "task_verdict", "project_id": "PRJ-D1", "summary": "STA-20261216 rework", "detail": "TT corner TNS close to budget and license queue blocker."}
+{"date": "2026-12-16", "kind": "next_round", "project_id": "PRJ-D1", "summary": "STA-20261217 P1：Complete TT corner hold analysis and achieve TNS <= -0.9ns."}
+{"date": "2026-12-16", "kind": "next_round", "project_id": "PRJ-D1", "summary": "CDC-20261217 P2：Archive CDC waiver sign‑off matrix and link in Confluence."}
+{"date": "2026-12-16", "kind": "issue", "project_id": "PRJ-P1", "summary": "I-P1-01 → escalate", "detail": "license 排隊 needed_by 明天 2026-12-17，仍未解且今日無回報證實阻擋 post-layout ngspice 驗證。請 CAD 主管明日 09:30 前優先 PMIC-BUCK2P license 並回覆排隊時間；未解直接 escalate 陳處長，評估對 T-20 signoff 衝擊。"}
+{"date": "2026-12-16", "kind": "task_verdict", "project_id": "PRJ-P1", "summary": "PRJ-P1-EOD-20261216 rework", "detail": "無 EOD 回報、無 evidence，證據不足，進度 cap 在程式帳 52.7%，不得上調。"}
+{"date": "2026-12-16", "kind": "task_verdict", "project_id": "PRJ-P1", "summary": "PRJ-P1-POSTLAYOUT-LOOP hold", "detail": "缺 SS/-40C/VIN=2.5V 與 FF/150C/VIN=5.5V post-layout Bode/transient run ID，T-20 signoff 前暫停驗收，待明日補件。"}
+{"date": "2026-12-16", "kind": "task_verdict", "project_id": "PRJ-P1", "summary": "PRJ-P1-FMEA hold", "detail": "OCP/SCP/UVLO/OVP/OTP FMEA 無今日結果與 run ID，待明日逐 case 補證據後再驗收。"}
+{"date": "2026-12-16", "kind": "next_round", "project_id": "PRJ-P1", "summary": "PRJ-P1-POSTLAYOUT-LOOP P0：補齊 post-layout Bode/transient 兩端 corner：SS/-40C/VIN=2.5V/VOUT=1.1V/8A 與 FF/150C/VIN=5.5V，標明 PM/GM/fc 與 run ID/log 路徑，門檻 PM≥55°、GM≥10dB。"}
+{"date": "2026-12-16", "kind": "next_round", "project_id": "PRJ-P1", "summary": "PRJ-P1-FMEA P1：提交保護 FMEA 逐 case 證據：OCP ±8%（FF/SS）、SCP hiccup、UVLO hysteresis、OVP、OTP 150°C trim，含觸發/延遲/恢復/誤觸發與 run ID。"}
+{"date": "2026-12-16", "kind": "issue", "project_id": "PRJ-S1", "summary": "I-S1-01 → escalate", "detail": "License 排隊需要 CAD 資源，needed_by 2026-12-17。需要協調與 CAD 團隊確保明天可用。"}
+{"date": "2026-12-16", "kind": "task_verdict", "project_id": "PRJ-S1", "summary": "PRJ-S1-OVERALL rework", "detail": "Missing daily report requires补提 to maintain schedule visibility"}
+{"date": "2026-12-16", "kind": "next_round", "project_id": "PRJ-S1", "summary": "PRJ-S1-DAILY-REPORT-COMPLETE P0：補提遺失的 2026-12-16 每日回報，說明當天活動與 licence 狀態"}
+{"date": "2026-12-16", "kind": "next_round", "project_id": "PRJ-S1", "summary": "PRJ-S1-LICENSE-CAD-COORDINATE P1：協調與 CAD 團隊確保 license 資源明天可用，支援 I-S1-01 解決方案"}
+{"date": "2026-12-16", "kind": "budget", "project_id": "PRJ-A1", "summary": "effort=high", "detail": "Critical path: Monte Carlo and RC extraction required for sign‑off."}
+{"date": "2026-12-16", "kind": "budget", "project_id": "PRJ-D1", "summary": "effort=high", "detail": "Critical path: CDC waiver and STA are blockers for RTL‑freeze (T‑5)."}
+{"date": "2026-12-16", "kind": "budget", "project_id": "PRJ-P1", "summary": "effort=high", "detail": "Critical path: Post-layout loop signoff due 2027-01-15."}
+{"date": "2026-12-16", "kind": "budget", "project_id": "PRJ-S1", "summary": "effort=high", "detail": "Critical path: MCMM timing and MBIST coverage must meet tape-out deadline."}
+{"date": "2026-12-16", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=high", "detail": "P0 EMCO sign‑off required for LNA/VCO/PLL; risk of tape‑out delay."}

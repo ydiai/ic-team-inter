@@ -1,0 +1,4 @@
+name,value,unit,condition,provenance,run_id,log_path
+CDC violations,0,count,post‑layout all corners,roleplay,run_20261216_CDC,/proj/PRJ-D1/digital/cdc/logs/run_20261216_cdc.log
+RDC violations,0,count,post‑layout all corners,roleplay,run_20261216_CDC,/proj/PRJ-D1/digital/cdc/logs/run_20261216_cdc.log
+Waivers lacking owner sign‑off,0,count,post‑layout,roleplay,run_20261216_CDC,/proj/PRJ-D1/digital/cdc/logs/run_20261216_cdc.log

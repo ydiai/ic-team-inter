@@ -1,0 +1,7 @@
+name,value,unit,condition,provenance,run_id,log_path
+WNS,-0.12,ns,SS -40C 0.75V,roleplay,run_20261216_STA_SS,/proj/PRJ-D1/digital/sta/logs/run_20261216_sta_SS.log
+TNS,-1.84,ns,SS -40C 0.75V,roleplay,run_20261216_STA_SS,/proj/PRJ-D1/digital/sta/logs/run_20261216_sta_SS.log
+WNS,-0.05,ns,TT 25C 0.75V,roleplay,run_20261216_STA_TT,/proj/PRJ-D1/digital/sta/logs/run_20261216_sta_TT.log
+TNS,-0.73,ns,TT 25C 0.75V,roleplay,run_20261216_STA_TT,/proj/PRJ-D1/digital/sta/logs/run_20261216_sta_TT.log
+WNS,-0.02,ns,FF 125C 0.75V,roleplay,run_20261216_STA_FF,/proj/PRJ-D1/digital/sta/logs/run_20261216_sta_FF.log
+TNS,-0.41,ns,FF 125C 0.75V,roleplay,run_20261216_STA_FF,/proj/PRJ-D1/digital/sta/logs/run_20261216_sta_FF.log

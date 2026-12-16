@@ -9,31 +9,31 @@
 | PRJ-R1 | rfic | Post-layout（EMX）共模擬 + 系統 EVM budget | 41.6% | 24.5 | +3.8 | 🟡 | Post-layout EM co-sim signoff（LNA/VCO/PLL） T-30 |
 
 ## 💰 API 預算
-- 每日上限 250,000 tokens｜今日已用 24,980｜昨日 24,804｜近 7 日平均 24,520
+- 每日上限 250,000 tokens｜今日已用 114,744｜昨日 24,804｜近 7 日平均 24,520
 
 ## 🐞 問題追蹤（open）
 | Issue | 專案 | 狀態 | 問題 | 需要 | Needed by | Opened |
 |---|---|---|---|---|---|---|
-| I-A1-01 | PRJ-A1 | open | Access to updated PTAT resistor models with temperature coefficients | foundry PDK team | 2026-12-30 | 2026-12-15 |
-| I-A1-02 | PRJ-A1 | escalated | [mock] license 排隊 | CAD | 明天 | 2026-12-16 |
-| I-D1-01 | PRJ-D1 | escalated | [mock] license 排隊 | CAD | 明天 | 2026-12-16 |
+| I-A1-01 | PRJ-A1 | escalated | Access to updated PTAT resistor models with temperature coefficients | foundry PDK team | 2026-12-30 | 2026-12-15 |
+| I-A1-02 | PRJ-A1 | open | [mock] license 排隊 | CAD | 明天 | 2026-12-16 |
+| I-D1-01 | PRJ-D1 | escalated | [mock] license 排隊 | CAD team | 2026-12-17 | 2026-12-16 |
 | I-P1-01 | PRJ-P1 | escalated | [mock] license 排隊 | CAD | 明天 | 2026-12-16 |
-| I-R1-01 | PRJ-R1 | escalated | [mock] license 排隊 | CAD | 明天 | 2026-12-16 |
+| I-R1-01 | PRJ-R1 | escalated | [mock] license 排隊 | CAD team | 2026-12-17 | 2026-12-16 |
 | I-S1-01 | PRJ-S1 | escalated | [mock] license 排隊 | CAD | 明天 | 2026-12-16 |
 
 ## 🧾 近期決策紀錄
-- 2026-12-11 `budget` PRJ-R1：effort=high
-- 2026-12-11 `assignment` PRJ-R1：
+- 2026-12-16 `task_verdict` PRJ-P1：PRJ-P1-FMEA hold
+- 2026-12-16 `next_round` PRJ-P1：PRJ-P1-POSTLAYOUT-LOOP P0：補齊 post-layout Bode/transient 兩端 corner：SS/-40C/VIN=2.5V/VOUT=1.1V/8A 與 FF/150C/VIN=5.5V，標明 PM/GM/fc 與 run ID/log 路徑，門檻 PM≥55°、GM≥10dB。
+- 2026-12-16 `next_round` PRJ-P1：PRJ-P1-FMEA P1：提交保護 FMEA 逐 case 證據：OCP ±8%（FF/SS）、SCP hiccup、UVLO hysteresis、OVP、OTP 150°C trim，含觸發/延遲/恢復/誤觸發與 run ID。
+- 2026-12-16 `issue` PRJ-S1：I-S1-01 → escalate
+- 2026-12-16 `task_verdict` PRJ-S1：PRJ-S1-OVERALL rework
+- 2026-12-16 `next_round` PRJ-S1：PRJ-S1-DAILY-REPORT-COMPLETE P0：補提遺失的 2026-12-16 每日回報，說明當天活動與 licence 狀態
+- 2026-12-16 `next_round` PRJ-S1：PRJ-S1-LICENSE-CAD-COORDINATE P1：協調與 CAD 團隊確保 license 資源明天可用，支援 I-S1-01 解決方案
 - 2026-12-16 `budget` PRJ-A1：effort=high
-- 2026-12-16 `assignment` PRJ-A1：
 - 2026-12-16 `budget` PRJ-D1：effort=high
-- 2026-12-16 `assignment` PRJ-D1：
 - 2026-12-16 `budget` PRJ-P1：effort=high
-- 2026-12-16 `assignment` PRJ-P1：
 - 2026-12-16 `budget` PRJ-S1：effort=high
-- 2026-12-16 `assignment` PRJ-S1：
 - 2026-12-16 `budget` PRJ-R1：effort=high
-- 2026-12-16 `assignment` PRJ-R1：
 
 > 共同協作資料中心：`state/tasks.json`（任務/規格）、`evidence/`（模擬證據）、`state/issues.json`（問題追蹤）、`state/decisions.jsonl`（決策紀錄）、`state/budget.json`（API 預算）
 
@@ -49,7 +49,7 @@
 
 **Open risks**
 - R-A1-02 [M/H] Bandgap TC >25 ppm at -40C（Kevin Chang）
-- R-A1-01 [M/H] [mock] 排程餘裕不足（張志豪 (Kevin Chang)）
+- R-A1-01 [M/M] 排程餘裕不足（Kevin Chang）
 
 ## PRJ-D1 VPU-CORE — 視訊編解碼子系統（H.265/AV1，hard macro hardening）
 | Task | 狀態 | 進度 | Due | Spec P/F/? | EDF slip |
@@ -62,7 +62,7 @@
 | D-205 Power / IR / EM（PrimePower + Voltus） | in_progress | 20% | 2027-02-04 | 2/2/1 | -4.1 |
 
 **Open risks**
-- R-D1-01 [M/H] [mock] 排程餘裕不足（吳宜庭 (Ting Wu)）
+- R-D1-01 [M/M] Schedule margin insufficient for remaining timing closure（Ting Wu）
 
 ## PRJ-P1 PMIC-BUCK2P — SoC 核心電源 2-phase 8A Buck（VOUT 0.5~1.1V DVS，SPMI 介面）
 | Task | 狀態 | 進度 | Due | Spec P/F/? | EDF slip |
@@ -75,8 +75,9 @@
 | P-305 Power stage layout：LDMOS Rdson/寄生、SW node ringing、EM、SOA、HV ESD | in_progress | 45% | 2027-01-19 | 3/2/0 | 6.0 |
 
 **Open risks**
-- R-A1-01 [M/M] Post-layout loop verification delay due to missing simulation data（Eric Chen）
-- R-P1-01 [M/H] [mock] 排程餘裕不足（陳冠宇 (Eric Chen)）
+- R-A1-01 [H/M] Post-layout loop verification delay due to missing simulation data（Eric Chen）
+- R-P1-01 [H/H] [mock] 排程餘裕不足（陳冠宇 (Eric Chen)）
+- R-P1-02 [H/M] EOD report missing / evidence not submitted 2026-12-16（Eric Chen）
 
 ## PRJ-S1 ASIC-NPU4 — 客戶 ASIC：邊緣推論加速器（INT8 3.2 TOPS，482 個 memory instance）
 | Task | 狀態 | 進度 | Due | Spec P/F/? | EDF slip |

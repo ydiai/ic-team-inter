@@ -7,11 +7,12 @@
       "needs_from": "foundry PDK team",
       "workaround": "",
       "needed_by": "2026-12-30",
-      "status": "open",
+      "status": "escalated",
       "opened": "2026-12-15",
       "last_seen": "2026-12-15",
       "notes": [
-        "2026-12-15 assign: Assign to layout team lead to coordinate with foundry PDK contact; target acquisition by 2026-12-28."
+        "2026-12-15 assign: Assign to layout team lead to coordinate with foundry PDK contact; target acquisition by 2026-12-28.",
+        "2026-12-16 escalate: PDK PTAT resistor model 延遲，已通知 Foundry FAE，加速提供。"
       ]
     },
     {
@@ -21,11 +22,12 @@
       "needs_from": "CAD",
       "workaround": "",
       "needed_by": "明天",
-      "status": "escalated",
+      "status": "open",
       "opened": "2026-12-16",
       "last_seen": "2026-12-16",
       "notes": [
-        "2026-12-16 escalate: [mock]"
+        "2026-12-16 escalate: [mock]",
+        "2026-12-16 assign: License 排隊屬 blocker，指派 CAD admin 立即釋放 2 份 Spectre license。"
       ]
     }
   ],
@@ -33,15 +35,16 @@
     {
       "id": "I-D1-01",
       "title": "[mock] license 排隊",
-      "impact": "跑 corner 延後",
-      "needs_from": "CAD",
-      "workaround": "",
-      "needed_by": "明天",
+      "impact": "STA license queue may delay additional corner runs",
+      "needs_from": "CAD team",
+      "workaround": "Used local fallback license for this run",
+      "needed_by": "2026-12-17",
       "status": "escalated",
       "opened": "2026-12-16",
       "last_seen": "2026-12-16",
       "notes": [
-        "2026-12-16 escalate: [mock]"
+        "2026-12-16 escalate: [mock]",
+        "2026-12-16 keep: License queue still open; monitor until resolved."
       ]
     }
   ],
@@ -57,7 +60,8 @@
       "opened": "2026-12-16",
       "last_seen": "2026-12-16",
       "notes": [
-        "2026-12-16 escalate: [mock]"
+        "2026-12-16 escalate: [mock]",
+        "2026-12-16 escalate: license 排隊 needed_by 明天 2026-12-17，仍未解且今日無回報證實阻擋 post-layout ngspice 驗證。請 CAD 主管明日 09:30 前優先 PMIC-BUCK2P license 並回覆排隊時間；未解直接 escalate 陳處長，評估對 T-20 signoff 衝擊。"
       ]
     }
   ],
@@ -65,10 +69,10 @@
     {
       "id": "I-R1-01",
       "title": "[mock] license 排隊",
-      "impact": "跑 corner 延後",
-      "needs_from": "CAD",
-      "workaround": "",
-      "needed_by": "明天",
+      "impact": "License queue prevents additional EM extraction for upcoming layout updates.",
+      "needs_from": "CAD team",
+      "workaround": "Proceed with current EM data; limit further EM runs until license freed.",
+      "needed_by": "2026-12-17",
       "status": "escalated",
       "opened": "2026-12-16",
       "last_seen": "2026-12-16",
@@ -89,7 +93,8 @@
       "opened": "2026-12-16",
       "last_seen": "2026-12-16",
       "notes": [
-        "2026-12-16 escalate: [mock]"
+        "2026-12-16 escalate: [mock]",
+        "2026-12-16 escalate: License 排隊需要 CAD 資源，needed_by 2026-12-17。需要協調與 CAD 團隊確保明天可用。"
       ]
     }
   ]

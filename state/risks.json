@@ -3,21 +3,21 @@
     {
       "id": "R-A1-02",
       "impact": "H",
-      "mitigation": "Accelerate Monte Carlo runs by reserving additional LSF licenses; parallelize across two nodes.",
+      "mitigation": "加速 Monte Carlo，確保 100 runs 完成於 2026-12-20 前。",
       "owner": "Kevin Chang",
       "probability": "M",
       "status": "open",
       "title": "Bandgap TC >25 ppm at -40C",
-      "updated": "2026-12-15",
+      "updated": "2026-12-16",
       "opened": "2026-12-15"
     },
     {
       "id": "R-A1-01",
-      "title": "[mock] 排程餘裕不足",
+      "title": "排程餘裕不足",
       "probability": "M",
-      "impact": "H",
-      "mitigation": "[mock] 加人力",
-      "owner": "張志豪 (Kevin Chang)",
+      "impact": "M",
+      "mitigation": "若 License 排隊持續超過 4 小時，立即申請臨時額外 license。",
+      "owner": "Kevin Chang",
       "status": "open",
       "updated": "2026-12-16",
       "opened": "2026-12-16"
@@ -26,12 +26,12 @@
   "PRJ-D1": [
     {
       "id": "R-D1-01",
-      "impact": "H",
-      "mitigation": "[mock] 加人力",
-      "owner": "吳宜庭 (Ting Wu)",
+      "impact": "M",
+      "mitigation": "Add one additional RTL engineer for timing closure support.",
+      "owner": "Ting Wu",
       "probability": "M",
       "status": "open",
-      "title": "[mock] 排程餘裕不足",
+      "title": "Schedule margin insufficient for remaining timing closure",
       "updated": "2026-12-16",
       "opened": "2026-12-15"
     }
@@ -40,22 +40,33 @@
     {
       "id": "R-A1-01",
       "impact": "M",
-      "mitigation": "Enforce daily report compliance; monitor license queue for ngspice runs.",
+      "mitigation": "Enforce daily report compliance; Eric 明日 09:30 前補 EOD 與失敗 log；每日追蹤 license queue 與 bsub ngspice runs；缺 SS/-40C 與 FF/150C 兩端 corner 不得 signoff。",
       "owner": "Eric Chen",
-      "probability": "M",
-      "status": "open",
+      "probability": "H",
+      "status": "mitigating",
       "title": "Post-layout loop verification delay due to missing simulation data",
-      "updated": "2026-12-15",
+      "updated": "2026-12-16",
       "opened": "2026-12-15"
     },
     {
       "id": "R-P1-01",
       "title": "[mock] 排程餘裕不足",
-      "probability": "M",
+      "probability": "H",
       "impact": "H",
-      "mitigation": "[mock] 加人力",
+      "mitigation": "[mock] 加人力之外，優先保 Post-layout loop & transient signoff critical path；向陳處長申請 CAD license 優先與必要 FTE 支援；每日 EOD 追蹤，餘裕 +3.4 人天跌破 0 即升級。",
       "owner": "陳冠宇 (Eric Chen)",
-      "status": "open",
+      "status": "mitigating",
+      "updated": "2026-12-16",
+      "opened": "2026-12-16"
+    },
+    {
+      "id": "R-P1-02",
+      "title": "EOD report missing / evidence not submitted 2026-12-16",
+      "probability": "H",
+      "impact": "M",
+      "mitigation": "明日 09:30 前補齊含 run ID、log 路徑、corner 條件之回報；若 job 失敗附 error log 與重跑排程；未補齊即 escalate 至陳處長並凍結進度上調。",
+      "owner": "Eric Chen",
+      "status": "mitigating",
       "updated": "2026-12-16",
       "opened": "2026-12-16"
     }
@@ -64,12 +75,12 @@
     {
       "id": "R-A1-01",
       "impact": "H",
-      "mitigation": "Enforce daily report compliance; assign backup engineer for critical path tasks.",
+      "mitigation": "Enforce daily report compliance; assign backup engineer for critical path tasks. 工程師已通知補提遺失的回報並協調 CAD 資源。",
       "owner": "Jason Lin",
       "probability": "M",
-      "status": "open",
+      "status": "mitigating",
       "title": "Missing daily report causing schedule uncertainty",
-      "updated": "2026-12-15",
+      "updated": "2026-12-16",
       "opened": "2026-12-15"
     },
     {
