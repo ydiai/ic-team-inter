@@ -53,3 +53,13 @@
 {"date": "2026-12-11", "kind": "assignment", "project_id": "PRJ-S1", "summary": ""}
 {"date": "2026-12-11", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=high", "detail": "P0 VCO spec failure and LNA NF risk are on critical path."}
 {"date": "2026-12-11", "kind": "assignment", "project_id": "PRJ-R1", "summary": ""}
+{"date": "2026-12-16", "kind": "budget", "project_id": "PRJ-A1", "summary": "effort=high", "detail": "Critical path: Monte Carlo and RC extraction required for sign‑off."}
+{"date": "2026-12-16", "kind": "assignment", "project_id": "PRJ-A1", "summary": ""}
+{"date": "2026-12-16", "kind": "budget", "project_id": "PRJ-D1", "summary": "effort=high", "detail": "Critical path: CDC waiver and STA are blockers for RTL‑freeze (T‑5)."}
+{"date": "2026-12-16", "kind": "assignment", "project_id": "PRJ-D1", "summary": ""}
+{"date": "2026-12-16", "kind": "budget", "project_id": "PRJ-P1", "summary": "effort=high", "detail": "Critical path: Post-layout loop signoff due 2027-01-15."}
+{"date": "2026-12-16", "kind": "assignment", "project_id": "PRJ-P1", "summary": ""}
+{"date": "2026-12-16", "kind": "budget", "project_id": "PRJ-S1", "summary": "effort=high", "detail": "Critical path: MCMM timing and MBIST coverage must meet tape-out deadline."}
+{"date": "2026-12-16", "kind": "assignment", "project_id": "PRJ-S1", "summary": ""}
+{"date": "2026-12-16", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=high", "detail": "P0 EMCO sign‑off required for LNA/VCO/PLL; risk of tape‑out delay."}
+{"date": "2026-12-16", "kind": "assignment", "project_id": "PRJ-R1", "summary": ""}
