@@ -42,6 +42,13 @@ def _examples(name: str) -> str:
             + _read(p) + "\n```")
 
 
+def _compact_ctx_char_cap(token_cap: int | None) -> int:
+    if token_cap and token_cap > 0:
+        # 保留空間給 system prompt、工具定義與多輪對話累積，避免逼近單次 TPM 上限
+        return max(3000, min(9000, int(token_cap * 2.5)))
+    return 7500
+
+
 def manager_system(cfg: dict, only: str | None = None, compact: bool = False) -> str:
     m = cfg["org"]["manager"]
     persona = f"## 你的人設\n姓名：{m['name']}；{m['title']}；向 {m['reports_to']} 報告。\n風格：{m['style'].strip()}"
@@ -203,12 +210,28 @@ def run_engineer(cfg, state, risks, pid: str, date: dt.date, hol, llm) -> dict:
     asg_all = d.get("manager_assignment") or {}
     asg = next((p for p in asg_all.get("projects", []) if p["project_id"] == pid), None)
     token_cap, effort = hub.engineer_token_cap(cfg, date, asg, pid)
-    ctx = briefing.engineer_context(cfg, state, risks, pid, date, hol, recent_dailies(date, 3), asg, compact=compact,
+    dailies = recent_dailies(date, 1 if compact else 3)
+    ctx = briefing.engineer_context(cfg, state, risks, pid, date, hol, dailies, asg, compact=compact,
                                     issues=hub.load_issues(), effort=effort, token_cap=token_cap)
-    user = ctx + (f"\n\n# 任務\n完成今天的工作，使用工具驗證，然後呼叫 submit_engineer_report（project_id={pid}, "
-                  f"engineer_id={project_cfg(cfg, pid)['engineer']['id']}）。")
+    if compact:
+        cap = _compact_ctx_char_cap(token_cap)
+        if len(ctx) > cap:
+            ctx = ctx[:cap] + "\n...(精簡截斷)"
+        compact_rules = (
+            "\n\n# 精簡輸出限制（避免超出 TPM 或工具 JSON 截斷）\n"
+            "- 最多呼叫 1~2 次工具完成核心驗證，取得數值後盡快提交報告。\n"
+            "- summary 限 1~2 句精簡重點；每個 task 的 work_log 與 findings 各最多 3 筆，單筆 detail 簡短扼要。\n"
+            "- artifacts 只放關鍵簡短片段或路徑，不要貼整段程式碼或完整 log，避免跳脫字元導致 JSON 解析失敗。"
+        )
+        user = ctx + compact_rules + (
+            f"\n\n# 任務\n完成今天的工作，使用工具驗證，然後呼叫 submit_engineer_report"
+            f"（project_id={pid}, engineer_id={project_cfg(cfg, pid)['engineer']['id']}）。"
+        )
+    else:
+        user = ctx + (f"\n\n# 任務\n完成今天的工作，使用工具驗證，然後呼叫 submit_engineer_report（project_id={pid}, "
+                      f"engineer_id={project_cfg(cfg, pid)['engineer']['id']}）。")
     res = llm.run(role=f"engineer:{pid}", system=engineer_system(cfg, pid, compact), user=user,
-                  final="submit_engineer_report", use_tools=True, max_turns=8 if compact else 14,
+                  final="submit_engineer_report", use_tools=True, max_turns=4 if compact else 14,
                   effort=effort, token_cap=token_cap,
                   context=dict(cfg=cfg, state=state, risks=risks, date=date, hol=hol, pid=pid, assignment=asg))
     rep = res.payload
