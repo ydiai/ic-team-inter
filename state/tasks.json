@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_updated": "2026-12-16",
+  "last_updated": "2026-12-01",
   "projects": {
     "PRJ-A1": {
       "tasks": {
@@ -117,7 +117,7 @@
             }
           },
           "priority": "P1",
-          "today_goal": "Re‑run post‑layout C‑DAC simulation with updated RC extraction; achieve SNDR >= 66 dB and ENOB >= 10.6 bits at TT, SS, and -40C.",
+          "today_goal": "以更新的 RC extraction 重跑 C-DAC post-layout (xACT RC) 模擬，達成 SNDR >= 66.0 dB 與 ENOB >= 10.6 bit，並確認 INL/DNL；TT/25C、SS、-40C 三 corner 皆需。",
           "history": [
             {
               "date": "2026-12-15",
@@ -324,7 +324,7 @@
             }
           },
           "priority": "P0",
-          "today_goal": "Complete Monte Carlo (MC) runs for Bandgap TC, PSRR, and reference settle across TT, SS, and -40C corners; update trim tables.",
+          "today_goal": "Complete Monte Carlo (MC) runs for Bandgap TC, PSRR, and reference settle across TT, SS, and -40C corners; update trim tables; achieve TC <= 25.5 ppm/C @ box method (trim after), PSRR_1MHz >= 50 dB @ VBG node (TT/25C), Ref_settle_0p5LSB <= 4.0 ns @ VREFP to 0.5LSB (=146 µV) inside (SS/125C).",
           "history": [
             {
               "date": "2026-12-15",
@@ -595,7 +595,7 @@
             }
           },
           "priority": "P1",
-          "today_goal": "[mock] 推進 UVM regression 與 coverage closure（nightly 1,200 tests），優先處理未達標 spec",
+          "today_goal": "拆解 UVM coverage 與 regression 缺口：今日 EOD 前把 Func_coverage 由 96.9473% 推進到 >=97.5% interim 並產出剩餘 hole bin 清單（區分 unreachable 待 exclusion 簽核 vs testcase 未寫），Regression_pass_rate 由 98.8228% 推進到 >=99.0% interim（nightly 1,200 tests），Open_P0P1_bugs 由 2.346 逐條對應到 failing test 並給 owner/ETA，為 2026-12-23 due 達標 >=99.0% / >=99.5% / <=0 鋪路。",
           "history": [
             {
               "date": "2026-12-16",
@@ -667,8 +667,8 @@
               "log_path": "/proj/prj-d1/run/D-202/mock.log"
             }
           },
-          "priority": "P1",
-          "today_goal": "[mock] 推進 CDC / RDC sign-off（Spyglass），優先處理未達標 spec",
+          "priority": "P0",
+          "today_goal": "推進 Spyglass CDC/RDC sign-off：把 CDC_unwaived 由 15.5891、RDC_unwaived 由 5.5889 逐條分類（convergence/glitch/reconvergence、async reset crossing），今日 EOD 前收斂到 CDC <=5 count、RDC <=2 count 的 interim 水位，且今日審過的 waiver 之 Waiver_without_owner_signoff 必須 =0（每條具名 CDC owner + root cause + synchronizer/handshake 證據），為 2026-12-21 due、<=0 的 sign-off 清路。",
           "history": [
             {
               "date": "2026-12-16",
@@ -1121,8 +1121,8 @@
               "log_path": ""
             }
           },
-          "priority": "P2",
-          "today_goal": "",
+          "priority": "P0",
+          "today_goal": "g",
           "history": [],
           "rework_count": 0
         },
@@ -1823,7 +1823,7 @@
             }
           },
           "priority": "P0",
-          "today_goal": "[mock] 推進 MCMM STA signoff（PrimeTime，14 scenarios，PBA + SI），優先處理未達標 spec",
+          "today_goal": "MCMM STA signoff 關鍵違規收斂",
           "history": [
             {
               "date": "2026-12-16",
@@ -2184,7 +2184,7 @@
             }
           },
           "priority": "P1",
-          "today_goal": "[mock] 推進 LNA post-layout（EMX）：NF / Gain / S11 / IIP3（高增益模式），優先處理未達標 spec",
+          "today_goal": "推進 LNA post-layout (EMX) NF、Gain、S11 與 IIP3 之優化；特別檢查 SS/125C corner ESD+bond 損耗；產生符合 spec 的 run ID",
           "history": [
             {
               "date": "2026-12-16",
@@ -2298,7 +2298,7 @@
             }
           },
           "priority": "P0",
-          "today_goal": "[mock] 推進 VCO（6.6–8.4GHz，÷2 → LO 3.3–4.2GHz）：相位雜訊 / 調頻範圍 / KVCO / FoM，優先處理未達標 spec",
+          "today_goal": "推進 VCO 相位雜訊、調頻範圍、KVCO 變異與 FoM 之優化；檢查 SS/125C corner 與 EMX 模擬結果；產生符合 spec 的 run ID 並更新 Confluence",
           "history": [
             {
               "date": "2026-12-16",
