@@ -1,0 +1,3 @@
+name,value,unit,condition,provenance,run_id,log_path
+OCP_Trigger_SS,8.6,A,SS/-40C,roleplay,run_20261217_fmea_ocp_ss,/proj/P1/pmic/fmea/ocp/run_20261217_fmea_ocp_ss.log
+OCP_Trigger_FF,8.6,A,FF/150C,roleplay,run_20261217_fmea_ocp_ff,/proj/P1/pmic/fmea/ocp/run_20261217_fmea_ocp_ff.log

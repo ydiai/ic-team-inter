@@ -1,0 +1,4 @@
+name,value,unit,condition,provenance,run_id,log_path
+LNA_NF,2.1038,dB,"TT, 25C, post-layout",calc,run_20261217_lna_nf_calc,/proj/PRJ-R1/rf/lna/nf_calc.txt
+LNA_Gain,21.714,dB,"TT, 25C, post-layout",roleplay,run_20261217_lna_gain,/proj/PRJ-R1/rf/lna/gain_report.txt
+LNA_S11,-9.248,dB,"TT, 25C, post-layout",roleplay,run_20261217_lna_s11,/proj/PRJ-R1/rf/lna/s11_report.txt

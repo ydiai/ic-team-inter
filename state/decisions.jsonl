@@ -108,3 +108,35 @@
 {"date": "2026-12-17", "kind": "assignment", "project_id": "PRJ-S1", "summary": ""}
 {"date": "2026-12-17", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=high", "detail": "P0 VCO PN and LNA NF are critical path for EM signoff"}
 {"date": "2026-12-17", "kind": "assignment", "project_id": "PRJ-R1", "summary": ""}
+{"date": "2026-12-17", "kind": "issue", "project_id": "PRJ-A1", "summary": "I-A1-02 → assign", "detail": "Assign to CAD team to expedite license release; monitor queue time."}
+{"date": "2026-12-17", "kind": "issue", "project_id": "PRJ-A1", "summary": "I-A1-01 → escalate", "detail": "Request updated PTAT resistor models from foundry PDK team; needed by 2026‑12‑30."}
+{"date": "2026-12-17", "kind": "task_verdict", "project_id": "PRJ-A1", "summary": "T-A1-01 rework", "detail": "Spec not met; missing TT data; harmonic issue."}
+{"date": "2026-12-17", "kind": "task_verdict", "project_id": "PRJ-A1", "summary": "T-A1-03 hold", "detail": "Pending license."}
+{"date": "2026-12-17", "kind": "next_round", "project_id": "PRJ-A1", "summary": "T-A1-01 P0：Complete full corner SNDR sweep (TT/SS/FF, VDD±10%) with DAC decoupling added; achieve ≥62 dB SNDR across all corners."}
+{"date": "2026-12-17", "kind": "next_round", "project_id": "PRJ-A1", "summary": "T-A1-03 P1：Run Bandgap TC and PSRR post‑layout simulations (TT corner)."}
+{"date": "2026-12-17", "kind": "issue", "project_id": "PRJ-D1", "summary": "I-D1-01 → escalate", "detail": "Notify CAD manager and procurement to prioritize PrimeTime license allocation."}
+{"date": "2026-12-17", "kind": "task_verdict", "project_id": "PRJ-D1", "summary": "STA-20261217 rework", "detail": "TT hold slack insufficient; CDC waivers incomplete; license blocker unresolved."}
+{"date": "2026-12-17", "kind": "task_verdict", "project_id": "PRJ-D1", "summary": "CDC-20261217 rework", "detail": "CDC waiver matrix incomplete, owner signatures missing."}
+{"date": "2026-12-17", "kind": "task_verdict", "project_id": "PRJ-D1", "summary": "I-D1-01 hold", "detail": "PrimeTime license unavailable; Tempus fallback insufficient for full analysis."}
+{"date": "2026-12-17", "kind": "next_round", "project_id": "PRJ-D1", "summary": "STA-20261217 P0：Finalize TT hold optimization (add two buffers, re‑run STA) and achieve target slack."}
+{"date": "2026-12-17", "kind": "next_round", "project_id": "PRJ-D1", "summary": "CDC-20261217 P1：Obtain CDC owner sign‑offs and clear all CDC violations."}
+{"date": "2026-12-17", "kind": "issue", "project_id": "PRJ-P1", "summary": "I-P1-01 → assign", "detail": "Assign CAD team lead to prioritize temporary license acquisition for Spectre LSF."}
+{"date": "2026-12-17", "kind": "task_verdict", "project_id": "PRJ-P1", "summary": "PRJ-P1-POSTLAYOUT-LOOP rework", "detail": "Missing verified simulation evidence and license queue blocker."}
+{"date": "2026-12-17", "kind": "task_verdict", "project_id": "PRJ-P1", "summary": "PRJ-P1-FMEA rework", "detail": "OCP FMEA lacks real run logs."}
+{"date": "2026-12-17", "kind": "next_round", "project_id": "PRJ-P1", "summary": "PRJ-P1-POSTLAYOUT-LOOP P0：Deliver validated post‑layout Bode plots for SS/-40C and FF/150C with run IDs and ngspice sanity logs; achieve PM≥55°, GM≥10 dB."}
+{"date": "2026-12-17", "kind": "next_round", "project_id": "PRJ-P1", "summary": "PRJ-P1-FMEA P1：Complete OCP FMEA run logs with Spectre verification; provide trigger thresholds, delay, recovery, and Monte Carlo σ."}
+{"date": "2026-12-17", "kind": "issue", "project_id": "PRJ-S1", "summary": "I-S1-01 → escalate", "detail": "Escalate to CAD lead John Lee and PMO for priority allocation."}
+{"date": "2026-12-17", "kind": "task_verdict", "project_id": "PRJ-S1", "summary": "PRJ-S1-MCMM-STA-SIGNOFF rework", "detail": "No run ID, missing corner data, and blocker not resolved."}
+{"date": "2026-12-17", "kind": "task_verdict", "project_id": "PRJ-S1", "summary": "PRJ-S1-LICENSE-CAD-COORDINATE rework", "detail": "License request pending manager approval."}
+{"date": "2026-12-17", "kind": "next_round", "project_id": "PRJ-S1", "summary": "PRJ-S1-MCMM-STA-SIGNOFF P0：Complete MCMM STA post‑layout run for SS/-40C/LowVDD and capture WNS/TNS."}
+{"date": "2026-12-17", "kind": "next_round", "project_id": "PRJ-S1", "summary": "PRJ-S1-ECO-WNS P1：If license obtained, start ECO to improve WNS by -11 ps."}
+{"date": "2026-12-17", "kind": "issue", "project_id": "PRJ-R1", "summary": "I-R1-01 → escalate", "detail": "License queue blocks EM extraction; impact on VCO signoff. Follow up with CAD lead today."}
+{"date": "2026-12-17", "kind": "task_verdict", "project_id": "PRJ-R1", "summary": "VCO-P0 rework", "detail": "Missing post‑layout EM run and insufficient PN margin."}
+{"date": "2026-12-17", "kind": "task_verdict", "project_id": "PRJ-R1", "summary": "LNA-P0 rework", "detail": "NF exceeds spec; proposed change worsens NF."}
+{"date": "2026-12-17", "kind": "next_round", "project_id": "PRJ-R1", "summary": "VCO-P0 P0：Achieve PN ≤ -121.38 dBc/Hz at 1 MHz offset, SS/-40C corner."}
+{"date": "2026-12-17", "kind": "next_round", "project_id": "PRJ-R1", "summary": "LNA-P0 P0：NF ≤ 2.0 dB across SS/-40C, TT/125C with 95% confidence; gain ≥22 dB."}
+{"date": "2026-12-17", "kind": "budget", "project_id": "PRJ-A1", "summary": "effort=high", "detail": "關鍵 P0 任務需在 2027-01-08 前完成 post‑layout sign‑off，且 license 排隊可能成 blocker。"}
+{"date": "2026-12-17", "kind": "budget", "project_id": "PRJ-D1", "summary": "effort=high", "detail": "P0 CDC clearance critical path; license queue risk requires immediate attention."}
+{"date": "2026-12-17", "kind": "budget", "project_id": "PRJ-P1", "summary": "effort=high", "detail": "Post‑layout loop & FMEA are on critical path to tape‑out"}
+{"date": "2026-12-17", "kind": "budget", "project_id": "PRJ-S1", "summary": "effort=high", "detail": "Critical path: MCMM STA signoff (P0) and MBIST coverage (P2) within 12 days."}
+{"date": "2026-12-17", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=high", "detail": "P0 VCO PN and LNA NF are critical path for EM signoff"}

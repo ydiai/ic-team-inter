@@ -1,0 +1,2 @@
+SS: 8.6A @1.2us delay, 3.4us recovery
+FF: 8.6A @1.1us delay, 3.3us recovery

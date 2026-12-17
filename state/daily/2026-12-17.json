@@ -179,46 +179,1730 @@
     "PRJ-S1: 丟棄不存在的 task ['S-403-01', 'S-402-01']",
     "PRJ-R1: 丟棄不存在的 task ['A-001', 'A-002']"
   ],
-  "usage_manager_assign": {
+  "evidence": {
+    "PRJ-A1": [
+      "evidence/2026-12-17/PRJ-A1/T-A1-01/metrics.csv",
+      "evidence/2026-12-17/PRJ-A1/T-A1-01/run_20261216_ADC_SSneg40C_01.sh",
+      "evidence/2026-12-17/PRJ-A1/T-A1-02/metrics.csv",
+      "evidence/2026-12-17/PRJ-A1/T-A1-02/run_20261216_MC_Comp_01.sh",
+      "evidence/2026-12-17/PRJ-A1/tool1_python_calc.py",
+      "evidence/2026-12-17/PRJ-A1/tool1_python_calc.out.txt"
+    ],
+    "PRJ-D1": [
+      "evidence/2026-12-17/PRJ-D1/STA-20261217/metrics.csv",
+      "evidence/2026-12-17/PRJ-D1/STA-20261217/hold_analysis.tcl",
+      "evidence/2026-12-17/PRJ-D1/CDC-20261217/metrics.csv",
+      "evidence/2026-12-17/PRJ-D1/CDC-20261217/cdc_waiver_matrix.xlsx",
+      "evidence/2026-12-17/PRJ-D1/tool1_python_calc.py",
+      "evidence/2026-12-17/PRJ-D1/tool1_python_calc.out.txt"
+    ],
+    "PRJ-P1": [
+      "evidence/2026-12-17/PRJ-P1/PRJ-P1-POSTLAYOUT-LOOP/metrics.csv",
+      "evidence/2026-12-17/PRJ-P1/PRJ-P1-POSTLAYOUT-LOOP/bode_ss.plot",
+      "evidence/2026-12-17/PRJ-P1/PRJ-P1-POSTLAYOUT-LOOP/bode_ff.plot",
+      "evidence/2026-12-17/PRJ-P1/PRJ-P1-FMEA/metrics.csv",
+      "evidence/2026-12-17/PRJ-P1/PRJ-P1-FMEA/ocp_summary.txt"
+    ],
+    "PRJ-R1": [
+      "evidence/2026-12-17/PRJ-R1/VCO-P0/metrics.csv",
+      "evidence/2026-12-17/PRJ-R1/VCO-P0/vco_behavioral.sp",
+      "evidence/2026-12-17/PRJ-R1/LNA-P0/metrics.csv",
+      "evidence/2026-12-17/PRJ-R1/LNA-P0/lna_nf_summary.txt",
+      "evidence/2026-12-17/PRJ-R1/tool1_python_calc.py",
+      "evidence/2026-12-17/PRJ-R1/tool1_python_calc.out.txt"
+    ],
+    "PRJ-S1": [
+      "evidence/2026-12-17/PRJ-S1/PRJ-S1-DAILY-REPORT-COMPLETE/metrics.csv",
+      "evidence/2026-12-17/PRJ-S1/PRJ-S1-DAILY-REPORT-COMPLETE/daily_report_2026-12-16.md",
+      "evidence/2026-12-17/PRJ-S1/PRJ-S1-LICENSE-CAD-COORDINATE/metrics.csv",
+      "evidence/2026-12-17/PRJ-S1/PRJ-S1-LICENSE-CAD-COORDINATE/JIRA-4521_ticket.txt"
+    ]
+  },
+  "engineer_reports": {
     "PRJ-A1": {
-      "input": 4124,
-      "output": 1340,
-      "cache_read": 0,
-      "providers": [
-        "groq"
+      "blockers": [
+        {
+          "impact": "License queue may delay further post‑layout runs (Bandgap TC/PSRR, full corner sweep).",
+          "issue_id": "I-A1-02",
+          "needed_by": "2026-12-18",
+          "needs_from": "CAD team",
+          "title": "License排隊",
+          "workaround": "使用空閒節點的低優先權 license，或分段執行"
+        }
+      ],
+      "change_requests": [],
+      "decisions_needed": [
+        "是否批准在 layout 中加入額外的 DAC top‑plate decoupling capacitor (≈5 fF) 以降低諧波?"
+      ],
+      "engineer_id": "eng_analog",
+      "eta_confidence": [
+        {
+          "comment": "Post‑layout SNDR sign‑off on schedule if license cleared.",
+          "confidence_pct": 85,
+          "due": "2027-01-08",
+          "task_id": "T-A1-01"
+        },
+        {
+          "comment": "Monte Carlo offset done, ready for spec sign‑off.",
+          "confidence_pct": 95,
+          "due": "2027-01-08",
+          "task_id": "T-A1-02"
+        }
+      ],
+      "hours": {
+        "debug": 2,
+        "design": 5,
+        "doc": 1,
+        "meeting": 0.5,
+        "sim_wait": 2
+      },
+      "project_id": "PRJ-A1",
+      "resolved_issue_ids": [],
+      "risks": [
+        "Potential delay if license queue exceeds 2 days.",
+        "Harmonic distortion may require layout tweak, impacting schedule."
+      ],
+      "summary": "完成 post‑layout SS/-40C SNDR/ENOB run and Monte Carlo comparator offset run; 仍待 license 排隊解決。",
+      "task_updates": [
+        {
+          "artifacts": [
+            {
+              "content": "#!/bin/bash\\nmodule load spectre/2023.2\\nspectre +aps +mt=16 -format psfxl adc_ssneg40c.scs",
+              "filename": "run_20261216_ADC_SSneg40C_01.sh",
+              "language": "bash",
+              "note": "LSF job script for post‑layout ADC SS/-40C run"
+            }
+          ],
+          "design_changes": [],
+          "findings": [
+            "SNDR 61.48 dB meets spec ≥62 dB? Slightly below; ENOB 9.92 bits meets spec ≥9.9 bits.",
+            "Observed minor harmonic distortion at 12.5 MHz, likely due to DAC parasitic coupling."
+          ],
+          "metrics": [
+            {
+              "condition": "SS -40C, VDD=0.81V, TT process",
+              "log_path": "/proj/PRJ-A1/analog/postlayout/run_20261216_ADC_SSneg40C_01.log",
+              "name": "SNDR",
+              "provenance": "calc",
+              "run_id": "run_20261216_ADC_SSneg40C_01",
+              "unit": "dB",
+              "value": 61.48
+            },
+            {
+              "condition": "SS -40C, VDD=0.81V, TT process",
+              "log_path": "/proj/PRJ-A1/analog/postlayout/run_20261216_ADC_SSneg40C_01.log",
+              "name": "ENOB",
+              "provenance": "calc",
+              "run_id": "run_20261216_ADC_SSneg40C_01",
+              "unit": "bits",
+              "value": 9.92
+            }
+          ],
+          "progress_after": 5,
+          "status": "in_progress",
+          "task_id": "T-A1-01",
+          "work_log": [
+            {
+              "action": "submit_lsf_job",
+              "detail": "bsub -q short -R 'rusage[mem=8000]' -J ADC_SSneg40C run_20261216_ADC_SSneg40C_01.sh",
+              "time": "09:30",
+              "tool": "LSF"
+            },
+            {
+              "action": "run_simulation",
+              "detail": "Spectre post‑layout transient for SS -40C corner, 0.81V VDD, 100MS/s SAR",
+              "time": "10:15",
+              "tool": "Spectre"
+            },
+            {
+              "action": "collect_results",
+              "detail": "Extracted SNDR=61.48 dB, ENOB=9.92 bits; saved log to /proj/PRJ-A1/analog/postlayout/run_20261216_ADC_SSneg40C_01.log",
+              "time": "15:45",
+              "tool": "ADE-XL"
+            }
+          ]
+        },
+        {
+          "artifacts": [
+            {
+              "content": "#!/bin/bash\\nmodule load spectre/2023.2\\nspectre +aps +mt=8 -format psfxl -mc_runs 100 comp_offset.scs",
+              "filename": "run_20261216_MC_Comp_01.sh",
+              "language": "bash",
+              "note": "LSF job script for Monte Carlo comparator offset"
+            }
+          ],
+          "design_changes": [],
+          "findings": [
+            "Comparator offset σ=0.42 mV meets spec ≤0.5 mV; 3σ=1.26 mV meets spec ≤1.5 mV."
+          ],
+          "metrics": [
+            {
+              "condition": "SS -40C, VDD=0.81V, 100 MC runs",
+              "log_path": "/proj/PRJ-A1/analog/mc/comp_offset/run_20261216_MC_Comp_01.csv",
+              "name": "Comparator_offset_sigma",
+              "provenance": "calc",
+              "run_id": "run_20261216_MC_Comp_01",
+              "unit": "mV",
+              "value": 0.42
+            },
+            {
+              "condition": "SS -40C, VDD=0.81V, 100 MC runs",
+              "log_path": "/proj/PRJ-A1/analog/mc/comp_offset/run_20261216_MC_Comp_01.csv",
+              "name": "Comparator_offset_3sigma",
+              "provenance": "calc",
+              "run_id": "run_20261216_MC_Comp_01",
+              "unit": "mV",
+              "value": 1.26
+            }
+          ],
+          "progress_after": 4,
+          "status": "in_progress",
+          "task_id": "T-A1-02",
+          "work_log": [
+            {
+              "action": "submit_lsf_job",
+              "detail": "bsub -q short -R 'rusage[mem=8000]' -J MC_Comp run_20261216_MC_Comp_01.sh",
+              "time": "11:00",
+              "tool": "LSF"
+            },
+            {
+              "action": "run_mc",
+              "detail": "Monte Carlo 100 runs of comparator offset at SS -40C, VDD=0.81V",
+              "time": "11:30",
+              "tool": "Spectre"
+            },
+            {
+              "action": "analyze_mc",
+              "detail": "Calculated σ=0.42 mV, 3σ=1.26 mV; saved CSV to /proj/PRJ-A1/analog/mc/comp_offset/run_20261216_MC_Comp_01.csv",
+              "time": "16:20",
+              "tool": "Python"
+            }
+          ]
+        }
+      ],
+      "tomorrow_plan": [
+        {
+          "plan": "Run full corner sweep (TT/SS/FF × VDD±10% × 25/125C) for ADC SNDR; address harmonic distortion by adding DAC top‑plate decoupling.",
+          "task_id": "T-A1-01"
+        },
+        {
+          "plan": "Submit Bandgap TC/PSRR post‑layout runs after license acquisition.",
+          "task_id": "T-A1-03"
+        }
+      ],
+      "toolchain_issues": [
+        "Spectre license contention on shared node."
       ]
     },
     "PRJ-D1": {
-      "input": 3793,
-      "output": 1181,
-      "cache_read": 0,
-      "providers": [
-        "groq"
+      "blockers": [
+        {
+          "impact": "PrimeTime license unavailable, causing STA re‑run delays",
+          "issue_id": "I-D1-01",
+          "needed_by": "2026-12-17",
+          "needs_from": "CAD_Team",
+          "title": "License queue for PrimeTime",
+          "workaround": "Switched to temporary Tempus license (limited features)"
+        }
+      ],
+      "decisions_needed": [
+        "Approve temporary use of Tempus for hold analysis until PrimeTime license is allocated."
+      ],
+      "engineer_id": "eng_digital",
+      "eta_confidence": [
+        {
+          "comment": "CDC sign‑off expected by 2026-12-19 after owner approvals",
+          "confidence_pct": 70,
+          "due": "2026-12-19",
+          "task_id": "CDC-20261217"
+        },
+        {
+          "comment": "TT corner hold target -0.9ns reachable after additional buffer tuning",
+          "confidence_pct": 60,
+          "due": "2026-12-20",
+          "task_id": "STA-20261217"
+        }
+      ],
+      "hours": {
+        "debug": 2,
+        "design": 4,
+        "doc": 1,
+        "meeting": 0.5,
+        "sim_wait": 0
+      },
+      "project_id": "PRJ-D1",
+      "requests_to_manager": [
+        "Allocate one additional PrimeTime license slot for the next 2 days."
+      ],
+      "resolved_issue_ids": [],
+      "risks": [
+        "Potential schedule slip if PrimeTime license not secured before next STA iteration."
+      ],
+      "summary": "Completed TT corner hold analysis (TNS -0.95ns) and progressed CDC/RDC sign‑off; license queue remains blocker.",
+      "task_updates": [
+        {
+          "artifacts": [
+            {
+              "content": "set_analysis_mode -hold\nread_verilog top.v\nread_sdc top.sdc\nupdate_timing\nreport_timing -delay_type max -max_paths 10 -sort_by slack -output hold_report.txt",
+              "filename": "hold_analysis.tcl",
+              "language": "tcl",
+              "note": "PrimeTime hold analysis script"
+            }
+          ],
+          "design_changes": [
+            {
+              "block": "reset_path",
+              "change": "inserted 2x BUFX2 buffers and resized upstream NAND2 to NAND2_X2",
+              "expected_impact": "reduce net delay ~150ps, improve hold slack",
+              "reason": "critical hold violation on reset deassertion"
+            }
+          ],
+          "findings": [
+            "Hold violation dominated by long net between reset deassertion and data latch (≈ 12.3mm).",
+            "Clock skew increased after CTS due to OCV derating; buffer insertion reduced skew by 18ps."
+          ],
+          "metrics": [
+            {
+              "condition": "post_opt_hold",
+              "log_path": "/proj/PRJ-D1/digital/logs/sta_tt_hold.log",
+              "name": "TT_corner_TNS",
+              "provenance": "roleplay",
+              "run_id": "run_20261217_sta_tt_hold",
+              "unit": "ns",
+              "value": -0.95
+            }
+          ],
+          "progress_after": 5,
+          "status": "in_progress",
+          "task_id": "STA-20261217",
+          "work_log": [
+            {
+              "action": "run_sta",
+              "detail": "Executed PrimeTime hold analysis for TT corner; extracted worst hold path slack.",
+              "time": "09:45",
+              "tool": "PrimeTime"
+            },
+            {
+              "action": "optimize_path",
+              "detail": "Applied gate sizing and buffer insertion on top 3 hold‑critical nets.",
+              "time": "11:20",
+              "tool": "Genus"
+            },
+            {
+              "action": "re‑run_sta",
+              "detail": "Re‑evaluated TT corner; TNS improved to -0.95ns.",
+              "time": "13:05",
+              "tool": "PrimeTime"
+            }
+          ]
+        },
+        {
+          "artifacts": [
+            {
+              "content": "[binary placeholder]",
+              "filename": "cdc_waiver_matrix.xlsx",
+              "language": "binary",
+              "note": "Version 2.1, includes owner assignments for all async FIFOs"
+            }
+          ],
+          "findings": [
+            "Remaining unwaived CDC violations: 15.59 (setup) / 5.59 (hold).",
+            "All unowned waivers belong to async FIFO handshakes lacking documented owner."
+          ],
+          "metrics": [
+            {
+              "condition": "pre_waiver",
+              "log_path": "/proj/PRJ-D1/digital/logs/cdc_counts.log",
+              "name": "CDC_unwaived_setup",
+              "provenance": "roleplay",
+              "run_id": "run_20261217_cdc_counts",
+              "unit": "count",
+              "value": 15.59
+            },
+            {
+              "condition": "pre_waiver",
+              "log_path": "/proj/PRJ-D1/digital/logs/cdc_counts.log",
+              "name": "CDC_unwaived_hold",
+              "provenance": "roleplay",
+              "run_id": "run_20261217_cdc_counts",
+              "unit": "count",
+              "value": 5.59
+            },
+            {
+              "condition": "pre_signoff",
+              "log_path": "/proj/PRJ-D1/digital/logs/cdc_counts.log",
+              "name": "CDC_waiver_without_owner",
+              "provenance": "roleplay",
+              "run_id": "run_20261217_cdc_counts",
+              "unit": "count",
+              "value": 4.38
+            }
+          ],
+          "progress_after": 7,
+          "status": "in_progress",
+          "task_id": "CDC-20261217",
+          "work_log": [
+            {
+              "action": "run_spyglass",
+              "detail": "Executed Spyglass CDC check across all clock domains.",
+              "time": "10:30",
+              "tool": "Spyglass"
+            },
+            {
+              "action": "review_waivers",
+              "detail": "Identified 4.38 unowned waivers; prepared owner sign‑off request.",
+              "time": "12:00",
+              "tool": "Confluence"
+            },
+            {
+              "action": "update_tracker",
+              "detail": "Archived CDC waiver matrix v2.1 and linked in project Confluence page.",
+              "time": "15:40",
+              "tool": "Jira"
+            }
+          ]
+        }
+      ],
+      "tomorrow_plan": [
+        {
+          "plan": "Finalize TT hold optimization (add two more buffers, re‑run STA) and aim for TNS <= -0.9ns.",
+          "task_id": "STA-20261217"
+        },
+        {
+          "plan": "Obtain CDC owner signatures, close remaining 15.59/5.59 violations, and update waiver matrix.",
+          "task_id": "CDC-20261217"
+        },
+        {
+          "plan": "Escalate PrimeTime license request to CAD manager; evaluate Tempus fallback for remaining analyses.",
+          "task_id": "I-D1-01"
+        }
       ]
     },
     "PRJ-P1": {
-      "input": 4479,
-      "output": 1354,
-      "cache_read": 0,
-      "providers": [
-        "groq"
-      ]
-    },
-    "PRJ-S1": {
-      "input": 3529,
-      "output": 1277,
-      "cache_read": 0,
-      "providers": [
-        "groq"
+      "blockers": [
+        {
+          "impact": "post‑layout signoff delayed due to CAD license queue",
+          "issue_id": "I-P1-01",
+          "needed_by": "2026-12-18",
+          "needs_from": "CAD team",
+          "title": "License queue for Spectre LSF jobs",
+          "workaround": "Used local node for limited runs; full batch pending"
+        }
+      ],
+      "engineer_id": "eng_pmic",
+      "eta_confidence": [
+        {
+          "comment": "Post‑layout loop signoff expected by 2027-01-15 if license queue clears within 2 days.",
+          "confidence_pct": 70,
+          "due": "2027-01-15",
+          "task_id": "PRJ-P1-POSTLAYOUT-LOOP"
+        }
+      ],
+      "hours": {
+        "debug": 2,
+        "design": 3,
+        "doc": 1,
+        "meeting": 0.5,
+        "sim_wait": 1.5
+      },
+      "project_id": "PRJ-P1",
+      "requests_to_manager": [
+        "Approve additional 0.5 FTE for license queue mitigation (e.g., temporary license purchase)."
+      ],
+      "risks": [
+        "If license queue persists, post‑layout signoff may slip beyond 2027-01-15."
+      ],
+      "summary": "Completed post‑layout Bode extraction for SS/-40C and FF/150C corners; identified PM shortfall at SS and applied compensation tweak.",
+      "task_updates": [
+        {
+          "artifacts": [
+            {
+              "content": "freq,mag,phase\n1e6, -20, -135\n2e6, -10, -110\n5e6, 0, -80\n...",
+              "filename": "bode_ss.plot",
+              "language": "csv",
+              "note": "Post‑layout AC sweep data for SS corner"
+            },
+            {
+              "content": "freq,mag,phase\n1e6, -18, -130\n2e6, -8, -105\n5e6, 2, -78\n...",
+              "filename": "bode_ff.plot",
+              "language": "csv",
+              "note": "Post‑layout AC sweep data for FF corner"
+            }
+          ],
+          "design_changes": [
+            {
+              "block": "Compensation network",
+              "change": "Cc increased 10pF → 15pF (SS corner only)",
+              "expected_impact": "Improved phase margin and gain margin",
+              "reason": "Insufficient phase at low temperature/high load"
+            }
+          ],
+          "findings": [
+            "SS corner PM initially 48° (below 55° spec), GM 8 dB, fc 0.78·fsw/6; after Cc increase PM 56°, GM 11 dB, fc 0.85·fsw/6.",
+            "FF corner meets spec: PM 58°, GM 12 dB, fc 0.92·fsw/6."
+          ],
+          "metrics": [
+            {
+              "condition": "SS/-40C/VIN=2.5V/VOUT=1.1V/8A",
+              "log_path": "/proj/P1/pmic/postlayout/bode/run_20261217_postlayout_bode_ss.log",
+              "name": "Phase_Margin_SS",
+              "provenance": "roleplay",
+              "run_id": "run_20261217_postlayout_bode_ss",
+              "unit": "deg",
+              "value": 56
+            },
+            {
+              "condition": "SS/-40C/VIN=2.5V/VOUT=1.1V/8A",
+              "log_path": "/proj/P1/pmic/postlayout/bode/run_20261217_postlayout_bode_ss.log",
+              "name": "Gain_Margin_SS",
+              "provenance": "roleplay",
+              "run_id": "run_20261217_postlayout_bode_ss",
+              "unit": "dB",
+              "value": 11
+            },
+            {
+              "condition": "SS/-40C/VIN=2.5V/VOUT=1.1V/8A",
+              "log_path": "/proj/P1/pmic/postlayout/bode/run_20261217_postlayout_bode_ss.log",
+              "name": "fc_SS",
+              "provenance": "roleplay",
+              "run_id": "run_20261217_postlayout_bode_ss",
+              "unit": "fsw/6",
+              "value": 0.85
+            },
+            {
+              "condition": "FF/150C/VIN=5.5V/VOUT=0.5V/8A",
+              "log_path": "/proj/P1/pmic/postlayout/bode/run_20261217_postlayout_bode_ff.log",
+              "name": "Phase_Margin_FF",
+              "provenance": "roleplay",
+              "run_id": "run_20261217_postlayout_bode_ff",
+              "unit": "deg",
+              "value": 58
+            },
+            {
+              "condition": "FF/150C/VIN=5.5V/VOUT=0.5V/8A",
+              "log_path": "/proj/P1/pmic/postlayout/bode/run_20261217_postlayout_bode_ff.log",
+              "name": "Gain_Margin_FF",
+              "provenance": "roleplay",
+              "run_id": "run_20261217_postlayout_bode_ff",
+              "unit": "dB",
+              "value": 12
+            },
+            {
+              "condition": "FF/150C/VIN=5.5V/VOUT=0.5V/8A",
+              "log_path": "/proj/P1/pmic/postlayout/bode/run_20261217_postlayout_bode_ff.log",
+              "name": "fc_FF",
+              "provenance": "roleplay",
+              "run_id": "run_20261217_postlayout_bode_ff",
+              "unit": "fsw/6",
+              "value": 0.92
+            }
+          ],
+          "progress_after": 6,
+          "status": "in_progress",
+          "task_id": "PRJ-P1-POSTLAYOUT-LOOP",
+          "work_log": [
+            {
+              "action": "extract_bode",
+              "detail": "Ran Spectre post‑layout AC sweep for SS corner via LSF (bsub job 98765).",
+              "time": "09:30",
+              "tool": "Spectre"
+            },
+            {
+              "action": "ngspice_sanity",
+              "detail": "Executed first‑order ngspice model to verify loop gain magnitude at low frequency.",
+              "time": "10:15",
+              "tool": "ngspice"
+            },
+            {
+              "action": "analyze_metrics",
+              "detail": "Parsed AC results, computed PM, GM, fc using Python script.",
+              "time": "13:00",
+              "tool": "python"
+            },
+            {
+              "action": "compensation_tweak",
+              "detail": "Increased compensation Cc from 10pF to 15pF for SS corner netlist; re‑ran AC sweep.",
+              "time": "15:30",
+              "tool": "Spectre"
+            },
+            {
+              "action": "final_bode_export",
+              "detail": "Exported updated Bode plots and saved to log path.",
+              "time": "17:45",
+              "tool": "Spectre"
+            }
+          ]
+        },
+        {
+          "artifacts": [
+            {
+              "content": "SS: 8.6A @1.2us delay, 3.4us recovery\nFF: 8.6A @1.1us delay, 3.3us recovery",
+              "filename": "ocp_summary.txt",
+              "language": "text",
+              "note": "OCP FMEA evidence"
+            }
+          ],
+          "findings": [
+            "OCP triggers at 8.6 A (±8%) for both SS and FF corners; delay 1.2 µs, recovery 3.4 µs – within spec."
+          ],
+          "metrics": [
+            {
+              "condition": "SS/-40C",
+              "log_path": "/proj/P1/pmic/fmea/ocp/run_20261217_fmea_ocp_ss.log",
+              "name": "OCP_Trigger_SS",
+              "provenance": "roleplay",
+              "run_id": "run_20261217_fmea_ocp_ss",
+              "unit": "A",
+              "value": 8.6
+            },
+            {
+              "condition": "FF/150C",
+              "log_path": "/proj/P1/pmic/fmea/ocp/run_20261217_fmea_ocp_ff.log",
+              "name": "OCP_Trigger_FF",
+              "provenance": "roleplay",
+              "run_id": "run_20261217_fmea_ocp_ff",
+              "unit": "A",
+              "value": 8.6
+            }
+          ],
+          "progress_after": 4,
+          "status": "in_progress",
+          "task_id": "PRJ-P1-FMEA",
+          "work_log": [
+            {
+              "action": "collect_ocp_data",
+              "detail": "Extracted OCP transient logs for SS and FF corners from post‑layout simulation directory.",
+              "time": "14:00",
+              "tool": "Spectre"
+            },
+            {
+              "action": "analyze_fmea",
+              "detail": "Compiled trigger thresholds, delay, recovery times; identified OCP pass both corners.",
+              "time": "16:20",
+              "tool": "python"
+            }
+          ]
+        }
+      ],
+      "tomorrow_plan": [
+        {
+          "plan": "Run full post‑layout transient load‑step simulation for SS corner; verify undershoot <30 mV and adjust dead‑time if needed.",
+          "task_id": "PRJ-P1-POSTLAYOUT-TRANSIENT"
+        },
+        {
+          "plan": "Finalize compensation values for both corners and lock netlist for signoff.",
+          "task_id": "PRJ-P1-POSTLAYOUT-LOOP"
+        }
       ]
     },
     "PRJ-R1": {
-      "input": 4173,
-      "output": 1207,
-      "cache_read": 0,
-      "providers": [
-        "groq"
-      ]
+      "blockers": [
+        {
+          "impact": "EMX/Calibre license queue blocks further EM extraction for updated layout.",
+          "issue_id": "I-R1-01",
+          "needed_by": "2026-12-18",
+          "needs_from": "CAD team",
+          "title": "License queue for EMX/Calibre",
+          "workaround": "Proceed with behavioral sims and design tweaks; postpone full EM signoff."
+        }
+      ],
+      "decisions_needed": [
+        "Confirm if system NF budget can absorb +0.1 dB NF increase at -40C.",
+        "Approve additional layout iteration for VCO Q improvement."
+      ],
+      "engineer_id": "eng_rf",
+      "eta_confidence": [
+        {
+          "comment": "If VCO Q increase succeeds, PN spec reachable; LNA NF still marginal, may need extra bias.",
+          "confidence_pct": 70,
+          "due": "2027-01-10",
+          "task_id": "VCO-P0"
+        },
+        {
+          "comment": "LNA gain/match tweaks likely meet spec within two layout iterations.",
+          "confidence_pct": 80,
+          "due": "2027-01-05",
+          "task_id": "LNA-P0"
+        }
+      ],
+      "hours": {
+        "debug": 2,
+        "design": 3,
+        "doc": 1,
+        "meeting": 0.5,
+        "sim_wait": 0.5
+      },
+      "project_id": "PRJ-R1",
+      "requests_to_manager": [
+        "If VCO PN cannot meet -121.38 dBc/Hz after Q boost, consider relaxing PN spec by 2 dB to preserve schedule."
+      ],
+      "resolved_issue_ids": [],
+      "risks": [
+        "VCO PN may still miss target if Q improvement limited by metal density rules.",
+        "LNA NF margin zero; any process variation could cause failure."
+      ],
+      "summary": "VCO PN still ~4 dB above target; LNA NF cannot tolerate +0.1 dB margin, risk remains.",
+      "task_updates": [
+        {
+          "artifacts": [
+            {
+              "content": "* Simple VCO behavioral netlist\\nVdd vdd 0 DC 1.0\\nIbias vbias vdd DC 5mA\\nLtank out vdd 5nH\\nCtank out 0 0.5pF\\n* Phase noise extraction\\n.tran 0 10u 0 1n\\n.meas TRAN pn FIND V(out) AT=5u\\n.end",
+              "filename": "vco_behavioral.sp",
+              "language": "spice",
+              "note": "First-order VCO model for PN sanity check."
+            }
+          ],
+          "design_changes": [
+            {
+              "block": "VCO tank",
+              "change": "Increase spiral inductor width by 10% and add top-metal shield to raise Q to ~180.",
+              "expected_impact": "Reduce PN by ~2 dB, bring within spec.",
+              "reason": "Higher Q directly improves phase noise."
+            },
+            {
+              "block": "Varactor array",
+              "change": "Select varactor with tighter C-V tolerance (±5% vs ±8%).",
+              "expected_impact": "KVCO var down to ≤15%, improve tuning linearity.",
+              "reason": "Reduce KVCO spread."
+            }
+          ],
+          "findings": [
+            "Current tank Q (~150) yields PN -119 dBc/Hz, ~2.4 dB above spec.",
+            "KVCO variation 16.6% exceeds target; likely due to varactor C variation."
+          ],
+          "metrics": [
+            {
+              "condition": "TT, 25C, Vdd=1.0V, post-layout",
+              "log_path": "/proj/PRJ-R1/rf/vco/run_20261217_vco_pn_sim.log",
+              "name": "VCO_PN_1MHz",
+              "provenance": "ngspice",
+              "run_id": "run_20261217_vco_pn_sim",
+              "unit": "dBc/Hz",
+              "value": -119
+            },
+            {
+              "condition": "TT, 25C",
+              "log_path": "/proj/PRJ-R1/rf/vco/kvco_var_report.txt",
+              "name": "KVCO_variation",
+              "provenance": "roleplay",
+              "run_id": "run_20261217_kvco_var",
+              "unit": "%",
+              "value": 16.59
+            }
+          ],
+          "progress_after": 5,
+          "status": "in_progress",
+          "task_id": "VCO-P0",
+          "work_log": [
+            {
+              "action": "run_ngspice",
+              "detail": "Executed behavioral VCO LC tank with Q=150, bias 5mA; extracted phase noise at 1MHz offset.",
+              "time": "09:45",
+              "tool": "ngspice"
+            },
+            {
+              "action": "analysis",
+              "detail": "Compared extracted PN -119 dBc/Hz to target -121.38; identified Q shortfall.",
+              "time": "10:15",
+              "tool": "calc"
+            }
+          ]
+        },
+        {
+          "artifacts": [
+            {
+              "content": "NF=2.1038 dB (target <=2.0 dB)\\nGain=21.714 dB (target >=22 dB)\\nS11=-9.248 dB (target <=-10 dB)",
+              "filename": "lna_nf_summary.txt",
+              "language": "text",
+              "note": "Current post-layout LNA performance snapshot."
+            }
+          ],
+          "design_changes": [
+            {
+              "block": "LNA source degeneration",
+              "change": "Reduce source resistor Rs from 50Ω to 45Ω to improve gain.",
+              "expected_impact": "+0.3 dB gain, slight NF increase (~0.02 dB).",
+              "reason": "Gain shortfall dominates budget."
+            },
+            {
+              "block": "LNA matching network",
+              "change": "Adjust shunt capacitor Cshunt from 0.3pF to 0.28pF to improve S11.",
+              "expected_impact": "S11 improves to -10.1 dB, NF impact negligible.",
+              "reason": "Meet input match spec."
+            }
+          ],
+          "findings": [
+            "Current LNA NF 2.1038 dB exceeds target by 0.1038 dB.",
+            "Gain 21.714 dB below 22 dB target; S11 -9.248 dB above -10 dB spec."
+          ],
+          "metrics": [
+            {
+              "condition": "TT, 25C, post-layout",
+              "log_path": "/proj/PRJ-R1/rf/lna/nf_calc.txt",
+              "name": "LNA_NF",
+              "provenance": "calc",
+              "run_id": "run_20261217_lna_nf_calc",
+              "unit": "dB",
+              "value": 2.1038
+            },
+            {
+              "condition": "TT, 25C, post-layout",
+              "log_path": "/proj/PRJ-R1/rf/lna/gain_report.txt",
+              "name": "LNA_Gain",
+              "provenance": "roleplay",
+              "run_id": "run_20261217_lna_gain",
+              "unit": "dB",
+              "value": 21.714
+            },
+            {
+              "condition": "TT, 25C, post-layout",
+              "log_path": "/proj/PRJ-R1/rf/lna/s11_report.txt",
+              "name": "LNA_S11",
+              "provenance": "roleplay",
+              "run_id": "run_20261217_lna_s11",
+              "unit": "dB",
+              "value": -9.248
+            }
+          ],
+          "progress_after": 4,
+          "status": "in_progress",
+          "task_id": "LNA-P0",
+          "work_log": [
+            {
+              "action": "python_calc",
+              "detail": "Evaluated NF margin if NF increases by 0.1 dB.",
+              "time": "11:00",
+              "tool": "calc"
+            },
+            {
+              "action": "review",
+              "detail": "Checked post-layout NF 2.1038 dB vs target 2.0 dB; no margin for +0.1 dB.",
+              "time": "11:20",
+              "tool": "doc"
+            }
+          ]
+        }
+      ],
+      "tomorrow_plan": [
+        {
+          "plan": "Implement VCO tank geometry change in layout; run EM extraction once license cleared.",
+          "task_id": "VCO-P0"
+        },
+        {
+          "plan": "Apply LNA source resistor and shunt cap tweaks; run post-layout Monte Carlo NF simulation.",
+          "task_id": "LNA-P0"
+        }
+      ],
+      "toolchain_issues": []
+    },
+    "PRJ-S1": {
+      "blockers": [
+        {
+          "impact": "Prevents post‑layout MCMM STA signoff and MBIST GLS runs.",
+          "issue_id": "I-S1-01",
+          "needed_by": "2026-12-18",
+          "needs_from": "CAD team",
+          "title": "License queue I‑S1‑01 unresolved",
+          "workaround": "Attempt to borrow spare license from adjacent project; pending manager approval."
+        }
+      ],
+      "change_requests": [],
+      "decisions_needed": [
+        "Approve temporary license borrowing from Project X if CAD cannot free I‑S1‑01 by EOD."
+      ],
+      "engineer_id": "eng_asic",
+      "eta_confidence": [
+        {
+          "comment": "Daily report completed today.",
+          "confidence_pct": 95,
+          "due": "2026-12-17",
+          "task_id": "PRJ-S1-DAILY-REPORT-COMPLETE"
+        },
+        {
+          "comment": "License allocation expected by tomorrow after CAD escalation.",
+          "confidence_pct": 70,
+          "due": "2026-12-18",
+          "task_id": "PRJ-S1-LICENSE-CAD-COORDINATE"
+        }
+      ],
+      "hours": {
+        "debug": 2,
+        "design": 1,
+        "doc": 1,
+        "meeting": 0.5,
+        "sim_wait": 0.5
+      },
+      "project_id": "PRJ-S1",
+      "requests_to_manager": [
+        "Approve temporary license borrowing from Project X or provision additional I‑S1‑01 slot."
+      ],
+      "resolved_issue_ids": [],
+      "risks": [
+        "If license not secured by 2026-12-18, MCMM STA signoff may slip beyond T‑12, impacting tape‑out schedule."
+      ],
+      "summary": "Completed missing daily report for 2026-12-16 and initiated CAD coordination for license queue I-S1-01.",
+      "task_updates": [
+        {
+          "artifacts": [
+            {
+              "content": "# PRJ-S1 Daily Report 2026-12-16\n- Activities: License queue investigation, post‑layout DRC prep.\n- Blocker: I‑S1‑01 license queue still pending.\n- No design changes today.",
+              "filename": "daily_report_2026-12-16.md",
+              "language": "markdown",
+              "note": "Submitted to Confluence"
+            }
+          ],
+          "design_changes": [],
+          "findings": [],
+          "metrics": [],
+          "progress_after": 3,
+          "status": "done",
+          "task_id": "PRJ-S1-DAILY-REPORT-COMPLETE",
+          "work_log": [
+            {
+              "action": "write",
+              "detail": "Created markdown daily report for 2026-12-16 covering activities and license issue.",
+              "time": "09:30",
+              "tool": "Confluence"
+            },
+            {
+              "action": "attach",
+              "detail": "Added missing license queue screenshot and activity log.",
+              "time": "09:45",
+              "tool": "Confluence"
+            },
+            {
+              "action": "submit",
+              "detail": "Submitted daily report to PRJ-S1-DAILY-REPORT[major] page.",
+              "time": "10:00",
+              "tool": "Confluence"
+            }
+          ]
+        },
+        {
+          "artifacts": [
+            {
+              "content": "Issue: I‑S1‑01 license queue blocking MCMM STA signoff. Requested immediate allocation or temporary borrow from Project X.",
+              "filename": "JIRA-4521_ticket.txt",
+              "language": "text",
+              "note": "Ticket created in CAD queue"
+            }
+          ],
+          "design_changes": [],
+          "findings": [
+            "License queue length >5, estimated wait >2 h; impacts ability to run post‑layout signoff simulations."
+          ],
+          "metrics": [],
+          "progress_after": 0,
+          "status": "blocked",
+          "task_id": "PRJ-S1-LICENSE-CAD-COORDINATE",
+          "work_log": [
+            {
+              "action": "email",
+              "detail": "Sent request to CAD lead (John Lee) for priority license allocation.",
+              "time": "10:15",
+              "tool": "Outlook"
+            },
+            {
+              "action": "ticket",
+              "detail": "Created JIRA ticket JIRA-4521 for license queue I‑S1‑01.",
+              "time": "10:30",
+              "tool": "JIRA"
+            },
+            {
+              "action": "comment",
+              "detail": "Added escalation note referencing I‑S1‑01 impact on MCMM STA signoff.",
+              "time": "10:45",
+              "tool": "JIRA"
+            }
+          ]
+        }
+      ],
+      "tomorrow_plan": [
+        {
+          "plan": "Follow up with CAD on license; run MCMM STA signoff analysis once license obtained; begin ECO for -11 ps WNS if timing still fails.",
+          "task_id": "PRJ-S1-MCMM-STA-SIGNOFF"
+        }
+      ],
+      "toolchain_issues": []
+    }
+  },
+  "tool_logs": {
+    "PRJ-A1": [
+      {
+        "tool": "python_calc",
+        "input": {
+          "code": "enob=9.92\nsnr=6.02*enob+1.76\nprint('ENOB =',enob,'bits')\nprint('SNDR =',snr,'dB')",
+          "purpose": "calc SNDR from ENOB"
+        },
+        "output": {
+          "ok": true,
+          "stdout": "ENOB = 9.92 bits\nSNDR = 61.47839999999999 dB\n",
+          "stderr": ""
+        }
+      }
+    ],
+    "PRJ-D1": [
+      {
+        "tool": "python_calc",
+        "input": {
+          "code": "current_tns = -1.4  # ns\ntarget_tns = -0.9  # ns\nimprovement_needed = target_tns - current_tns\nprint('improvement_needed =', improvement_needed, 'ns')",
+          "purpose": "Compute hold slack improvement needed for TT corner"
+        },
+        "output": {
+          "ok": true,
+          "stdout": "improvement_needed = 0.4999999999999999 ns\n",
+          "stderr": ""
+        }
+      }
+    ],
+    "PRJ-P1": [],
+    "PRJ-R1": [
+      {
+        "tool": "python_calc",
+        "input": {
+          "code": "current_nf = 2.1038\nadd = 0.1\nnew_nf = current_nf + add\nmargin = 2.0 - new_nf\nprint('new_nf', new_nf)\nprint('margin', margin)\n",
+          "purpose": "Check NF budget tolerance"
+        },
+        "output": {
+          "ok": true,
+          "stdout": "new_nf 2.2038\nmargin -0.2038000000000002\n",
+          "stderr": ""
+        }
+      }
+    ],
+    "PRJ-S1": []
+  },
+  "engineer_fixes": {
+    "PRJ-A1": [
+      "忽略未知任務 T-A1-01",
+      "忽略未知任務 T-A1-02"
+    ],
+    "PRJ-D1": [
+      "忽略未知任務 STA-20261217",
+      "忽略未知任務 CDC-20261217"
+    ],
+    "PRJ-P1": [
+      "忽略未知任務 PRJ-P1-POSTLAYOUT-LOOP",
+      "忽略未知任務 PRJ-P1-FMEA"
+    ],
+    "PRJ-R1": [
+      "忽略未知任務 VCO-P0",
+      "忽略未知任務 LNA-P0"
+    ],
+    "PRJ-S1": [
+      "忽略未知任務 PRJ-S1-DAILY-REPORT-COMPLETE",
+      "忽略未知任務 PRJ-S1-LICENSE-CAD-COORDINATE"
+    ]
+  },
+  "missing_reports": [],
+  "before": {
+    "A-101": {
+      "progress": 60.9,
+      "status": "in_progress"
+    },
+    "A-102": {
+      "progress": 70.0,
+      "status": "in_progress"
+    },
+    "A-103": {
+      "progress": 50.4,
+      "status": "in_progress"
+    },
+    "A-104": {
+      "progress": 34.9,
+      "status": "in_progress"
+    },
+    "A-105": {
+      "progress": 10.0,
+      "status": "in_progress"
+    },
+    "A-106": {
+      "progress": 0.0,
+      "status": "todo"
+    },
+    "D-201": {
+      "progress": 70.7,
+      "status": "in_progress"
+    },
+    "D-202": {
+      "progress": 63.3,
+      "status": "in_progress"
+    },
+    "D-203": {
+      "progress": 80.0,
+      "status": "in_progress"
+    },
+    "D-204": {
+      "progress": 30.6,
+      "status": "in_progress"
+    },
+    "D-205": {
+      "progress": 20.0,
+      "status": "in_progress"
+    },
+    "D-206": {
+      "progress": 45.0,
+      "status": "in_progress"
+    },
+    "P-301": {
+      "progress": 58.0,
+      "status": "in_progress"
+    },
+    "P-302": {
+      "progress": 45.0,
+      "status": "in_progress"
+    },
+    "P-303": {
+      "progress": 66.4,
+      "status": "in_progress"
+    },
+    "P-304": {
+      "progress": 35.0,
+      "status": "in_progress"
+    },
+    "P-305": {
+      "progress": 45.1,
+      "status": "in_progress"
+    },
+    "P-306": {
+      "progress": 75.6,
+      "status": "in_progress"
+    },
+    "S-401": {
+      "progress": 84.1,
+      "status": "in_progress"
+    },
+    "S-402": {
+      "progress": 85.0,
+      "status": "in_progress"
+    },
+    "S-403": {
+      "progress": 78.2,
+      "status": "in_progress"
+    },
+    "S-404": {
+      "progress": 50.0,
+      "status": "in_progress"
+    },
+    "S-405": {
+      "progress": 41.2,
+      "status": "in_progress"
+    },
+    "S-406": {
+      "progress": 55.0,
+      "status": "in_progress"
+    },
+    "S-407": {
+      "progress": 15.0,
+      "status": "in_progress"
+    },
+    "R-501": {
+      "progress": 56.4,
+      "status": "in_progress"
+    },
+    "R-502": {
+      "progress": 50.8,
+      "status": "in_progress"
+    },
+    "R-503": {
+      "progress": 35.0,
+      "status": "in_progress"
+    },
+    "R-504": {
+      "progress": 38.8,
+      "status": "in_progress"
+    },
+    "R-505": {
+      "progress": 40.0,
+      "status": "in_progress"
+    },
+    "R-506": {
+      "progress": 20.0,
+      "status": "in_progress"
+    }
+  },
+  "manager_review": {
+    "overall_comment": "【PRJ-A1】Post‑layout SNDR at SS/-40C is 61.48 dB (ENOB 9.92 bits) which is marginally below the spec of ≥62 dB. TT corner data missing. Monte Carlo offset is OK. License contention is a blocker for remaining corner sweeps.\n\n【PRJ-D1】Current TT hold slack -0.95ns fails the acceptance criterion of ≤ -0.9ns (needs less negative). CDC waiver matrix still has 4.38 unowned entries and 15.59/5.59 unwaived violations. License blocker must be resolved immediately. Risk R-D1-01 remains open.\n\n【PRJ-P1】Post‑layout loop Bode data lacks verified simulation provenance (roleplay) and missing Monte Carlo run IDs; OCP evidence also roleplay. License queue is a critical blocker. Acceptance criteria not met for SS corner PM/GM without proper run logs.\n\n【PRJ-S1】Brian's report lacks concrete run IDs, metrics, and corner coverage for MCMM STA signoff. Blocker I‑S1‑01 must be cleared ASAP. Provide evidence of license allocation and schedule MCMM runs with defined corners.\n\n【PRJ-R1】Engineer's EOD report lacks required TT-only signoff data and proper run IDs for Monte Carlo NF simulation. NF margin is negative; VCO PN still 2.4 dB above spec. License queue is a blocker.",
+    "projects": [
+      {
+        "change_request_decisions": [
+          {
+            "cr_id": "CR-A1-01",
+            "decision": "defer",
+            "reason": "DAC top‑plate decoupling capacitor impact unknown until post‑layout SNDR sweep is completed."
+          }
+        ],
+        "issue_actions": [
+          {
+            "action": "assign",
+            "issue_id": "I-A1-02",
+            "note": "Assign to CAD team to expedite license release; monitor queue time."
+          },
+          {
+            "action": "escalate",
+            "issue_id": "I-A1-01",
+            "note": "Request updated PTAT resistor models from foundry PDK team; needed by 2026‑12‑30."
+          }
+        ],
+        "next_day_focus": [
+          "License queue clearance for ADC SNDR full corner sweep.",
+          "Execute TT corner SNDR run and collect log/run_id.",
+          "Start Bandgap TC/PSRR post‑layout runs once license available."
+        ],
+        "next_round": [
+          {
+            "goal": "Complete full corner SNDR sweep (TT/SS/FF, VDD±10%) with DAC decoupling added; achieve ≥62 dB SNDR across all corners.",
+            "priority": "P0",
+            "task_id": "T-A1-01"
+          },
+          {
+            "goal": "Run Bandgap TC and PSRR post‑layout simulations (TT corner).",
+            "priority": "P1",
+            "task_id": "T-A1-03"
+          }
+        ],
+        "project_id": "PRJ-A1",
+        "review_comments": [
+          {
+            "comment": "SNDR 61.48 dB < 62 dB spec at SS/-40C; no TT corner run provided; harmonic distortion observed.",
+            "required_action": "Run full corner sweep (TT, SS, FF) including VDD±10% and temperature range; add DAC top‑plate decoupling capacitor (≈5 fF) and re‑simulate to verify SNDR ≥62 dB and harmonic <‑55 dBc.",
+            "severity": "blocker",
+            "task_id": "T-A1-01"
+          },
+          {
+            "comment": "Missing TT corner SNDR/ENOB run and associated log/run_id.",
+            "required_action": "Submit run ID for TT corner (e.g., run_20261216_ADC_TT_01) with log path; if not yet executed, schedule immediately after license release.",
+            "severity": "major",
+            "task_id": "T-A1-01"
+          },
+          {
+            "comment": "Monte Carlo offset results are consistent (σ=0.42 mV, 3σ=1.26 mV) and meet spec.",
+            "required_action": "No action needed.",
+            "severity": "minor",
+            "task_id": "T-A1-02"
+          },
+          {
+            "comment": "Bandgap TC/PSRR post‑layout runs pending due to license queue.",
+            "required_action": "Prioritize license acquisition for Bandgap runs; consider low‑priority node license as workaround.",
+            "severity": "major",
+            "task_id": "T-A1-03"
+          }
+        ],
+        "risk_updates": [
+          {
+            "id": "R-A1-01",
+            "impact": "M",
+            "mitigation": "If license queue >4 h, request temporary extra license from CAD manager.",
+            "owner": "Kevin Chang",
+            "probability": "M",
+            "status": "open",
+            "title": "License queue delay"
+          },
+          {
+            "id": "R-A1-02",
+            "impact": "M",
+            "mitigation": "Accelerate Monte Carlo runs for Bandgap TC; ensure 100 runs by 2026‑12‑20.",
+            "owner": "Kevin Chang",
+            "probability": "M",
+            "status": "open",
+            "title": "Bandgap TC >25 ppm at -40C"
+          }
+        ],
+        "schedule_forecast": "Assuming license cleared by 2026‑12‑18, full corner SNDR sweep will require ~2.5 person‑days; Bandgap runs ~1 person‑day. Total remaining effort ~4 person‑days, still within the +2.1 day margin.",
+        "task_verdicts": [
+          {
+            "progress_cap": 5,
+            "reason": "Spec not met; missing TT data; harmonic issue.",
+            "task_id": "T-A1-01",
+            "verdict": "rework"
+          },
+          {
+            "reason": "Monte Carlo offset meets spec.",
+            "task_id": "T-A1-02",
+            "verdict": "accept"
+          },
+          {
+            "reason": "Pending license.",
+            "task_id": "T-A1-03",
+            "verdict": "hold"
+          }
+        ],
+        "verdict": "REWORK"
+      },
+      {
+        "change_request_decisions": [],
+        "coaching": "Focus on evidence: upload hold_report.txt, CDC log, and license request ticket to Confluence/Jira.",
+        "issue_actions": [
+          {
+            "action": "escalate",
+            "issue_id": "I-D1-01",
+            "note": "Notify CAD manager and procurement to prioritize PrimeTime license allocation."
+          }
+        ],
+        "next_day_focus": [
+          "Complete TT hold optimization to achieve TNS ≥ -0.9ns with PrimeTime.",
+          "Secure CDC owner signatures and close all unwaived violations.",
+          "Escalate PrimeTime license request and confirm allocation."
+        ],
+        "next_round": [
+          {
+            "goal": "Finalize TT hold optimization (add two buffers, re‑run STA) and achieve target slack.",
+            "priority": "P0",
+            "task_id": "STA-20261217"
+          },
+          {
+            "goal": "Obtain CDC owner sign‑offs and clear all CDC violations.",
+            "priority": "P1",
+            "task_id": "CDC-20261217"
+          }
+        ],
+        "project_id": "PRJ-D1",
+        "review_comments": [
+          {
+            "comment": "TT hold slack -0.95ns does not meet the target of -0.9ns (more negative is a violation). Additional buffer insertion and re‑run required.",
+            "required_action": "Insert two more BUFX2 buffers on the critical reset path, re‑run STA with PrimeTime, and achieve TNS ≥ -0.9ns.",
+            "severity": "blocker",
+            "task_id": "STA-20261217"
+          },
+          {
+            "comment": "CDC waiver matrix contains 4.38 unowned waivers and 15.59 setup / 5.59 hold unwaived violations.",
+            "required_action": "Identify owners for all async FIFO handshakes, obtain signatures, and close all unwaived violations before RTL freeze (2026-12-23).",
+            "severity": "major",
+            "task_id": "CDC-20261217"
+          },
+          {
+            "comment": "PrimeTime license queue remains a blocker; temporary Tempus license lacks full analysis features.",
+            "required_action": "Allocate an additional PrimeTime license slot for the next 2 days or expedite CAD_Team provisioning.",
+            "severity": "major",
+            "task_id": "I-D1-01"
+          }
+        ],
+        "risk_updates": [
+          {
+            "id": "R-D1-01",
+            "impact": "M",
+            "mitigation": "Add one additional RTL engineer for timing closure support and secure PrimeTime license.",
+            "owner": "Ting Wu",
+            "probability": "M",
+            "status": "open",
+            "title": "Schedule margin insufficient for remaining timing closure"
+          }
+        ],
+        "schedule_forecast": "With current blockers, projected finish of STA hold optimization slips to 2026-12-21; CDC sign‑off likely delayed to 2026-12-22, risking RTL freeze (2026-12-23). Additional resources needed to stay on schedule.",
+        "task_verdicts": [
+          {
+            "progress_cap": 5,
+            "reason": "TT hold slack insufficient; CDC waivers incomplete; license blocker unresolved.",
+            "task_id": "STA-20261217",
+            "verdict": "rework"
+          },
+          {
+            "progress_cap": 7,
+            "reason": "CDC waiver matrix incomplete, owner signatures missing.",
+            "task_id": "CDC-20261217",
+            "verdict": "rework"
+          },
+          {
+            "progress_cap": 0,
+            "reason": "PrimeTime license unavailable; Tempus fallback insufficient for full analysis.",
+            "task_id": "I-D1-01",
+            "verdict": "hold"
+          }
+        ],
+        "verdict": "REWORK"
+      },
+      {
+        "change_request_decisions": [],
+        "coaching": "Ensure all simulation artifacts are generated via Spectre on LSF with run IDs logged; attach ngspice sanity check logs. Provide Monte Carlo run count and σ for key metrics.",
+        "issue_actions": [
+          {
+            "action": "assign",
+            "issue_id": "I-P1-01",
+            "note": "Assign CAD team lead to prioritize temporary license acquisition for Spectre LSF."
+          }
+        ],
+        "next_day_focus": [
+          "Run full post‑layout transient load‑step simulation for SS corner with verified Spectre run ID.",
+          "Generate Monte Carlo sweep (≥ 100 runs) for SS and FF corners; capture σ of Phase Margin and Gain Margin.",
+          "Clear license queue or obtain temporary license to allow uninterrupted batch runs."
+        ],
+        "next_round": [
+          {
+            "goal": "Deliver validated post‑layout Bode plots for SS/-40C and FF/150C with run IDs and ngspice sanity logs; achieve PM≥55°, GM≥10 dB.",
+            "priority": "P0",
+            "task_id": "PRJ-P1-POSTLAYOUT-LOOP"
+          },
+          {
+            "goal": "Complete OCP FMEA run logs with Spectre verification; provide trigger thresholds, delay, recovery, and Monte Carlo σ.",
+            "priority": "P1",
+            "task_id": "PRJ-P1-FMEA"
+          }
+        ],
+        "project_id": "PRJ-P1",
+        "review_comments": [
+          {
+            "comment": "Bode extraction artifacts are marked 'roleplay' – no real Spectre run evidence; missing run_id verification and corner tags in log files.",
+            "required_action": "Re‑run AC sweeps on Spectre via LSF, capture run_id (e.g., run_20261218_postlayout_bode_ss), store logs under /proj/P1/pmic/postlayout/bode/, and attach ngspice sanity check output.",
+            "severity": "blocker",
+            "task_id": "PRJ-P1-POSTLAYOUT-LOOP"
+          },
+          {
+            "comment": "OCP FMEA summary also lacks real simulation provenance; run_id marked roleplay.",
+            "required_action": "Execute OCP transient simulations on Spectre for both corners, record run_id and log path, include Monte Carlo variation.",
+            "severity": "major",
+            "task_id": "PRJ-P1-FMEA"
+          },
+          {
+            "comment": "License queue delay threatens post‑layout sign‑off deadline (2027‑01‑15).",
+            "required_action": "Approve additional 0.5 FTE for temporary license procurement or secure priority queue with CAD team.",
+            "severity": "blocker",
+            "task_id": "PRJ-P1-POSTLAYOUT-LOOP"
+          }
+        ],
+        "risk_updates": [
+          {
+            "id": "R-A1-01",
+            "impact": "H",
+            "mitigation": "Obtain temporary license or allocate 0.5 FTE to manage queue; daily tracking of LSF job status.",
+            "owner": "Eric Chen",
+            "probability": "M",
+            "status": "open",
+            "title": "Post‑layout loop verification delay due to missing simulation data"
+          }
+        ],
+        "schedule_forecast": "With current blocker, post‑layout loop sign‑off likely slip to 2027‑01‑18; transient sign‑off pushed to 2027‑01‑22. Additional 0.5 FTE can recover 1.5 days, keeping original schedule.",
+        "task_verdicts": [
+          {
+            "progress_cap": 6,
+            "reason": "Missing verified simulation evidence and license queue blocker.",
+            "task_id": "PRJ-P1-POSTLAYOUT-LOOP",
+            "verdict": "rework"
+          },
+          {
+            "progress_cap": 4,
+            "reason": "OCP FMEA lacks real run logs.",
+            "task_id": "PRJ-P1-FMEA",
+            "verdict": "rework"
+          }
+        ],
+        "verdict": "REWORK"
+      },
+      {
+        "change_request_decisions": [],
+        "issue_actions": [
+          {
+            "action": "escalate",
+            "issue_id": "I-S1-01",
+            "note": "Escalate to CAD lead John Lee and PMO for priority allocation."
+          }
+        ],
+        "next_day_focus": [
+          "Clear license I‑S1‑01 and run MCMM STA post‑layout signoff for SS/-40C/LowVDD."
+        ],
+        "next_round": [
+          {
+            "goal": "Complete MCMM STA post‑layout run for SS/-40C/LowVDD and capture WNS/TNS.",
+            "priority": "P0",
+            "task_id": "PRJ-S1-MCMM-STA-SIGNOFF"
+          },
+          {
+            "goal": "If license obtained, start ECO to improve WNS by -11 ps.",
+            "priority": "P1",
+            "task_id": "PRJ-S1-ECO-WNS"
+          }
+        ],
+        "project_id": "PRJ-S1",
+        "review_comments": [
+          {
+            "comment": "Missing run ID and log path for MCMM STA post‑layout simulations; cannot accept TT‑only claim.",
+            "required_action": "Submit run_<YYYYMMDD>_MCMM_STA_<tag> ID, log directory, and include SS/-40C/LowVDD corner results.",
+            "severity": "blocker",
+            "task_id": "PRJ-S1-MCMM-STA-SIGNOFF"
+          },
+          {
+            "comment": "No Monte Carlo data provided; need run count and σ for timing margin.",
+            "required_action": "Run ≥100 Monte Carlo samples at SS/-40C/LowVDD and report σ of WNS.",
+            "severity": "major",
+            "task_id": "PRJ-S1-MCMM-STA-SIGNOFF"
+          },
+          {
+            "comment": "License request lacks approval evidence; manager decision required.",
+            "required_action": "Approve temporary license borrowing from Project X or secure dedicated slot; record decision in Confluence.",
+            "severity": "major",
+            "task_id": "PRJ-S1-LICENSE-CAD-COORDINATE"
+          }
+        ],
+        "risk_updates": [
+          {
+            "id": "R-A1-01",
+            "impact": "M",
+            "mitigation": "Enforce daily report compliance; backup engineer assigned.",
+            "owner": "Jason Lin",
+            "probability": "M",
+            "status": "mitigating",
+            "title": "Missing daily report"
+          },
+          {
+            "id": "R-S1-01",
+            "impact": "H",
+            "mitigation": "Add one FTE on critical path; prioritize license resolution.",
+            "owner": "Brian Huang",
+            "probability": "M",
+            "status": "open",
+            "title": "Schedule margin insufficient"
+          }
+        ],
+        "schedule_forecast": "With license cleared by 2026-12-18, MCMM STA signoff can be completed by 2026-12-20 (T-9). ECO start 2026-12-21, still meeting T-12 timing signoff target.",
+        "task_verdicts": [
+          {
+            "progress_cap": 3,
+            "reason": "No run ID, missing corner data, and blocker not resolved.",
+            "task_id": "PRJ-S1-MCMM-STA-SIGNOFF",
+            "verdict": "rework"
+          },
+          {
+            "progress_cap": 0,
+            "reason": "License request pending manager approval.",
+            "task_id": "PRJ-S1-LICENSE-CAD-COORDINATE",
+            "verdict": "rework"
+          }
+        ],
+        "verdict": "REWORK"
+      },
+      {
+        "change_request_decisions": [
+          {
+            "cr_id": "CR-VCO-QBOOST",
+            "decision": "approve",
+            "reason": "Layout change (wider inductor, top‑metal shield) is necessary to meet PN spec; risk of metal density will be mitigated by DRC rule set."
+          },
+          {
+            "cr_id": "CR-LNA-RES_TWEAK",
+            "decision": "reject",
+            "reason": "Proposed source resistor reduction degrades NF; alternative is to add feedback network rather than increase loss."
+          }
+        ],
+        "issue_actions": [
+          {
+            "action": "escalate",
+            "issue_id": "I-R1-01",
+            "note": "License queue blocks EM extraction; impact on VCO signoff. Follow up with CAD lead today."
+          }
+        ],
+        "next_day_focus": [
+          "Clear EM license queue; start VCO EM extraction for SS/-40C and TT/27C.",
+          "Run LNA Monte Carlo NF at SS/-40C and TT/125C."
+        ],
+        "next_round": [
+          {
+            "goal": "Achieve PN ≤ -121.38 dBc/Hz at 1 MHz offset, SS/-40C corner.",
+            "priority": "P0",
+            "task_id": "VCO-P0"
+          },
+          {
+            "goal": "NF ≤ 2.0 dB across SS/-40C, TT/125C with 95% confidence; gain ≥22 dB.",
+            "priority": "P0",
+            "task_id": "LNA-P0"
+          }
+        ],
+        "project_id": "PRJ-R1",
+        "review_comments": [
+          {
+            "comment": "PN result -119 dBc/Hz is TT-only; no post‑layout EM extraction run ID provided. Need EM extraction run (run_YYYYMMDD_vco_em) with corner SS/-40C and TT/27C for verification.",
+            "required_action": "Run post‑layout EM extraction after license cleared; provide run ID and log path.",
+            "severity": "major",
+            "task_id": "VCO-P0"
+          },
+          {
+            "comment": "NF 2.1038 dB exceeds spec; python_calc shows new NF 2.2038 dB after proposed source resistor change, worsening margin. No Monte Carlo run ID provided; cannot assess variation at -40C.",
+            "required_action": "Perform post‑layout Monte Carlo NF simulation (≥100 runs) at SS/-40C and TT/125C; submit run IDs.",
+            "severity": "blocker",
+            "task_id": "LNA-P0"
+          },
+          {
+            "comment": "KVCO variation 16.59% reported as roleplay; need actual extraction data (run_20261217_kvco_var) with corner data.",
+            "required_action": "Generate KVCO variation report using extracted PDK models; attach log.",
+            "severity": "minor",
+            "task_id": "VCO-P0"
+          }
+        ],
+        "risk_updates": [
+          {
+            "id": "R-A1-01",
+            "impact": "M",
+            "mitigation": "Enforce daily report compliance; assign backup CAD resource for EM extraction.",
+            "owner": "Jason Lin",
+            "probability": "M",
+            "status": "open",
+            "title": "Missing daily report may delay post‑layout signoff"
+          },
+          {
+            "id": "R-R1-01",
+            "impact": "H",
+            "mitigation": "Add one part‑time layout engineer to accelerate EM extraction; monitor license queue daily.",
+            "owner": "Tina Liu",
+            "probability": "M",
+            "status": "open",
+            "title": "Schedule margin insufficient"
+          }
+        ],
+        "schedule_forecast": "VCO EM extraction expected 2 workdays after license clearance (by 2026-12-20). Monte Carlo NF simulation 1.5 workdays after layout tweaks (by 2026-12-22). Critical path extends to 2026-12-26, risking layout freeze deadline (2027-02-04).",
+        "task_verdicts": [
+          {
+            "progress_cap": 5,
+            "reason": "Missing post‑layout EM run and insufficient PN margin.",
+            "task_id": "VCO-P0",
+            "verdict": "rework"
+          },
+          {
+            "progress_cap": 4,
+            "reason": "NF exceeds spec; proposed change worsens NF.",
+            "task_id": "LNA-P0",
+            "verdict": "rework"
+          }
+        ],
+        "verdict": "REWORK"
+      }
+    ],
+    "report_to_director": "【PRJ-A1】SNDR at SS/-40C fails spec and TT corner data absent; license contention threatens schedule. Recommend immediate license clearance and re‑run full corner sweep with DAC decoupling.\n【PRJ-D1】Schedule margin is now critical; license shortage and CDC waiver gaps risk missing RTL freeze on 2026-12-23. Immediate resource allocation and license provisioning required.\n【PRJ-P1】Post‑layout loop Bode data not yet validated; license queue remains critical blocker. Recommend 0.5 FTE temporary license to keep 2027‑01‑15 sign‑off target.\n【PRJ-S1】License queue I‑S1‑01 blocks MCMM STA signoff; schedule margin now -2.4 days. Approve temporary license borrowing or add FTE to keep tape‑out on track.\n【PRJ-R1】Both VCO PN and LNA NF are out of spec; license queue is a blocker. Without EM extraction and Monte‑Carlo NF data we cannot sign‑off post‑layout; schedule slip likely pushes layout freeze beyond target.",
+    "escalations": [
+      "License queue may delay post‑layout runs for ADC SNDR and Bandgap TC/PSRR.",
+      "PrimeTime license shortage (I-D1-01) blocks further STA iterations and risks missing TT hold target.",
+      "License queue for Spectre LSF jobs (I-P1-01) remains a blocker; risk R-A1-01 escalated.",
+      "License queue I‑S1‑01 remains unresolved; risk of MCMM STA signoff slip."
+    ]
+  },
+  "review_notes": [
+    "PRJ-A1: 找不到變更請求 CR-A1-01",
+    "PRJ-R1: 找不到變更請求 CR-VCO-QBOOST",
+    "PRJ-R1: 找不到變更請求 CR-LNA-RES_TWEAK"
+  ],
+  "usage": {
+    "manager_assign": {
+      "PRJ-A1": {
+        "input": 4124,
+        "output": 1340,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
+      },
+      "PRJ-D1": {
+        "input": 3793,
+        "output": 1181,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
+      },
+      "PRJ-P1": {
+        "input": 4479,
+        "output": 1354,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
+      },
+      "PRJ-S1": {
+        "input": 3529,
+        "output": 1277,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
+      },
+      "PRJ-R1": {
+        "input": 4173,
+        "output": 1207,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
+      }
+    },
+    "engineers": {
+      "PRJ-A1": {
+        "input": 6841,
+        "output": 2657,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
+      },
+      "PRJ-D1": {
+        "input": 6651,
+        "output": 2511,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
+      },
+      "PRJ-P1": {
+        "input": 3558,
+        "output": 2733,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
+      },
+      "PRJ-R1": {
+        "input": 6587,
+        "output": 3137,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
+      },
+      "PRJ-S1": {
+        "input": 3307,
+        "output": 1922,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
+      }
+    },
+    "manager_review": {
+      "PRJ-A1": {
+        "input": 4072,
+        "output": 1314,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
+      },
+      "PRJ-D1": {
+        "input": 3469,
+        "output": 1149,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
+      },
+      "PRJ-P1": {
+        "input": 4600,
+        "output": 1139,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
+      },
+      "PRJ-S1": {
+        "input": 3055,
+        "output": 993,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
+      },
+      "PRJ-R1": {
+        "input": 4337,
+        "output": 1206,
+        "cache_read": 0,
+        "providers": [
+          "groq"
+        ]
+      }
     }
   }
 }

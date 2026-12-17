@@ -1,0 +1,3 @@
+name,value,unit,condition,provenance,run_id,log_path
+SNDR,61.48,dB,"SS -40C, VDD=0.81V, TT process",calc,run_20261216_ADC_SSneg40C_01,/proj/PRJ-A1/analog/postlayout/run_20261216_ADC_SSneg40C_01.log
+ENOB,9.92,bits,"SS -40C, VDD=0.81V, TT process",calc,run_20261216_ADC_SSneg40C_01,/proj/PRJ-A1/analog/postlayout/run_20261216_ADC_SSneg40C_01.log

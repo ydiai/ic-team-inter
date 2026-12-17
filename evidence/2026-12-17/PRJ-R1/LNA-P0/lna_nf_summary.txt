@@ -1,0 +1,1 @@
+NF=2.1038 dB (target <=2.0 dB)\nGain=21.714 dB (target >=22 dB)\nS11=-9.248 dB (target <=-10 dB)

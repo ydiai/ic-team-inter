@@ -1,0 +1,7 @@
+name,value,unit,condition,provenance,run_id,log_path
+Phase_Margin_SS,56,deg,SS/-40C/VIN=2.5V/VOUT=1.1V/8A,roleplay,run_20261217_postlayout_bode_ss,/proj/P1/pmic/postlayout/bode/run_20261217_postlayout_bode_ss.log
+Gain_Margin_SS,11,dB,SS/-40C/VIN=2.5V/VOUT=1.1V/8A,roleplay,run_20261217_postlayout_bode_ss,/proj/P1/pmic/postlayout/bode/run_20261217_postlayout_bode_ss.log
+fc_SS,0.85,fsw/6,SS/-40C/VIN=2.5V/VOUT=1.1V/8A,roleplay,run_20261217_postlayout_bode_ss,/proj/P1/pmic/postlayout/bode/run_20261217_postlayout_bode_ss.log
+Phase_Margin_FF,58,deg,FF/150C/VIN=5.5V/VOUT=0.5V/8A,roleplay,run_20261217_postlayout_bode_ff,/proj/P1/pmic/postlayout/bode/run_20261217_postlayout_bode_ff.log
+Gain_Margin_FF,12,dB,FF/150C/VIN=5.5V/VOUT=0.5V/8A,roleplay,run_20261217_postlayout_bode_ff,/proj/P1/pmic/postlayout/bode/run_20261217_postlayout_bode_ff.log
+fc_FF,0.92,fsw/6,FF/150C/VIN=5.5V/VOUT=0.5V/8A,roleplay,run_20261217_postlayout_bode_ff,/proj/P1/pmic/postlayout/bode/run_20261217_postlayout_bode_ff.log

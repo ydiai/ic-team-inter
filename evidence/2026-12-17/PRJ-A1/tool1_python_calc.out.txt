@@ -1,0 +1,6 @@
+{
+ "ok": true,
+ "stdout": "ENOB = 9.92 bits\nSNDR = 61.47839999999999 dB\n",
+ "stderr": ""
+}
+

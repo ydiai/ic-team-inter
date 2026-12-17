@@ -1,0 +1,3 @@
+name,value,unit,condition,provenance,run_id,log_path
+VCO_PN_1MHz,-119,dBc/Hz,"TT, 25C, Vdd=1.0V, post-layout",ngspice,run_20261217_vco_pn_sim,/proj/PRJ-R1/rf/vco/run_20261217_vco_pn_sim.log
+KVCO_variation,16.59,%,"TT, 25C",roleplay,run_20261217_kvco_var,/proj/PRJ-R1/rf/vco/kvco_var_report.txt

@@ -12,22 +12,24 @@
       "last_seen": "2026-12-15",
       "notes": [
         "2026-12-15 assign: Assign to layout team lead to coordinate with foundry PDK contact; target acquisition by 2026-12-28.",
-        "2026-12-16 escalate: PDK PTAT resistor model 延遲，已通知 Foundry FAE，加速提供。"
+        "2026-12-16 escalate: PDK PTAT resistor model 延遲，已通知 Foundry FAE，加速提供。",
+        "2026-12-17 escalate: Request updated PTAT resistor models from foundry PDK team; needed by 2026‑12‑30."
       ]
     },
     {
       "id": "I-A1-02",
       "title": "[mock] license 排隊",
-      "impact": "跑 corner 延後",
-      "needs_from": "CAD",
-      "workaround": "",
-      "needed_by": "明天",
+      "impact": "License queue may delay further post‑layout runs (Bandgap TC/PSRR, full corner sweep).",
+      "needs_from": "CAD team",
+      "workaround": "使用空閒節點的低優先權 license，或分段執行",
+      "needed_by": "2026-12-18",
       "status": "open",
       "opened": "2026-12-16",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "notes": [
         "2026-12-16 escalate: [mock]",
-        "2026-12-16 assign: License 排隊屬 blocker，指派 CAD admin 立即釋放 2 份 Spectre license。"
+        "2026-12-16 assign: License 排隊屬 blocker，指派 CAD admin 立即釋放 2 份 Spectre license。",
+        "2026-12-17 assign: Assign to CAD team to expedite license release; monitor queue time."
       ]
     }
   ],
@@ -35,16 +37,17 @@
     {
       "id": "I-D1-01",
       "title": "[mock] license 排隊",
-      "impact": "STA license queue may delay additional corner runs",
-      "needs_from": "CAD team",
-      "workaround": "Used local fallback license for this run",
+      "impact": "PrimeTime license unavailable, causing STA re‑run delays",
+      "needs_from": "CAD_Team",
+      "workaround": "Switched to temporary Tempus license (limited features)",
       "needed_by": "2026-12-17",
       "status": "escalated",
       "opened": "2026-12-16",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "notes": [
         "2026-12-16 escalate: [mock]",
-        "2026-12-16 keep: License queue still open; monitor until resolved."
+        "2026-12-16 keep: License queue still open; monitor until resolved.",
+        "2026-12-17 escalate: Notify CAD manager and procurement to prioritize PrimeTime license allocation."
       ]
     }
   ],
@@ -52,16 +55,17 @@
     {
       "id": "I-P1-01",
       "title": "[mock] license 排隊",
-      "impact": "跑 corner 延後",
-      "needs_from": "CAD",
-      "workaround": "",
-      "needed_by": "明天",
-      "status": "escalated",
+      "impact": "post‑layout signoff delayed due to CAD license queue",
+      "needs_from": "CAD team",
+      "workaround": "Used local node for limited runs; full batch pending",
+      "needed_by": "2026-12-18",
+      "status": "open",
       "opened": "2026-12-16",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "notes": [
         "2026-12-16 escalate: [mock]",
-        "2026-12-16 escalate: license 排隊 needed_by 明天 2026-12-17，仍未解且今日無回報證實阻擋 post-layout ngspice 驗證。請 CAD 主管明日 09:30 前優先 PMIC-BUCK2P license 並回覆排隊時間；未解直接 escalate 陳處長，評估對 T-20 signoff 衝擊。"
+        "2026-12-16 escalate: license 排隊 needed_by 明天 2026-12-17，仍未解且今日無回報證實阻擋 post-layout ngspice 驗證。請 CAD 主管明日 09:30 前優先 PMIC-BUCK2P license 並回覆排隊時間；未解直接 escalate 陳處長，評估對 T-20 signoff 衝擊。",
+        "2026-12-17 assign: Assign CAD team lead to prioritize temporary license acquisition for Spectre LSF."
       ]
     }
   ],
@@ -69,15 +73,16 @@
     {
       "id": "I-R1-01",
       "title": "[mock] license 排隊",
-      "impact": "License queue prevents additional EM extraction for upcoming layout updates.",
+      "impact": "EMX/Calibre license queue blocks further EM extraction for updated layout.",
       "needs_from": "CAD team",
-      "workaround": "Proceed with current EM data; limit further EM runs until license freed.",
-      "needed_by": "2026-12-17",
+      "workaround": "Proceed with behavioral sims and design tweaks; postpone full EM signoff.",
+      "needed_by": "2026-12-18",
       "status": "escalated",
       "opened": "2026-12-16",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "notes": [
-        "2026-12-16 escalate: [mock]"
+        "2026-12-16 escalate: [mock]",
+        "2026-12-17 escalate: License queue blocks EM extraction; impact on VCO signoff. Follow up with CAD lead today."
       ]
     }
   ],
@@ -85,16 +90,17 @@
     {
       "id": "I-S1-01",
       "title": "[mock] license 排隊",
-      "impact": "跑 corner 延後",
-      "needs_from": "CAD",
-      "workaround": "",
-      "needed_by": "明天",
+      "impact": "Prevents post‑layout MCMM STA signoff and MBIST GLS runs.",
+      "needs_from": "CAD team",
+      "workaround": "Attempt to borrow spare license from adjacent project; pending manager approval.",
+      "needed_by": "2026-12-18",
       "status": "escalated",
       "opened": "2026-12-16",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "notes": [
         "2026-12-16 escalate: [mock]",
-        "2026-12-16 escalate: License 排隊需要 CAD 資源，needed_by 2026-12-17。需要協調與 CAD 團隊確保明天可用。"
+        "2026-12-16 escalate: License 排隊需要 CAD 資源，needed_by 2026-12-17。需要協調與 CAD 團隊確保明天可用。",
+        "2026-12-17 escalate: Escalate to CAD lead John Lee and PMO for priority allocation."
       ]
     }
   ]

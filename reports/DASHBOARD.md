@@ -9,31 +9,31 @@
 | PRJ-R1 | rfic | Post-layout（EMX）共模擬 + 系統 EVM budget | 41.6% | 24.5 | +3.2 | 🟡 | Post-layout EM co-sim signoff（LNA/VCO/PLL） T-29 |
 
 ## 💰 API 預算
-- 每日上限 250,000 tokens｜今日已用 26,457｜昨日 114,744｜近 7 日平均 78,757
+- 每日上限 250,000 tokens｜今日已用 91,695｜昨日 114,744｜近 7 日平均 78,757
 
 ## 🐞 問題追蹤（open）
 | Issue | 專案 | 狀態 | 問題 | 需要 | Needed by | Opened |
 |---|---|---|---|---|---|---|
 | I-A1-01 | PRJ-A1 | escalated | Access to updated PTAT resistor models with temperature coefficients | foundry PDK team | 2026-12-30 | 2026-12-15 |
-| I-A1-02 | PRJ-A1 | open | [mock] license 排隊 | CAD | 明天 | 2026-12-16 |
-| I-D1-01 | PRJ-D1 | escalated | [mock] license 排隊 | CAD team | 2026-12-17 | 2026-12-16 |
-| I-P1-01 | PRJ-P1 | escalated | [mock] license 排隊 | CAD | 明天 | 2026-12-16 |
-| I-R1-01 | PRJ-R1 | escalated | [mock] license 排隊 | CAD team | 2026-12-17 | 2026-12-16 |
-| I-S1-01 | PRJ-S1 | escalated | [mock] license 排隊 | CAD | 明天 | 2026-12-16 |
+| I-A1-02 | PRJ-A1 | open | [mock] license 排隊 | CAD team | 2026-12-18 | 2026-12-16 |
+| I-D1-01 | PRJ-D1 | escalated | [mock] license 排隊 | CAD_Team | 2026-12-17 | 2026-12-16 |
+| I-P1-01 | PRJ-P1 | open | [mock] license 排隊 | CAD team | 2026-12-18 | 2026-12-16 |
+| I-R1-01 | PRJ-R1 | escalated | [mock] license 排隊 | CAD team | 2026-12-18 | 2026-12-16 |
+| I-S1-01 | PRJ-S1 | escalated | [mock] license 排隊 | CAD team | 2026-12-18 | 2026-12-16 |
 
 ## 🧾 近期決策紀錄
-- 2026-12-01 `budget` PRJ-R1：effort=high
-- 2026-12-01 `assignment` PRJ-R1：R-502(P0) 推進 VCO 相位雜訊、調頻範圍、KVCO 變異與 FoM 之優化；檢查 SS/125C corner 與 EMX 模擬結果；產生符合 spec 的 run ID 並更新 Confluence；R-501(P1) 推進 LNA post-layout (EMX) NF、Gain、S11 與 IIP3 之優化；特別檢查 SS/125C corner ESD+bond 損耗；產生符合 spec 的 run ID
+- 2026-12-17 `next_round` PRJ-S1：PRJ-S1-MCMM-STA-SIGNOFF P0：Complete MCMM STA post‑layout run for SS/-40C/LowVDD and capture WNS/TNS.
+- 2026-12-17 `next_round` PRJ-S1：PRJ-S1-ECO-WNS P1：If license obtained, start ECO to improve WNS by -11 ps.
+- 2026-12-17 `issue` PRJ-R1：I-R1-01 → escalate
+- 2026-12-17 `task_verdict` PRJ-R1：VCO-P0 rework
+- 2026-12-17 `task_verdict` PRJ-R1：LNA-P0 rework
+- 2026-12-17 `next_round` PRJ-R1：VCO-P0 P0：Achieve PN ≤ -121.38 dBc/Hz at 1 MHz offset, SS/-40C corner.
+- 2026-12-17 `next_round` PRJ-R1：LNA-P0 P0：NF ≤ 2.0 dB across SS/-40C, TT/125C with 95% confidence; gain ≥22 dB.
 - 2026-12-17 `budget` PRJ-A1：effort=high
-- 2026-12-17 `assignment` PRJ-A1：
 - 2026-12-17 `budget` PRJ-D1：effort=high
-- 2026-12-17 `assignment` PRJ-D1：
 - 2026-12-17 `budget` PRJ-P1：effort=high
-- 2026-12-17 `assignment` PRJ-P1：
 - 2026-12-17 `budget` PRJ-S1：effort=high
-- 2026-12-17 `assignment` PRJ-S1：
 - 2026-12-17 `budget` PRJ-R1：effort=high
-- 2026-12-17 `assignment` PRJ-R1：
 
 > 共同協作資料中心：`state/tasks.json`（任務/規格）、`evidence/`（模擬證據）、`state/issues.json`（問題追蹤）、`state/decisions.jsonl`（決策紀錄）、`state/budget.json`（API 預算）
 
@@ -48,8 +48,8 @@
 | A-106 Tapeout package：GDS/OASIS、PVT corner matrix 報告、tapeout checklist | todo | 0% | 2027-01-20 | 0/0/0 | -0.6 |
 
 **Open risks**
-- R-A1-02 [M/H] Bandgap TC >25 ppm at -40C（Kevin Chang）
-- R-A1-01 [M/M] 排程餘裕不足（Kevin Chang）
+- R-A1-02 [M/M] Bandgap TC >25 ppm at -40C（Kevin Chang）
+- R-A1-01 [M/M] License queue delay（Kevin Chang）
 
 ## PRJ-D1 VPU-CORE — 視訊編解碼子系統（H.265/AV1，hard macro hardening）
 | Task | 狀態 | 進度 | Due | Spec P/F/? | EDF slip |
@@ -75,7 +75,7 @@
 | P-305 Power stage layout：LDMOS Rdson/寄生、SW node ringing、EM、SOA、HV ESD | in_progress | 45% | 2027-01-19 | 3/2/0 | 7.0 |
 
 **Open risks**
-- R-A1-01 [H/M] Post-layout loop verification delay due to missing simulation data（Eric Chen）
+- R-A1-01 [M/H] Post‑layout loop verification delay due to missing simulation data（Eric Chen）
 - R-P1-01 [H/H] [mock] 排程餘裕不足（陳冠宇 (Eric Chen)）
 - R-P1-02 [H/M] EOD report missing / evidence not submitted 2026-12-16（Eric Chen）
 
@@ -91,8 +91,8 @@
 | S-407 Tapeout checklist / mask data prep（dummy fill、seal ring、GDS merge、TSMC-Online 提交） | in_progress | 15% | 2027-01-14 | 0/0/0 | 3.9 |
 
 **Open risks**
-- R-A1-01 [M/H] Missing daily report causing schedule uncertainty（Jason Lin）
-- R-S1-01 [M/H] [mock] 排程餘裕不足（黃柏翰 (Brian Huang)）
+- R-A1-01 [M/M] Missing daily report（Jason Lin）
+- R-S1-01 [M/H] Schedule margin insufficient（Brian Huang）
 
 ## PRJ-R1 NR-TRX-N77 — Sub-6GHz 5G NR 收發機（n77/n78: 3.3–4.2GHz）RX Front-end + Fractional-N PLL + TX
 | Task | 狀態 | 進度 | Due | Spec P/F/? | EDF slip |
@@ -105,5 +105,5 @@
 | R-506 ESD-RF co-design：LNA input ESD cap、HBM/CDM、PERC | in_progress | 20% | 2027-01-26 | 0/1/2 | 13.0 |
 
 **Open risks**
-- R-A1-01 [M/H] Missing daily report may delay post‑layout signoff（Jason Lin）
-- R-R1-01 [M/H] [mock] 排程餘裕不足（劉雅婷 (Tina Liu)）
+- R-A1-01 [M/M] Missing daily report may delay post‑layout signoff（Jason Lin）
+- R-R1-01 [M/H] Schedule margin insufficient（Tina Liu）

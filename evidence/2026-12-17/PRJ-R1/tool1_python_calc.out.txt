@@ -1,0 +1,6 @@
+{
+ "ok": true,
+ "stdout": "new_nf 2.2038\nmargin -0.2038000000000002\n",
+ "stderr": ""
+}
+

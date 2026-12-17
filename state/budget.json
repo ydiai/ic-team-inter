@@ -20,7 +20,13 @@
       "manager_assign": 151243
     },
     "2026-12-17": {
-      "manager_assign": 26457
+      "manager_assign": 26457,
+      "engineer:PRJ-A1": 9498,
+      "engineer:PRJ-D1": 9162,
+      "engineer:PRJ-P1": 6291,
+      "engineer:PRJ-R1": 9724,
+      "engineer:PRJ-S1": 5229,
+      "manager_review": 25334
     }
   }
 }

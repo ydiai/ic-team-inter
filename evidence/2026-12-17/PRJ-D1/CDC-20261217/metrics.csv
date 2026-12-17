@@ -1,0 +1,4 @@
+name,value,unit,condition,provenance,run_id,log_path
+CDC_unwaived_setup,15.59,count,pre_waiver,roleplay,run_20261217_cdc_counts,/proj/PRJ-D1/digital/logs/cdc_counts.log
+CDC_unwaived_hold,5.59,count,pre_waiver,roleplay,run_20261217_cdc_counts,/proj/PRJ-D1/digital/logs/cdc_counts.log
+CDC_waiver_without_owner,4.38,count,pre_signoff,roleplay,run_20261217_cdc_counts,/proj/PRJ-D1/digital/logs/cdc_counts.log

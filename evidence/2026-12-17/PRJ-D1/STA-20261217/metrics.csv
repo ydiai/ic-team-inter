@@ -1,0 +1,2 @@
+name,value,unit,condition,provenance,run_id,log_path
+TT_corner_TNS,-0.95,ns,post_opt_hold,roleplay,run_20261217_sta_tt_hold,/proj/PRJ-D1/digital/logs/sta_tt_hold.log
