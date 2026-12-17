@@ -1,0 +1,224 @@
+{
+  "date": "2026-12-17",
+  "manager_assignment": {
+    "morning_brief": "【PRJ-A1】Bandgap TC/PSRR 未達標，需立即跑 MC 與 post‑layout SS/-40C ADC 驗證。\n\n【PRJ-D1】VPU-CORE route stage tight on CDC waiver clearance and timing closure; risk of license queue delay.\n\n【PRJ-P1】Post-layout loop Bode & FMEA are critical; missing SS/-40C and FF/150C corners.\n\n【PRJ-S1】PRJ-S1 目前 MCMM STA 與 MBIST 仍未達標，license 排隊可能成為阻礙。\n\n【PRJ-R1】Focus on closing VCO PN and LNA NF margins before end of week.",
+    "projects": [
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "關鍵 P0 任務需在 2027-01-08 前完成 post‑layout sign‑off，且 license 排隊可能成 blocker。"
+        },
+        "manager_actions": [
+          "監控 LSF queue, 如超過 4h 立即開 ticket 給 CAD",
+          "確認 I‑A1‑01 已取得更新 PTAT 模型，若未完成，立即 escalation"
+        ],
+        "meetings": [
+          {
+            "agenda": "Review ADC SS/-40C run results, discuss any anomalies.",
+            "attendees": [
+              "Kevin Chang",
+              "Layout Lead",
+              "PD Lead"
+            ],
+            "time": "15:00",
+            "title": "Post‑layout ADC Sync"
+          },
+          {
+            "agenda": "Validate Monte Carlo setup, confirm model availability.",
+            "attendees": [
+              "Kevin Chang",
+              "CAD License Owner"
+            ],
+            "time": "10:30",
+            "title": "Comparator MC Review"
+          }
+        ],
+        "project_id": "PRJ-A1",
+        "rag": "Y",
+        "rag_reason": "Bandgap TC/PSRR 失敗，ADC SNDR 仍低於目標，仍有餘裕但需加速關鍵驗證。",
+        "yesterday_feedback": "A-102 進度 70% 仍缺 SS/-40C offset MC (run ID missing); A-103 TC/PSRR/Settle 未達 spec，缺 -40C 與 MC；A-101 SNDR/ENOB 仍未達標，缺 SS/-40C post‑layout run ID。"
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "P0 CDC clearance critical path; license queue risk requires immediate attention."
+        },
+        "manager_actions": [
+          "Escalate license queue to CAD lead",
+          "Monitor CDC counts hourly via dashboard"
+        ],
+        "meetings": [
+          {
+            "agenda": "Review remaining CDC/RDC items, assign owners, confirm license availability",
+            "attendees": [
+              "Ting Wu",
+              "CAD Lead",
+              "Verification Lead"
+            ],
+            "time": "10:00-10:30",
+            "title": "CDC Waiver Sync"
+          },
+          {
+            "agenda": "Discuss hole‑bin classification and plan exclusions",
+            "attendees": [
+              "Ting Wu",
+              "Verification Lead"
+            ],
+            "time": "15:00-15:30",
+            "title": "UVM Coverage Review"
+          }
+        ],
+        "new_tasks": [],
+        "project_id": "PRJ-D1",
+        "rag": "G",
+        "rag_reason": "Overall schedule margin +20.1 days, but CDC waiver pending.",
+        "yesterday_feedback": "D-202 CDC/RDC sign‑off still at 15.59/5.59 unwaived, waiver_without_owner 4.38; D-201 coverage 96.95% and regression 98.82%; license queue blocker noted."
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "Post‑layout loop & FMEA are on critical path to tape‑out"
+        },
+        "manager_actions": [
+          "監控 CAD license queue於 09:30‑10:00，若超過 20 min，立即開 ticket 給 CAD admin",
+          "09:45 召開 15 min跨部門 sync (Eric + Layout + CAD) 確認 netlist與 license 狀態"
+        ],
+        "meetings": [
+          {
+            "agenda": "確認 Bode simulation input, license排隊, 交付時間",
+            "attendees": [
+              "Eric Chen",
+              "Layout Lead",
+              "CAD Admin"
+            ],
+            "time": "09:45-10:00",
+            "title": "Post‑layout Loop Sync"
+          }
+        ],
+        "new_tasks": [],
+        "project_id": "PRJ-P1",
+        "rag": "Y",
+        "rag_reason": "余裕 +2.7 人天，仍需追蹤 license 排隊與缺失角落",
+        "yesterday_feedback": "缺 SS/-40C & FF/150C post‑layout Bode, Reg_access <98%, Phase_margin <55°, Efficiencies below spec, Iq PFM high, transient undershoot 41 mV."
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "Critical path: MCMM STA signoff (P0) and MBIST coverage (P2) within 12 days."
+        },
+        "manager_actions": [
+          "Escalate license queue I-S1-01 to CAD lead if not cleared by 12:00.",
+          "Ensure Brian submits missing 2026-12-16 daily report before EOD."
+        ],
+        "meetings": [
+          {
+            "agenda": "Review MCMM STA run results, decide on ECO actions.",
+            "attendees": [
+              "Jason Lin",
+              "Brian Huang",
+              "CAD License Owner"
+            ],
+            "time": "10:30",
+            "title": "STA Sync"
+          },
+          {
+            "agenda": "Discuss remaining memory coverage gaps and BIRA repair updates.",
+            "attendees": [
+              "Jason Lin",
+              "Brian Huang"
+            ],
+            "time": "15:00",
+            "title": "MBIST Review"
+          }
+        ],
+        "project_id": "PRJ-S1",
+        "rag": "R",
+        "rag_reason": "餘裕 -2.4 人天，S-403 MCMM STA 仍有 -11ps WNS，MBIST coverage 99.6% < 100%。",
+        "yesterday_feedback": "S-402 MBIST coverage 99.6% (FAIL) / GLS 92% (FAIL); S-401 ATPG coverage 96.9958% (FAIL), pattern count 19034.8 (FAIL), compression 58.79x (FAIL); S-403 STA WNS -11.191ps setup, -6.267ps hold, 4.1151 DRV violations (FAIL). License queue I-S1-01 未解決，缺 daily report。"
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "P0 VCO PN and LNA NF are critical path for EM signoff"
+        },
+        "manager_actions": [
+          "Escalate license queue I-R1-01 to CAD lead",
+          "Monitor Monte Carlo job completion"
+        ],
+        "meetings": [
+          {
+            "agenda": "Review VCO PN and LNA NF progress, discuss license blocker",
+            "attendees": [
+              "Tina Liu",
+              "CAD lead",
+              "PD lead",
+              "FAE"
+            ],
+            "time": "15:00",
+            "title": "Cross‑dept sync"
+          }
+        ],
+        "new_tasks": [],
+        "project_id": "PRJ-R1",
+        "rag": "Y",
+        "rag_reason": "Remaining margin but risk of spec miss on VCO and LNA",
+        "yesterday_feedback": "R-502 VCO PN -117.85 dBc/Hz (target -121.38), tuning range 25.45% (target 26%), KVCO var 16.59% (target <=15%). R-501 LNA NF 2.1038 dB (target <=2.0), Gain 21.714 dB (target >=22), S11 -9.248 dB (target <=-10). License queue blocker I-R1-01 still open."
+      }
+    ],
+    "cross_project_notes": []
+  },
+  "assignment_notes": [
+    "PRJ-A1: 丟棄不存在的 task ['T-A1-01', 'T-A1-02']",
+    "PRJ-D1: 丟棄不存在的 task ['D-202-1', 'D-201-1']",
+    "PRJ-P1: 丟棄不存在的 task ['P-306-POSTLAYOUT-BODE', 'P-301-PEAK-CURRENT-COMP']",
+    "PRJ-S1: 丟棄不存在的 task ['S-403-01', 'S-402-01']",
+    "PRJ-R1: 丟棄不存在的 task ['A-001', 'A-002']"
+  ],
+  "usage_manager_assign": {
+    "PRJ-A1": {
+      "input": 4124,
+      "output": 1340,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-D1": {
+      "input": 3793,
+      "output": 1181,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-P1": {
+      "input": 4479,
+      "output": 1354,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-S1": {
+      "input": 3529,
+      "output": 1277,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-R1": {
+      "input": 4173,
+      "output": 1207,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    }
+  }
+}

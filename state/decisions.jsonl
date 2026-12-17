@@ -98,3 +98,13 @@
 {"date": "2026-12-01", "kind": "assignment", "project_id": "PRJ-S1", "summary": "S-403(P0) MCMM STA signoff 關鍵違規收斂"}
 {"date": "2026-12-01", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=high", "detail": "VCO 與 LNA 均為 P0/P1 critical path，餘裕不足，需全力投入解決 FAIL spec"}
 {"date": "2026-12-01", "kind": "assignment", "project_id": "PRJ-R1", "summary": "R-502(P0) 推進 VCO 相位雜訊、調頻範圍、KVCO 變異與 FoM 之優化；檢查 SS/125C corner 與 EMX 模擬結果；產生符合 spec 的 run ID 並更新 Confluence；R-501(P1) 推進 LNA post-layout (EMX) NF、Gain、S11 與 IIP3 之優化；特別檢查 SS/125C corner ESD+bond 損耗；產生符合 spec 的 run ID"}
+{"date": "2026-12-17", "kind": "budget", "project_id": "PRJ-A1", "summary": "effort=high", "detail": "關鍵 P0 任務需在 2027-01-08 前完成 post‑layout sign‑off，且 license 排隊可能成 blocker。"}
+{"date": "2026-12-17", "kind": "assignment", "project_id": "PRJ-A1", "summary": ""}
+{"date": "2026-12-17", "kind": "budget", "project_id": "PRJ-D1", "summary": "effort=high", "detail": "P0 CDC clearance critical path; license queue risk requires immediate attention."}
+{"date": "2026-12-17", "kind": "assignment", "project_id": "PRJ-D1", "summary": ""}
+{"date": "2026-12-17", "kind": "budget", "project_id": "PRJ-P1", "summary": "effort=high", "detail": "Post‑layout loop & FMEA are on critical path to tape‑out"}
+{"date": "2026-12-17", "kind": "assignment", "project_id": "PRJ-P1", "summary": ""}
+{"date": "2026-12-17", "kind": "budget", "project_id": "PRJ-S1", "summary": "effort=high", "detail": "Critical path: MCMM STA signoff (P0) and MBIST coverage (P2) within 12 days."}
+{"date": "2026-12-17", "kind": "assignment", "project_id": "PRJ-S1", "summary": ""}
+{"date": "2026-12-17", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=high", "detail": "P0 VCO PN and LNA NF are critical path for EM signoff"}
+{"date": "2026-12-17", "kind": "assignment", "project_id": "PRJ-R1", "summary": ""}
