@@ -140,3 +140,13 @@
 {"date": "2026-12-17", "kind": "budget", "project_id": "PRJ-P1", "summary": "effort=high", "detail": "Post‑layout loop & FMEA are on critical path to tape‑out"}
 {"date": "2026-12-17", "kind": "budget", "project_id": "PRJ-S1", "summary": "effort=high", "detail": "Critical path: MCMM STA signoff (P0) and MBIST coverage (P2) within 12 days."}
 {"date": "2026-12-17", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=high", "detail": "P0 VCO PN and LNA NF are critical path for EM signoff"}
+{"date": "2026-12-18", "kind": "budget", "project_id": "PRJ-A1", "summary": "effort=high", "detail": "Critical path: post‑layout SNDR sweep and Bandgap corner MC runs must finish before layout freeze (2027‑01‑15)."}
+{"date": "2026-12-18", "kind": "assignment", "project_id": "PRJ-A1", "summary": ""}
+{"date": "2026-12-18", "kind": "budget", "project_id": "PRJ-D1", "summary": "effort=high", "detail": "P0 CDC clearance and P0 timing hold are critical path for RTL freeze."}
+{"date": "2026-12-18", "kind": "assignment", "project_id": "PRJ-D1", "summary": ""}
+{"date": "2026-12-18", "kind": "budget", "project_id": "PRJ-P1", "summary": "effort=high", "detail": "Critical path: post‑layout loop signoff & OCP FMEA require immediate evidence."}
+{"date": "2026-12-18", "kind": "assignment", "project_id": "PRJ-P1", "summary": ""}
+{"date": "2026-12-18", "kind": "budget", "project_id": "PRJ-S1", "summary": "effort=high", "detail": "Critical path: MCMM STA signoff and ECO for WNS; license queue must be resolved."}
+{"date": "2026-12-18", "kind": "assignment", "project_id": "PRJ-S1", "summary": ""}
+{"date": "2026-12-18", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=high", "detail": "P0 VCO PN and LNA NF are schedule critical blockers."}
+{"date": "2026-12-18", "kind": "assignment", "project_id": "PRJ-R1", "summary": ""}

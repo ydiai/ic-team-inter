@@ -1,0 +1,226 @@
+{
+  "date": "2026-12-18",
+  "manager_assignment": {
+    "morning_brief": "【PRJ-A1】Post‑layout sign‑off deadline approaching; main concern is missing SS/‑40C SNDR and Bandgap TC/PSRR corners.\n\n【PRJ-D1】Focus on CDC waiver clearance and timing hold optimization to meet RTL freeze.\n\n【PRJ-P1】Post‑layout loop & FMEA data gaps risk tape‑out schedule.\n\n【PRJ-S1】Focus on MCMM STA post‑layout run for SS/-40C/LowVDD and start ECO to fix WNS after license secured.\n\n【PRJ-R1】Focus on VCO PN at SS/-40C and LNA NF Monte Carlo across SS/-40C & TT/125C to clear blockers.",
+    "projects": [
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "Critical path: post‑layout SNDR sweep and Bandgap corner MC runs must finish before layout freeze (2027‑01‑15)."
+        },
+        "manager_actions": [
+          "Escalate license queue to CAD manager for immediate extra license allocation.",
+          "Confirm PTAT resistor model availability; if not, open fast‑track request with foundry PDK team."
+        ],
+        "meetings": [
+          {
+            "agenda": "Review SNDR sweep plan, Bandgap MC status, license queue mitigation.",
+            "attendees": [
+              "Kevin Chang",
+              "Layout Lead",
+              "CAD License Owner",
+              "PDK Contact"
+            ],
+            "time": "10:30",
+            "title": "Cross‑dept sync – Post‑layout sign‑off"
+          }
+        ],
+        "new_tasks": [],
+        "project_id": "PRJ-A1",
+        "rag": "Y",
+        "rag_reason": "Remaining effort within margin but two critical corners still failing.",
+        "yesterday_feedback": "A-102 Monte‑Carlo comparator offset completed (license blocker cleared); A-103 Bandgap TC/PSRR still FAIL; A-101 SNDR/ENOB below target; license queue still pending for full corner runs."
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "P0 CDC clearance and P0 timing hold are critical path for RTL freeze."
+        },
+        "manager_actions": [
+          "Escalate license queue to CAD_Team lead; request priority slot for 2 days.",
+          "Notify CDC owners via Teams channel #cdc‑owners."
+        ],
+        "meetings": [
+          {
+            "agenda": "Review pending CDC violations, assign owners, collect signatures.",
+            "attendees": [
+              "Ting Wu",
+              "CDC Owner Team",
+              "PM"
+            ],
+            "time": "10:30",
+            "title": "CDC Waiver Sync"
+          },
+          {
+            "agenda": "Validate buffer insertion impact, confirm timing closure.",
+            "attendees": [
+              "Ting Wu",
+              "Physical Design Lead",
+              "CAD_Team"
+            ],
+            "time": "15:00",
+            "title": "STA Hold Review"
+          }
+        ],
+        "new_tasks": [],
+        "project_id": "PRJ-D1",
+        "rag": "G",
+        "rag_reason": "Schedule margin sufficient, but license queue is blocker.",
+        "yesterday_feedback": "D-202 CDC/RDC sign‑off lagging; license queue blocker; need two BUFX2 buffers on reset path; obtain CDC owner sign‑offs."
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "Critical path: post‑layout loop signoff & OCP FMEA require immediate evidence."
+        },
+        "manager_actions": [
+          "Escalate license request if not granted by EOD.",
+          "Verify run IDs and log paths in Confluence."
+        ],
+        "meetings": [
+          {
+            "agenda": "Discuss temporary license purchase and priority queue with CAD team.",
+            "attendees": [
+              "Eric Chen",
+              "CAD Lead",
+              "Jason Lin"
+            ],
+            "time": "10:30",
+            "title": "License queue mitigation sync"
+          }
+        ],
+        "project_id": "PRJ-P1",
+        "rag": "Y",
+        "rag_reason": "License queue and missing evidence causing slight slip risk.",
+        "yesterday_feedback": "Missing run IDs/logs for Bode and OCP simulations; reg coverage and PM margin below spec."
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "Critical path: MCMM STA signoff and ECO for WNS; license queue must be resolved."
+        },
+        "manager_actions": [
+          "Escalate license request to CAD manager; monitor ECO progress."
+        ],
+        "meetings": [
+          {
+            "agenda": "Secure I‑S1‑01 slots or temporary borrowing.",
+            "attendees": [
+              "Brian Huang",
+              "CAD Team Lead",
+              "Jason Lin"
+            ],
+            "time": "09:30",
+            "title": "License Queue Escalation"
+          },
+          {
+            "agenda": "Review run results and plan next steps.",
+            "attendees": [
+              "Brian Huang",
+              "Physical Design Lead",
+              "Jason Lin"
+            ],
+            "time": "15:00",
+            "title": "MCMM STA Review"
+          }
+        ],
+        "project_id": "PRJ-S1",
+        "rag": "R",
+        "rag_reason": "Schedule margin -3.3 person‑days, license queue blocker, MCMM STA failures.",
+        "yesterday_feedback": "S-403 MCMM STA missing SS/-40C/LowVDD run ID & Monte Carlo data; S-402 MBIST coverage below 100%; license queue I‑S1‑01 blocker."
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "P0 VCO PN and LNA NF are schedule critical blockers."
+        },
+        "manager_actions": [
+          "Escalate license queue issue I‑R1‑01 to CAD lead today.",
+          "Monitor VCO extraction progress hourly; if not started by 13:00, re‑assign additional layout resource."
+        ],
+        "meetings": [
+          {
+            "agenda": "Review EM extraction status, discuss license queue, confirm run ID naming.",
+            "attendees": [
+              "Jason Lin",
+              "Tina Liu",
+              "CAD Lead"
+            ],
+            "time": "13:30",
+            "title": "VCO PN Sync"
+          },
+          {
+            "agenda": "Validate Monte‑Carlo setup, confirm corner definitions, assign post‑run analysis.",
+            "attendees": [
+              "Jason Lin",
+              "Tina Liu",
+              "PD Lead"
+            ],
+            "time": "15:00",
+            "title": "LNA Monte‑Carlo Review"
+          }
+        ],
+        "new_tasks": [],
+        "project_id": "PRJ-R1",
+        "rag": "Y",
+        "rag_reason": "Remaining margin +2.6 person‑days, but critical P0 blockers remain.",
+        "yesterday_feedback": "VCO PN still ~4 dB above target; license queue blocker for EM extraction. LNA NF marginal, need MC run. Provide run IDs and logs for post‑layout extraction and Monte‑Carlo NF sims."
+      }
+    ],
+    "cross_project_notes": []
+  },
+  "assignment_notes": [
+    "PRJ-A1: 丟棄不存在的 task ['T-A1-01', 'T-A1-03']",
+    "PRJ-D1: 丟棄不存在的 task ['D-202-1', 'D-202-2']",
+    "PRJ-P1: 丟棄不存在的 task ['A-001', 'A-002']",
+    "PRJ-S1: 丟棄不存在的 task ['PRJ-S1-MCMM-STA-P0', 'PRJ-S1-ECO-WNS-P1']",
+    "PRJ-R1: 丟棄不存在的 task ['T-20261218-VCO-PN', 'T-20261218-LNA-MC']"
+  ],
+  "usage_manager_assign": {
+    "PRJ-A1": {
+      "input": 4180,
+      "output": 1365,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-D1": {
+      "input": 3900,
+      "output": 1218,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-P1": {
+      "input": 4326,
+      "output": 1052,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-S1": {
+      "input": 3663,
+      "output": 1154,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-R1": {
+      "input": 4392,
+      "output": 1301,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    }
+  }
+}
