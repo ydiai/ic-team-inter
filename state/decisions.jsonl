@@ -150,3 +150,13 @@
 {"date": "2026-12-18", "kind": "assignment", "project_id": "PRJ-S1", "summary": ""}
 {"date": "2026-12-18", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=high", "detail": "P0 VCO PN and LNA NF are schedule critical blockers."}
 {"date": "2026-12-18", "kind": "assignment", "project_id": "PRJ-R1", "summary": ""}
+{"date": "2026-12-21", "kind": "budget", "project_id": "PRJ-A1", "summary": "effort=high", "detail": "Both tasks are on the critical path to post‑layout sign‑off (T‑12)."}
+{"date": "2026-12-21", "kind": "assignment", "project_id": "PRJ-A1", "summary": ""}
+{"date": "2026-12-21", "kind": "budget", "project_id": "PRJ-D1", "summary": "effort=high", "detail": "P0 CDC waiver cleanup critical for RTL freeze; P1 coverage needed for verification gate."}
+{"date": "2026-12-21", "kind": "assignment", "project_id": "PRJ-D1", "summary": ""}
+{"date": "2026-12-21", "kind": "budget", "project_id": "PRJ-P1", "summary": "effort=high", "detail": "Both P0 tasks on critical path; license queue risk; need extra FTE for LSF jobs."}
+{"date": "2026-12-21", "kind": "assignment", "project_id": "PRJ-P1", "summary": "P-306(P0) Raise SPMI register access & coverage to spec and eliminate DVS step timing violations.；P-301(P0) Improve phase margin to >=55° at worst SS/-40C corner and verify across PVT."}
+{"date": "2026-12-21", "kind": "budget", "project_id": "PRJ-S1", "summary": "effort=high", "detail": "Critical path (MCMM STA P0) and DFT P1 require extra license slots and CAD resources."}
+{"date": "2026-12-21", "kind": "assignment", "project_id": "PRJ-S1", "summary": ""}
+{"date": "2026-12-21", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=high", "detail": "P0 VCO PN improvement is on critical path for PLL jitter budget."}
+{"date": "2026-12-21", "kind": "assignment", "project_id": "PRJ-R1", "summary": ""}

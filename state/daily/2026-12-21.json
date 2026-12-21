@@ -1,0 +1,256 @@
+{
+  "date": "2026-12-21",
+  "manager_assignment": {
+    "morning_brief": "【PRJ-A1】Post‑layout sign‑off deadline tight; risk of missing TT/SS/-40C specs for Bandgap and C‑DAC.\n\n【PRJ-D1】VPU-CORE route timing closure risk high due to CDC waiver backlog.\n\n【PRJ-P1】Post-layout loop & transient signoff is critical; ensure SS/-40C corner meets PM/GM specs.\n\n【PRJ-S1】MCMM STA signoff margin negative; DFT coverage & pattern count failing; need immediate remediation.\n\n【PRJ-R1】Post‑layout signoff deadline approaching; VCO PN and LNA NF margins tight.",
+    "projects": [
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "Both tasks are on the critical path to post‑layout sign‑off (T‑12)."
+        },
+        "manager_actions": [
+          "Escalate I‑A1‑01 to Foundry PDK lead; monitor license queue every 2 h."
+        ],
+        "meetings": [
+          {
+            "agenda": "Discuss license queue status and PTAT model availability.",
+            "attendees": [
+              "Kevin Chang",
+              "CAD Manager",
+              "Foundry FAE"
+            ],
+            "time": "13:30",
+            "title": "Cross‑dept Sync"
+          }
+        ],
+        "project_id": "PRJ-A1",
+        "rag": "Y",
+        "rag_reason": "Small positive float (0.5 person‑day) but two critical P0/P1 tasks pending.",
+        "yesterday_feedback": "A-103 still FAIL on TC, PSRR, and settle; MC runs only 60 samples, missing SS/-40C corners. A-101 SNDR/ENOB below target, only TT data available, no SS/-40C runs. License queue >4 h still open."
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "P0 CDC waiver cleanup critical for RTL freeze; P1 coverage needed for verification gate."
+        },
+        "manager_actions": [
+          "Monitor license queue; if >2 days wait, request priority slot from CAD_Team."
+        ],
+        "meetings": [
+          {
+            "agenda": "Review remaining CDC/RDC items, assign owners, confirm sign-offs.",
+            "attendees": [
+              "Ting Wu",
+              "CDC Owner Team",
+              "CAD_Team Lead"
+            ],
+            "time": "15:00",
+            "title": "CDC Waiver Review"
+          },
+          {
+            "agenda": "Discuss uncovered bins and regression pass trends.",
+            "attendees": [
+              "Ting Wu",
+              "Test_Team Lead"
+            ],
+            "time": "11:00",
+            "title": "UVM Coverage Sync"
+          }
+        ],
+        "new_tasks": [],
+        "project_id": "PRJ-D1",
+        "rag": "G",
+        "rag_reason": "Overall schedule margin positive (+18.6 man-days).",
+        "yesterday_feedback": "D-202 CDC/RDC sign-off still at 15.5891 CDC and 5.5889 RDC unwaived; waiver without owner sign-off 4.3772. D-201 coverage at 96.9473% and regression pass 98.8228% with 2.346 open bugs. Need interim targets met today."
+      },
+      {
+        "assignments": [
+          {
+            "acceptance_criteria": [
+              "Reg_access_pass >= 98.0% @ SS/-40C/VIN=2.5V/VOUT=1.1V/8A",
+              "Reg_coverage >= 95.0% @ same corner",
+              "DVS_step_timing_violations == 0 @ 6.25mV/step, 10mV/us slew"
+            ],
+            "deliverables": [
+              "run_20261221_spmi_reg_pass.log @ /proj/PRJ-P1/PMIC/spmi/run_20261221_spmi_reg_pass.log",
+              "run_20261221_spmi_cov.log @ /proj/PRJ-P1/PMIC/spmi/run_20261221_spmi_cov.log",
+              "run_20261221_dvs_timing.log @ /proj/PRJ-P1/PMIC/dvs/run_20261221_dvs_timing.log"
+            ],
+            "eod_checkpoint": "All three logs uploaded to Confluence with pass criteria met; Jira ticket P-306 updated with run IDs.",
+            "priority": "P0",
+            "risk_if_slip": "Post‑layout loop signoff delayed → tape‑out slip (R-A1-01 escalates).",
+            "support": [
+              "CAD license coordinator",
+              "FAE for OTP trim readback"
+            ],
+            "task_id": "P-306",
+            "technical_guidance": [
+              "Run UVM regression with full register map on LSF (bsub -q cad -R \"rusage[mem=16GB]\" run_spmi_reg_test.sh).",
+              "Add missing corner vectors: SS/-40C, FF/150C for OTP trim readback.",
+              "If license queue > 20 jobs, request temporary high‑priority license from CAD team."
+            ],
+            "today_goal": "Raise SPMI register access & coverage to spec and eliminate DVS step timing violations."
+          },
+          {
+            "acceptance_criteria": [
+              "Phase_margin_worst >= 55° @ SS/-40C/VIN=2.5V/VOUT=1.1V/8A, fsw=2.4MHz",
+              "Bode plot data for SS, FF, and 25°C corners uploaded"
+            ],
+            "deliverables": [
+              "run_20261221_p301_phase_SS.log @ /proj/PRJ-P1/PMIC/loop/run_20261221_p301_phase_SS.log",
+              "run_20261221_p301_mc_stats.csv @ /proj/PRJ-P1/PMIC/loop/run_20261221_p301_mc_stats.csv"
+            ],
+            "eod_checkpoint": "Phase margin >=55° confirmed; Monte‑Carlo stats uploaded; Jira P-301 marked PASS.",
+            "priority": "P0",
+            "risk_if_slip": "Loop stability risk → fail post‑layout signoff (R-A1-01).",
+            "support": [
+              "Analog layout team for parasitic extraction",
+              "DFT engineer for Monte‑Carlo script"
+            ],
+            "task_id": "P-301",
+            "technical_guidance": [
+              "Update compensation network values (Rz, Cz) per latest Monte‑Carlo sweep.",
+              "Run ngspice corner sweep: bsub -q sim -R \"rusage[mem=8GB]\" run_p301_phase.sh -corner SS_-40C -fsw 2.4e6.",
+              "Perform 200 Monte‑Carlo runs; collect σ of PM and GM."
+            ],
+            "today_goal": "Improve phase margin to >=55° at worst SS/-40C corner and verify across PVT."
+          }
+        ],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "Both P0 tasks on critical path; license queue risk; need extra FTE for LSF jobs."
+        },
+        "manager_actions": [
+          "Escalate CAD license priority to high; monitor LSF queue hourly."
+        ],
+        "meetings": [
+          {
+            "agenda": "License queue status, post‑layout loop progress, risk R‑A1‑01 update",
+            "attendees": [
+              "Eric Chen",
+              "Layout Lead",
+              "CAD License Owner",
+              "FAE"
+            ],
+            "time": "09:45",
+            "title": "Cross‑dept sync"
+          }
+        ],
+        "new_tasks": [],
+        "project_id": "PRJ-P1",
+        "rag": "Y",
+        "rag_reason": "Overall schedule margin +1.3 days but P0 tasks slipping.",
+        "yesterday_feedback": "P-306 reg_access 97.77% (target >=98%), reg_coverage 92.29% (target >=95%), DVS_step_timing violations 0.8477 (target 0). P-301 phase margin 49° (target >=55°) at SS/-40C/VIN=2.5V/VOUT=1.1V/8A. Evidence logs missing for runs on 2026-12-16."
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "Critical path (MCMM STA P0) and DFT P1 require extra license slots and CAD resources."
+        },
+        "manager_actions": [
+          "要求 Brian Huang 在 09:30 前提交 license queue screenshot (path: /proj/PRJ-S1/logs/license_queue_20261221.png).",
+          "安排 10:00 內部 sync (title: MCMM STA & DFT urgent) with PD, Layout, and Foundry FAE."
+        ],
+        "meetings": [
+          {
+            "agenda": "review WNS/DRV status, DFT coverage gaps, license queue mitigation.",
+            "attendees": [
+              "Jason Lin",
+              "Brian Huang",
+              "PD Lead",
+              "Layout Lead",
+              "Foundry FAE"
+            ],
+            "time": "10:00-10:30",
+            "title": "MCMM STA & DFT urgent sync"
+          }
+        ],
+        "new_tasks": [],
+        "project_id": "PRJ-S1",
+        "rag": "R",
+        "rag_reason": "Schedule margin -4.1 person-days, critical path blockers (license queue, MCMM STA WNS).",
+        "yesterday_feedback": "S-403 MCMM STA WNS -11.191ps / -6.267ps hold, DRV 4.1151 violations; S-401 DFT TDF coverage 96.996% (<97.5%), pattern count 19034 (>18000), compression 58.79x (<60); S-402 MBIST coverage 99.6% (<100%) and GLS 92% (<100%). No run IDs or logs provided for these failures."
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "P0 VCO PN improvement is on critical path for PLL jitter budget."
+        },
+        "manager_actions": [
+          "Escalate license queue to CAD lead today.",
+          "Schedule 30‑min sync with PLL team at 15:00 to align jitter budget."
+        ],
+        "meetings": [
+          {
+            "agenda": "Review VCO PN results, discuss PLL jitter impact.",
+            "attendees": [
+              "Tina Liu",
+              "PLL Lead",
+              "Foundry FAE"
+            ],
+            "time": "15:00",
+            "title": "Cross‑team sync – PLL & VCO"
+          }
+        ],
+        "new_tasks": [],
+        "project_id": "PRJ-R1",
+        "rag": "Y",
+        "rag_reason": "Schedule margin +1.9 person‑days but VCO and LNA specs still failing.",
+        "yesterday_feedback": "R-502 VCO PN @‑117.85 dBc/Hz (target ≤‑121.38), Tuning_range 25.45 % (target ≥26 %), KVCO_variation 16.59 % (target ≤15 %). R-501 LNA NF 2.1038 dB (target ≤2.0 dB), Gain 21.71 dB (target ≥22 dB), S11 ‑9.25 dB (target ≤‑10 dB). Missing SS/‑40 °C corner data for both blocks. License queue still pending for SpectreRF runs."
+      }
+    ],
+    "cross_project_notes": []
+  },
+  "assignment_notes": [
+    "PRJ-A1: 丟棄不存在的 task ['A-103-01', 'A-101-01']",
+    "PRJ-D1: 丟棄不存在的 task ['D-202-T1', 'D-201-T1']",
+    "PRJ-S1: 丟棄不存在的 task ['A-001', 'A-002']",
+    "PRJ-R1: 丟棄不存在的 task ['A-001', 'A-002']"
+  ],
+  "usage_manager_assign": {
+    "PRJ-A1": {
+      "input": 3756,
+      "output": 1292,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-D1": {
+      "input": 3510,
+      "output": 1205,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-P1": {
+      "input": 3880,
+      "output": 1201,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-S1": {
+      "input": 3242,
+      "output": 1445,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-R1": {
+      "input": 3986,
+      "output": 1363,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    }
+  }
+}
