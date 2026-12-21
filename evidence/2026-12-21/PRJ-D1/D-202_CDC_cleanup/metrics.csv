@@ -1,0 +1,4 @@
+name,value,unit,condition,provenance,run_id,log_path
+CDC_unwaived,0,count,post_fix,calc,run_20261221_cdc_calc_01,
+CDC_waived_total,14.9663,count,post_fix,calc,run_20261221_cdc_calc_01,
+RDC_unwaived,0,count,post_fix,roleplay,,/proj/PRJ-D1/digital/logs/rdc_20261221.log

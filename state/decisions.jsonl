@@ -160,3 +160,34 @@
 {"date": "2026-12-21", "kind": "assignment", "project_id": "PRJ-S1", "summary": ""}
 {"date": "2026-12-21", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=high", "detail": "P0 VCO PN improvement is on critical path for PLL jitter budget."}
 {"date": "2026-12-21", "kind": "assignment", "project_id": "PRJ-R1", "summary": ""}
+{"date": "2026-12-21", "kind": "issue", "project_id": "PRJ-A1", "summary": "I-A1-01 → assign", "detail": "指派給 Kevin，並抄送 Foundry FAE"}
+{"date": "2026-12-21", "kind": "issue", "project_id": "PRJ-A1", "summary": "I-A1-02 → escalate", "detail": "License queue 需 CAD manager 立即介入"}
+{"date": "2026-12-21", "kind": "task_verdict", "project_id": "PRJ-A1", "summary": "T-A1-01 rework", "detail": "缺少關鍵 corner 與 Monte Carlo 數據，需補回報"}
+{"date": "2026-12-21", "kind": "task_verdict", "project_id": "PRJ-A1", "summary": "T-A1-02 rework", "detail": "Monte Carlo runs 不足"}
+{"date": "2026-12-21", "kind": "next_round", "project_id": "PRJ-A1", "summary": "T-A1-01 P0：提交完整 post-layout SS/-40C 與 MC 報告，並更新 Confluence 頁面"}
+{"date": "2026-12-21", "kind": "next_round", "project_id": "PRJ-A1", "summary": "T-A1-04 P1：取得 updated PTAT resistor model"}
+{"date": "2026-12-21", "kind": "issue", "project_id": "PRJ-D1", "summary": "I-D1-01 → assign", "detail": "Assign to CAD_Team lead to fast‑track license allocation."}
+{"date": "2026-12-21", "kind": "task_verdict", "project_id": "PRJ-D1", "summary": "D-202_CDC_cleanup rework", "detail": "Remaining unwaived CDC violations not fully documented."}
+{"date": "2026-12-21", "kind": "task_verdict", "project_id": "PRJ-D1", "summary": "D-201_coverage_improve rework", "detail": "Coverage still below target for corner cases; missing vectors."}
+{"date": "2026-12-21", "kind": "task_verdict", "project_id": "PRJ-D1", "summary": "Timing_Closure hold", "detail": "Missing timing run data; blocked by license queue."}
+{"date": "2026-12-21", "kind": "next_round", "project_id": "PRJ-D1", "summary": "D-202_CDC_cleanup P1：Finalize CDC waiver report with full sign‑off from owner John Lee and ensure zero unwaived CDC violations."}
+{"date": "2026-12-21", "kind": "next_round", "project_id": "PRJ-D1", "summary": "D-201_coverage_improve P1：Achieve functional coverage >= 99% across SS, TT, FF corners and commit regression results."}
+{"date": "2026-12-21", "kind": "next_round", "project_id": "PRJ-D1", "summary": "Timing_Closure P0：Complete pre‑route timing analysis with WNS >= 0 for SS/TT/FF corners; document results."}
+{"date": "2026-12-21", "kind": "issue", "project_id": "PRJ-P1", "summary": "I-P1-01 → assign", "detail": "Request CAD team to prioritize license allocation for Eric's LSF jobs. Expected resolution by 2026-12-22."}
+{"date": "2026-12-21", "kind": "task_verdict", "project_id": "PRJ-P1", "summary": "P-306 rework", "detail": "Missing evidence prevents acceptance."}
+{"date": "2026-12-21", "kind": "task_verdict", "project_id": "PRJ-P1", "summary": "P-301 rework", "detail": "Missing evidence prevents acceptance."}
+{"date": "2026-12-21", "kind": "next_round", "project_id": "PRJ-P1", "summary": "P-306 P0：Generate SPMI register access simulation (run_20261222_spmi_regaccess) covering SS/-40C corner, achieve >=98% access and >=95% coverage, zero timing violations."}
+{"date": "2026-12-21", "kind": "next_round", "project_id": "PRJ-P1", "summary": "P-301 P0：Run post‑layout AC analysis (run_20261222_phasemargin) for SS/-40C, FF/150C, 25°C; achieve phase margin >=55° at worst corner and upload Bode plots."}
+{"date": "2026-12-21", "kind": "issue", "project_id": "PRJ-S1", "summary": "I-S1-01 → assign", "detail": "Assign to CAD lead (Li Wei) to clear license queue by 2026-12-23."}
+{"date": "2026-12-21", "kind": "task_verdict", "project_id": "PRJ-S1", "summary": "T-2026-12-21-REPORT rework", "detail": "No deliverable submitted; need full report."}
+{"date": "2026-12-21", "kind": "next_round", "project_id": "PRJ-S1", "summary": "T-2026-12-22-TIMING P0：Complete MCMM timing signoff prep (run ID run_20261222_timing_pre) and deliver log to Confluence."}
+{"date": "2026-12-21", "kind": "issue", "project_id": "PRJ-R1", "summary": "I-R1-01 → escalate", "detail": "License queue pending; needed by 2026-12-22."}
+{"date": "2026-12-21", "kind": "task_verdict", "project_id": "PRJ-R1", "summary": "VCO-502 rework", "detail": "Missing simulation evidence; progress cap 5% (current)."}
+{"date": "2026-12-21", "kind": "task_verdict", "project_id": "PRJ-R1", "summary": "LNA-501 rework", "detail": "Missing corner data and Monte Carlo; progress cap 4% (current)."}
+{"date": "2026-12-21", "kind": "next_round", "project_id": "PRJ-R1", "summary": "VCO-502 P0：Obtain SpectreRF Monte Carlo run ID with PN metric at P0/25°C and -40°C."}
+{"date": "2026-12-21", "kind": "next_round", "project_id": "PRJ-R1", "summary": "LNA-501 P1：Generate Monte Carlo results for NF, Gain, S11 across SS and TT corners; ensure NF ≤2.0 dB at -40°C."}
+{"date": "2026-12-21", "kind": "budget", "project_id": "PRJ-A1", "summary": "effort=high", "detail": "Both tasks are on the critical path to post‑layout sign‑off (T‑12)."}
+{"date": "2026-12-21", "kind": "budget", "project_id": "PRJ-D1", "summary": "effort=high", "detail": "P0 CDC waiver cleanup critical for RTL freeze; P1 coverage needed for verification gate."}
+{"date": "2026-12-21", "kind": "budget", "project_id": "PRJ-P1", "summary": "effort=high", "detail": "Both P0 tasks on critical path; license queue risk; need extra FTE for LSF jobs."}
+{"date": "2026-12-21", "kind": "budget", "project_id": "PRJ-S1", "summary": "effort=high", "detail": "Critical path (MCMM STA P0) and DFT P1 require extra license slots and CAD resources."}
+{"date": "2026-12-21", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=high", "detail": "P0 VCO PN improvement is on critical path for PLL jitter budget."}

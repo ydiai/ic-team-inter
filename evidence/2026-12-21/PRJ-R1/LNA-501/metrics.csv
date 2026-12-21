@@ -1,0 +1,4 @@
+name,value,unit,condition,provenance,run_id,log_path
+LNA_NF,2.1,dB,"SS, 25 °C, VDD=1.0 V",roleplay,run_20261221_LNA_NF_roleplay,/proj/PRJ-R1/rfic/LNA/postlayout_metrics.log
+LNA_Gain,21.7,dB,"SS, 25 °C",roleplay,run_20261221_LNA_Gain_roleplay,/proj/PRJ-R1/rfic/LNA/postlayout_metrics.log
+LNA_S11,-9.25,dB,"SS, 25 °C",roleplay,run_20261221_LNA_S11_roleplay,/proj/PRJ-R1/rfic/LNA/postlayout_metrics.log

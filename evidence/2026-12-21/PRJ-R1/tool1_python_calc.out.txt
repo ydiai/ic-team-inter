@@ -1,0 +1,6 @@
+{
+ "ok": true,
+ "stdout": "improvement_db = -3.530000000000001\nfactor = 2.25423921215243\nnew_current_A = 0.01127119606076215\n",
+ "stderr": ""
+}
+

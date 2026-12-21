@@ -1,0 +1,4 @@
+name,value,unit,condition,provenance,run_id,log_path
+VCO_PN,-121.38,dBc/Hz,"P0 corner, 25 °C, VDD=1.0 V",calc,run_20261221_VCO_PN_calc_calc,/proj/PRJ-R1/rfic/VCO/analysis/pn_calc.log
+VCO_Tuning_Range,26.1,%,"P0, 25 °C",roleplay,run_20261221_VCO_Tune_range_roleplay,/proj/PRJ-R1/rfic/VCO/EMX/postlayout_sweep.log
+VCO_KVCO_variation,15.2,%,"P0, 25 °C",roleplay,run_20261221_VCO_KVCO_roleplay,/proj/PRJ-R1/rfic/VCO/EMX/kvco_variation.log

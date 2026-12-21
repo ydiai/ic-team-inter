@@ -1046,8 +1046,8 @@
           "title": "Peak-current-mode 迴路：compensation + slope comp，跨 PVT 穩定度",
           "phase": "post-layout sim",
           "effort_days": 9.0,
-          "progress": 58.0,
-          "status": "in_progress",
+          "progress": 0.0,
+          "status": "rework",
           "due": "2026-12-26",
           "deps": [],
           "specs": [
@@ -1124,7 +1124,7 @@
           "priority": "P0",
           "today_goal": "Improve phase margin to >=55° at worst SS/-40C corner and verify across PVT.",
           "history": [],
-          "rework_count": 0
+          "rework_count": 1
         },
         "P-302": {
           "id": "P-302",
@@ -1497,8 +1497,8 @@
           "title": "SPMI slave / DVS controller / OTP trim readback 驗證（SV+UVM-lite）",
           "phase": "verification",
           "effort_days": 5.0,
-          "progress": 75.6,
-          "status": "in_progress",
+          "progress": 0.0,
+          "status": "rework",
           "due": "2026-12-24",
           "deps": [],
           "specs": [
@@ -1571,7 +1571,7 @@
               "status": "in_progress"
             }
           ],
-          "rework_count": 0
+          "rework_count": 1
         }
       }
     },

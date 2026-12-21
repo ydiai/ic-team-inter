@@ -32,7 +32,10 @@
       "manager_assign": 26551
     },
     "2026-12-21": {
-      "manager_assign": 24880
+      "manager_assign": 24880,
+      "engineer:PRJ-D1": 5169,
+      "engineer:PRJ-R1": 9510,
+      "manager_review": 20676
     }
   }
 }

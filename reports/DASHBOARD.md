@@ -4,36 +4,36 @@
 |---|---|---|---|---|---|---|---|
 | PRJ-A1 | analog | Layout 第 2 版 / Post-layout 驗證 | 43.7% | 17.5 | +0.5 | 🟡 | Post-layout 模擬 signoff T-12 |
 | PRJ-D1 | digital | Route 階段 timing 收斂 + RTL 後期 bug fix | 49.5% | 24.2 | +18.6 | 🟢 | RTL freeze（之後僅 ECO） T-2 |
-| PRJ-P1 | pmic | Post-layout 閉迴路驗證 / 保護機制 FMEA | 52.7% | 18.9 | +1.3 | 🟡 | Post-layout loop & transient signoff T-17 |
+| PRJ-P1 | pmic | Post-layout 閉迴路驗證 / 保護機制 FMEA | 30.2% | 27.9 | -7.7 | 🔴 | Post-layout loop & transient signoff T-17 |
 | PRJ-S1 | asic | Signoff ECO / Tapeout 衝刺（T-31 天） | 61.7% | 18.4 | -4.1 | 🔴 | MCMM timing signoff T-10 |
 | PRJ-R1 | rfic | Post-layout（EMX）共模擬 + 系統 EVM budget | 41.6% | 24.5 | +1.9 | 🟡 | Post-layout EM co-sim signoff（LNA/VCO/PLL） T-27 |
 
 ## 💰 API 預算
-- 每日上限 250,000 tokens｜今日已用 24,880｜昨日 26,551｜近 7 日平均 72,212
+- 每日上限 250,000 tokens｜今日已用 60,235｜昨日 26,551｜近 7 日平均 72,212
 
 ## 🐞 問題追蹤（open）
 | Issue | 專案 | 狀態 | 問題 | 需要 | Needed by | Opened |
 |---|---|---|---|---|---|---|
-| I-A1-01 | PRJ-A1 | escalated | Access to updated PTAT resistor models with temperature coefficients | foundry PDK team | 2026-12-30 | 2026-12-15 |
-| I-A1-02 | PRJ-A1 | open | [mock] license 排隊 | CAD team | 2026-12-18 | 2026-12-16 |
-| I-D1-01 | PRJ-D1 | escalated | [mock] license 排隊 | CAD_Team | 2026-12-17 | 2026-12-16 |
+| I-A1-01 | PRJ-A1 | open | Access to updated PTAT resistor models with temperature coefficients | foundry PDK team | 2026-12-30 | 2026-12-15 |
+| I-A1-02 | PRJ-A1 | escalated | [mock] license 排隊 | CAD team | 2026-12-18 | 2026-12-16 |
+| I-D1-01 | PRJ-D1 | open | [mock] license 排隊 | CAD_Team | 2026-12-23 | 2026-12-16 |
 | I-P1-01 | PRJ-P1 | open | [mock] license 排隊 | CAD team | 2026-12-18 | 2026-12-16 |
-| I-R1-01 | PRJ-R1 | escalated | [mock] license 排隊 | CAD team | 2026-12-18 | 2026-12-16 |
-| I-S1-01 | PRJ-S1 | escalated | [mock] license 排隊 | CAD team | 2026-12-18 | 2026-12-16 |
+| I-R1-01 | PRJ-R1 | escalated | [mock] license 排隊 | CAD team | 2026-12-22 | 2026-12-16 |
+| I-S1-01 | PRJ-S1 | open | [mock] license 排隊 | CAD team | 2026-12-18 | 2026-12-16 |
 
 ## 🧾 近期決策紀錄
-- 2026-12-18 `budget` PRJ-R1：effort=high
-- 2026-12-18 `assignment` PRJ-R1：
+- 2026-12-21 `task_verdict` PRJ-S1：T-2026-12-21-REPORT rework
+- 2026-12-21 `next_round` PRJ-S1：T-2026-12-22-TIMING P0：Complete MCMM timing signoff prep (run ID run_20261222_timing_pre) and deliver log to Confluence.
+- 2026-12-21 `issue` PRJ-R1：I-R1-01 → escalate
+- 2026-12-21 `task_verdict` PRJ-R1：VCO-502 rework
+- 2026-12-21 `task_verdict` PRJ-R1：LNA-501 rework
+- 2026-12-21 `next_round` PRJ-R1：VCO-502 P0：Obtain SpectreRF Monte Carlo run ID with PN metric at P0/25°C and -40°C.
+- 2026-12-21 `next_round` PRJ-R1：LNA-501 P1：Generate Monte Carlo results for NF, Gain, S11 across SS and TT corners; ensure NF ≤2.0 dB at -40°C.
 - 2026-12-21 `budget` PRJ-A1：effort=high
-- 2026-12-21 `assignment` PRJ-A1：
 - 2026-12-21 `budget` PRJ-D1：effort=high
-- 2026-12-21 `assignment` PRJ-D1：
 - 2026-12-21 `budget` PRJ-P1：effort=high
-- 2026-12-21 `assignment` PRJ-P1：P-306(P0) Raise SPMI register access & coverage to spec and eliminate DVS step timing violations.；P-301(P0) Improve phase margin to >=55° at worst SS/-40C corner and verify across PVT.
 - 2026-12-21 `budget` PRJ-S1：effort=high
-- 2026-12-21 `assignment` PRJ-S1：
 - 2026-12-21 `budget` PRJ-R1：effort=high
-- 2026-12-21 `assignment` PRJ-R1：
 
 > 共同協作資料中心：`state/tasks.json`（任務/規格）、`evidence/`（模擬證據）、`state/issues.json`（問題追蹤）、`state/decisions.jsonl`（決策紀錄）、`state/budget.json`（API 預算）
 
@@ -48,7 +48,7 @@
 | A-106 Tapeout package：GDS/OASIS、PVT corner matrix 報告、tapeout checklist | todo | 0% | 2027-01-20 | 0/0/0 | 1.4 |
 
 **Open risks**
-- R-A1-02 [M/M] Bandgap TC >25 ppm at -40C（Kevin Chang）
+- R-A1-02 [M/H] Bandgap TC >25 ppm at -40C（Kevin Chang）
 - R-A1-01 [M/M] License queue delay（Kevin Chang）
 
 ## PRJ-D1 VPU-CORE — 視訊編解碼子系統（H.265/AV1，hard macro hardening）
@@ -67,17 +67,17 @@
 ## PRJ-P1 PMIC-BUCK2P — SoC 核心電源 2-phase 8A Buck（VOUT 0.5~1.1V DVS，SPMI 介面）
 | Task | 狀態 | 進度 | Due | Spec P/F/? | EDF slip |
 |---|---|---|---|---|---|
-| P-306 SPMI slave / DVS controller / OTP trim readback 驗證（SV+UVM-lite） | in_progress | 76% | 2026-12-24 | 0/3/0 | -1.2 |
-| P-301 Peak-current-mode 迴路：compensation + slope comp，跨 PVT 穩定度 | in_progress | 58% | 2026-12-26 | 3/1/0 | 4.4 |
-| P-303 效率 / Iq（FPWM、PFM、ULP 模式），Dead-time 與 ZCD 調校 | in_progress | 66% | 2026-12-30 | 1/3/0 | 3.9 |
-| P-302 Load transient 與 DVS（0.6↔1.0V）動態響應 | in_progress | 45% | 2027-01-05 | 2/1/0 | 5.8 |
-| P-304 保護機制 FMEA：OCP(peak+valley) / SCP hiccup / UVLO / OVP / OTP | in_progress | 35% | 2027-01-12 | 3/1/1 | 7.5 |
-| P-305 Power stage layout：LDMOS Rdson/寄生、SW node ringing、EM、SOA、HV ESD | in_progress | 45% | 2027-01-19 | 3/2/0 | 9.0 |
+| P-306 SPMI slave / DVS controller / OTP trim readback 驗證（SV+UVM-lite） | rework | 0% | 2026-12-24 | 0/3/0 | 4.4 |
+| P-301 Peak-current-mode 迴路：compensation + slope comp，跨 PVT 穩定度 | rework | 0% | 2026-12-26 | 3/1/0 | 17.7 |
+| P-303 效率 / Iq（FPWM、PFM、ULP 模式），Dead-time 與 ZCD 調校 | in_progress | 66% | 2026-12-30 | 1/3/0 | 17.2 |
+| P-302 Load transient 與 DVS（0.6↔1.0V）動態響應 | in_progress | 45% | 2027-01-05 | 2/1/0 | 19.1 |
+| P-304 保護機制 FMEA：OCP(peak+valley) / SCP hiccup / UVLO / OVP / OTP | in_progress | 35% | 2027-01-12 | 3/1/1 | 20.9 |
+| P-305 Power stage layout：LDMOS Rdson/寄生、SW node ringing、EM、SOA、HV ESD | in_progress | 45% | 2027-01-19 | 3/2/0 | 22.4 |
 
 **Open risks**
-- R-A1-01 [M/H] Post‑layout loop verification delay due to missing simulation data（Eric Chen）
+- R-A1-01 [M/M] Post‑layout loop verification delay due to missing simulation data（Eric Chen）
 - R-P1-01 [H/H] [mock] 排程餘裕不足（陳冠宇 (Eric Chen)）
-- R-P1-02 [H/M] EOD report missing / evidence not submitted 2026-12-16（Eric Chen）
+- R-P1-02 [H/H] EOD report missing / evidence not submitted（Eric Chen）
 
 ## PRJ-S1 ASIC-NPU4 — 客戶 ASIC：邊緣推論加速器（INT8 3.2 TOPS，482 個 memory instance）
 | Task | 狀態 | 進度 | Due | Spec P/F/? | EDF slip |
@@ -106,4 +106,4 @@
 
 **Open risks**
 - R-A1-01 [M/M] Missing daily report may delay post‑layout signoff（Jason Lin）
-- R-R1-01 [M/H] Schedule margin insufficient（Tina Liu）
+- R-R1-01 [M/H] Schedule margin insufficient（Jason Lin）
