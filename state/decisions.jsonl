@@ -191,3 +191,13 @@
 {"date": "2026-12-21", "kind": "budget", "project_id": "PRJ-P1", "summary": "effort=high", "detail": "Both P0 tasks on critical path; license queue risk; need extra FTE for LSF jobs."}
 {"date": "2026-12-21", "kind": "budget", "project_id": "PRJ-S1", "summary": "effort=high", "detail": "Critical path (MCMM STA P0) and DFT P1 require extra license slots and CAD resources."}
 {"date": "2026-12-21", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=high", "detail": "P0 VCO PN improvement is on critical path for PLL jitter budget."}
+{"date": "2026-12-22", "kind": "budget", "project_id": "PRJ-A1", "summary": "effort=high", "detail": "Critical path: Bandgap TC & PSRR 直接影響 Tape-out signoff."}
+{"date": "2026-12-22", "kind": "assignment", "project_id": "PRJ-A1", "summary": ""}
+{"date": "2026-12-22", "kind": "budget", "project_id": "PRJ-D1", "summary": "effort=high", "detail": "P0 timing closure and CDC waiver sign‑off are on critical path."}
+{"date": "2026-12-22", "kind": "assignment", "project_id": "PRJ-D1", "summary": ""}
+{"date": "2026-12-22", "kind": "budget", "project_id": "PRJ-P1", "summary": "effort=high", "detail": "Critical path; missing data causing schedule slip."}
+{"date": "2026-12-22", "kind": "assignment", "project_id": "PRJ-P1", "summary": "P-306(P0) Generate SPMI register access simulation covering SS/-40C corner, achieve >=98% access and >=95% coverage, zero timing violations.；P-301(P0) Run post‑layout AC analysis for SS/-40C, FF/150C, and 25°C corners; generate Bode plots and achieve phase margin >=55° at worst corner."}
+{"date": "2026-12-22", "kind": "budget", "project_id": "PRJ-S1", "summary": "effort=high", "detail": "Critical path: MCMM timing (T-9) and MBIST coverage (risk of ECO)."}
+{"date": "2026-12-22", "kind": "assignment", "project_id": "PRJ-S1", "summary": ""}
+{"date": "2026-12-22", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=high", "detail": "P0 VCO Monte‑Carlo and P1 LNA Monte‑Carlo are critical path; license slot required immediately."}
+{"date": "2026-12-22", "kind": "assignment", "project_id": "PRJ-R1", "summary": ""}

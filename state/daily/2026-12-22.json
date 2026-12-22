@@ -1,0 +1,297 @@
+{
+  "date": "2026-12-22",
+  "manager_assignment": {
+    "morning_brief": "【PRJ-A1】Bandgap TC/PSRR未達標，需立即完成 MC 與 SS/-40C post-layout驗證。\n\n【PRJ-D1】PRJ-D1 route-stage timing closure risk high due to license queue and CDC waiver pending.\n\n【PRJ-P1】Post‑layout loop signoff is at risk due to missing simulation evidence; focus on SPMI reg‑access and phase‑margin AC runs.\n\n【PRJ-S1】Focus on MCMM timing signoff prep (P0) and closing MBIST coverage gap (P2) to recover schedule margin.\n\n【PRJ-R1】Post‑layout EMX co‑sim sign‑off approaching; VCO PN and LNA NF margins tight, need Monte‑Carlo data for SS/-40°C and TT/25°C.",
+    "projects": [
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "Critical path: Bandgap TC & PSRR 直接影響 Tape-out signoff."
+        },
+        "manager_actions": [
+          "在 09:30 召開 15 分鐘跨部門 sync，確認 license pool 狀態與 PTAT 模型交付進度。",
+          "若 license 延遲，指示 CAD team 採用臨時 license 方案，並在 Confluence 記錄排程變更。"
+        ],
+        "meetings": [
+          {
+            "agenda": "License queue status, PTAT model delivery, MC job scheduling",
+            "attendees": [
+              "Kevin Chang",
+              "CAD Manager",
+              "Foundry FAE 張偉",
+              "PM"
+            ],
+            "time": "09:30-09:45",
+            "title": "Cross‑team License & Model Sync"
+          }
+        ],
+        "new_tasks": [],
+        "project_id": "PRJ-A1",
+        "rag": "R",
+        "rag_reason": "餘裕 -0.3 人天，Bandgap TC 超標，需加速 MC。",
+        "yesterday_feedback": "Kevin 未於 2026-12-21 提交 post-layout SS/-40C 與 Monte Carlo 報告，缺少 run_id: run_20261220_bandgap_mc_100runs 及相應 ngspice/log。"
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "P0 timing closure and CDC waiver sign‑off are on critical path."
+        },
+        "manager_actions": [
+          "Approve temporary license request I-D1-01.",
+          "Monitor CDC waiver sign‑off progress; if not completed by EOD, schedule 30‑min sync with John Lee."
+        ],
+        "meetings": [
+          {
+            "agenda": "Confirm temporary license allocation for Spyglass and PrimeTime.",
+            "attendees": [
+              "Ting Wu",
+              "CAD_Team Lead",
+              "John Lee"
+            ],
+            "time": "09:45",
+            "title": "License Queue Sync"
+          },
+          {
+            "agenda": "Review remaining CDC violations and owner sign‑off status.",
+            "attendees": [
+              "Ting Wu",
+              "John Lee",
+              "IP Vendor Lead"
+            ],
+            "time": "14:30",
+            "title": "CDC Waiver Review"
+          }
+        ],
+        "new_tasks": [],
+        "project_id": "PRJ-D1",
+        "rag": "G",
+        "rag_reason": "Overall schedule margin positive, but timing closure and CDC waiver are critical.",
+        "yesterday_feedback": "Rework on D-202 CDC cleanup, D-201 coverage improve, and create timing analysis run; license queue blocker."
+      },
+      {
+        "assignments": [
+          {
+            "acceptance_criteria": [
+              "Run ID format: run_20261222_spmi_regaccess_<tag> present.",
+              "LSF job completed successfully; log at /proj/PRJ-P1/pmic/spmi/run_20261222_spmi_regaccess_<tag>/log.txt.",
+              "Reg_access_pass >= 98.0% and Reg_coverage >= 95.0% in result file.",
+              "DVS_step_timing_violations = 0."
+            ],
+            "deliverables": [
+              "run_20261222_spmi_regaccess_<tag> directory under /proj/PRJ-P1/pmic/spmi/",
+              "Confluence link: https://confluence.company.com/display/PRJ-P1/SPMI+Verification+20261222"
+            ],
+            "eod_checkpoint": "Evidence uploaded (run ID folder, LSF log, summary PDF) by 19:00.",
+            "priority": "P0",
+            "risk_if_slip": "Post‑layout loop signoff delayed; may push tape‑out beyond 2027‑02‑03.",
+            "support": [
+              "CAD team for license queue monitoring",
+              "Layout team for parasitic extraction files"
+            ],
+            "task_id": "P-306",
+            "technical_guidance": [
+              "Use Cadence Virtuoso XL for post‑layout simulation; include extracted parasitics.",
+              "Submit job via LSF: bsub -q postlayout -R \"rusage[mem=8192]\" -o /proj/PRJ-P1/pmic/spmi/run_20261222_spmi_regaccess_<tag>/lsf.out ./run_spmi_regaccess.sh SS_-40C",
+              "Ensure license for Spectre is available; if queue > 30 min, request temporary license from CAD team.",
+              "Upload results and plots to Confluence page 'PRJ-P1/SPMI Verification' under section 'Run 20261222'."
+            ],
+            "today_goal": "Generate SPMI register access simulation covering SS/-40C corner, achieve >=98% access and >=95% coverage, zero timing violations."
+          },
+          {
+            "acceptance_criteria": [
+              "Run ID format: run_20261222_phasemargin_<tag> present.",
+              "LSF job completed; logs at /proj/PRJ-P1/pmic/loop/run_20261222_phasemargin_<tag>/log.txt.",
+              "Phase margin >= 55° at SS/-40C (VIN=2.5V, VOUT=1.1V, 8A, fsw=2.4MHz).",
+              "Bode plots for all three corners uploaded."
+            ],
+            "deliverables": [
+              "run_20261222_phasemargin_<tag> folder under /proj/PRJ-P1/pmic/loop/",
+              "Confluence page: https://confluence.company.com/display/PRJ-P1/Loop+Verification+20261222"
+            ],
+            "eod_checkpoint": "All plots and summary PDF uploaded by 19:00.",
+            "priority": "P0",
+            "risk_if_slip": "Phase‑margin failure forces redesign, impacting loop signoff and downstream transient verification.",
+            "support": [
+              "Analog team for compensation values",
+              "CAD license admin"
+            ],
+            "task_id": "P-301",
+            "technical_guidance": [
+              "Use SpectreRF with extracted post‑layout netlist; set corner files for SS, FF, and typical.",
+              "bsub command: bsub -q postlayout -R \"rusage[mem=12288]\" -o /proj/PRJ-P1/pmic/loop/run_20261222_phasemargin_<tag>/lsf.out ./run_phasemargin.sh",
+              "Include compensation network sweep to meet PM >=55°; verify GM >=10 dB at 1 MHz.",
+              "If Spectre license queue > 20 min, request priority slot from CAD manager."
+            ],
+            "today_goal": "Run post‑layout AC analysis for SS/-40C, FF/150C, and 25°C corners; generate Bode plots and achieve phase margin >=55° at worst corner."
+          }
+        ],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "Critical path; missing data causing schedule slip."
+        },
+        "manager_actions": [
+          "Escalate CAD license queue to CAD manager if not cleared by 12:00.",
+          "Ensure Eric uploads evidence to Confluence before EOD."
+        ],
+        "meetings": [
+          {
+            "agenda": "Review SPMI reg‑access and phase‑margin simulation status; address license queue issues.",
+            "attendees": [
+              "Eric Chen",
+              "Lin Jian‑hong (Jason)",
+              "CAD License Owner",
+              "Layout Lead"
+            ],
+            "time": "15:00",
+            "title": "Post‑layout Sync"
+          }
+        ],
+        "project_id": "PRJ-P1",
+        "rag": "R",
+        "rag_reason": "Remaining effort exceeds capacity; critical path tasks missing evidence.",
+        "yesterday_feedback": "P-306 and P-301 flagged as blockers: need run IDs and LSF logs uploaded to Confluence."
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "Critical path: MCMM timing (T-9) and MBIST coverage (risk of ECO)."
+        },
+        "manager_actions": [
+          "Escalate CAD license queue (I-S1-01) to CAD lead; ensure license by EOD.",
+          "Monitor LSF queue for run failures."
+        ],
+        "meetings": [
+          {
+            "agenda": "Review MCMM STA run status, discuss any WNS violations.",
+            "attendees": [
+              "Jason Lin",
+              "Brian Huang",
+              "CAD Lead"
+            ],
+            "time": "09:30",
+            "title": "Timing Sync"
+          },
+          {
+            "agenda": "Assess coverage gaps, plan additional vectors.",
+            "attendees": [
+              "Jason Lin",
+              "Brian Huang",
+              "DFT Lead"
+            ],
+            "time": "14:00",
+            "title": "MBIST Review"
+          }
+        ],
+        "new_tasks": [],
+        "project_id": "PRJ-S1",
+        "rag": "R",
+        "rag_reason": "Schedule margin -5.0 days, critical path overload.",
+        "yesterday_feedback": "Brian missed daily report; missing run IDs/logs for S-403 timing prep and S-402 MBIST gaps."
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "P0 VCO Monte‑Carlo and P1 LNA Monte‑Carlo are critical path; license slot required immediately."
+        },
+        "meetings": [
+          {
+            "agenda": "Request high‑priority SpectreRF license slot for VCO and LNA Monte‑Carlo runs.",
+            "attendees": [
+              "Jason Lin",
+              "CAD Manager",
+              "Tina Liu"
+            ],
+            "time": "09:30",
+            "title": "License Queue Escalation"
+          },
+          {
+            "agenda": "Review Monte‑Carlo progress and impact on EM co‑sim sign‑off.",
+            "attendees": [
+              "Jason Lin",
+              "Tina Liu",
+              "RF System Lead"
+            ],
+            "time": "15:00",
+            "title": "Post‑layout Sign‑off Sync"
+          }
+        ],
+        "new_tasks": [
+          {
+            "due": "2027-01-05",
+            "effort_days": 1,
+            "phase": "Pre‑layout",
+            "reason": "Isolation target not met; need refined extraction before final sign‑off.",
+            "specs": [
+              {
+                "cond": "7.4GHz",
+                "name": "VCO_LNA_isolation",
+                "op": ">=",
+                "target": 50,
+                "unit": "dB"
+              }
+            ],
+            "title": "Update EMX extraction for VCO‑LNA coupling"
+          }
+        ],
+        "project_id": "PRJ-R1",
+        "rag": "Y",
+        "rag_reason": "Remaining effort within margin but license queue blocker for Monte‑Carlo runs.",
+        "yesterday_feedback": "R-502 VCO PN -117.85 dBc/Hz (target -121.38 dBc/Hz) and KVCO variation 16.6% fail; Monte‑Carlo run missing for PN @ -40°C. R-501 LNA NF 2.104 dB (target ≤2.0 dB) and Gain 21.71 dB (target ≥22 dB) fail; Monte‑Carlo run missing for NF/Gain/S11 @ SS/-40°C and TT/25°C. License queue still blocker."
+      }
+    ],
+    "cross_project_notes": []
+  },
+  "assignment_notes": [
+    "PRJ-A1: 丟棄不存在的 task ['T-A1-01', 'T-A1-04']",
+    "PRJ-D1: 丟棄不存在的 task ['D-202_CDC_cleanup_P1', 'Timing_Closure_P0']",
+    "PRJ-S1: 丟棄不存在的 task ['T-20261222_TIMING_P0', 'T-20261222_MBIST_P2']",
+    "PRJ-R1: 丟棄不存在的 task ['A-001-VCO-MC', 'A-002-LNA-MC']",
+    "PRJ-R1 新增任務 R-507：Update EMX extraction for VCO‑LNA coupling"
+  ],
+  "usage_manager_assign": {
+    "PRJ-A1": {
+      "input": 4076,
+      "output": 1544,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-D1": {
+      "input": 3910,
+      "output": 1195,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-P1": {
+      "input": 4146,
+      "output": 1236,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-S1": {
+      "input": 3422,
+      "output": 1154,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-R1": {
+      "input": 4352,
+      "output": 1579,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    }
+  }
+}
