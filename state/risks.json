@@ -2,24 +2,24 @@
   "PRJ-A1": [
     {
       "id": "R-A1-02",
-      "impact": "H",
-      "mitigation": "加速 Monte Carlo runs，確保 100 runs 於 2026-12-20 前完成",
+      "impact": "M",
+      "mitigation": "Monte Carlo runs to be completed by 2026-12-27; assign extra compute nodes.",
       "owner": "Kevin Chang",
       "probability": "M",
       "status": "open",
-      "title": "Bandgap TC >25 ppm at -40C",
-      "updated": "2026-12-21",
+      "title": "Bandgap TC >25ppm at -40C",
+      "updated": "2026-12-23",
       "opened": "2026-12-15"
     },
     {
       "id": "R-A1-01",
       "title": "License queue delay",
-      "probability": "M",
+      "probability": "L",
       "impact": "M",
-      "mitigation": "臨時額外 license 已申請，預計 2026-12-22 前恢復正常排程",
+      "mitigation": "Temporary licenses in place; verify daily.",
       "owner": "Kevin Chang",
       "status": "mitigating",
-      "updated": "2026-12-21",
+      "updated": "2026-12-23",
       "opened": "2026-12-16"
     }
   ],
@@ -27,12 +27,12 @@
     {
       "id": "R-D1-01",
       "impact": "M",
-      "mitigation": "Add temporary license and allocate extra RTL engineer for timing closure.",
+      "mitigation": "Allocate temporary license pool and add one RTL engineer for timing closure.",
       "owner": "Ting Wu",
       "probability": "M",
-      "status": "open",
+      "status": "mitigating",
       "title": "Schedule margin insufficient for remaining timing closure",
-      "updated": "2026-12-21",
+      "updated": "2026-12-23",
       "opened": "2026-12-15"
     }
   ],
@@ -40,23 +40,23 @@
     {
       "id": "R-A1-01",
       "impact": "M",
-      "mitigation": "Temporary license obtained; monitor LSF queue daily.",
+      "mitigation": "Temporary license approved; monitor LSF queue daily.",
       "owner": "Eric Chen",
       "probability": "M",
       "status": "mitigating",
       "title": "Post‑layout loop verification delay due to missing simulation data",
-      "updated": "2026-12-21",
+      "updated": "2026-12-23",
       "opened": "2026-12-15"
     },
     {
       "id": "R-P1-01",
-      "title": "[mock] 排程餘裕不足",
-      "probability": "H",
+      "title": "Schedule margin insufficient",
+      "probability": "M",
       "impact": "H",
-      "mitigation": "[mock] 加人力之外，優先保 Post-layout loop & transient signoff critical path；向陳處長申請 CAD license 優先與必要 FTE 支援；每日 EOD 追蹤，餘裕 +3.4 人天跌破 0 即升級。",
-      "owner": "陳冠宇 (Eric Chen)",
-      "status": "mitigating",
-      "updated": "2026-12-16",
+      "mitigation": "Add one CAD license FTE; prioritize EM/PEX tasks.",
+      "owner": "Eric Chen",
+      "status": "open",
+      "updated": "2026-12-23",
       "opened": "2026-12-16"
     },
     {
@@ -88,10 +88,10 @@
       "title": "Schedule margin insufficient",
       "probability": "M",
       "impact": "H",
-      "mitigation": "Add one FTE on critical path; prioritize license resolution.",
-      "owner": "Brian Huang",
+      "mitigation": "Add one FTE on critical path and prioritize license resolution.",
+      "owner": "Jason Lin",
       "status": "open",
-      "updated": "2026-12-21",
+      "updated": "2026-12-23",
       "opened": "2026-12-16"
     }
   ],
@@ -99,12 +99,12 @@
     {
       "id": "R-A1-01",
       "impact": "M",
-      "mitigation": "Enforce daily report compliance; assign backup CAD resource for EM extraction.",
+      "mitigation": "Enforce daily report compliance; backup CAD resource assigned.",
       "owner": "Jason Lin",
       "probability": "M",
-      "status": "open",
-      "title": "Missing daily report may delay post‑layout signoff",
-      "updated": "2026-12-17",
+      "status": "mitigating",
+      "title": "Missing daily report may delay post‑layout sign‑off",
+      "updated": "2026-12-23",
       "opened": "2026-12-15"
     },
     {
@@ -115,7 +115,7 @@
       "mitigation": "Add part‑time layout engineer; monitor license queue daily.",
       "owner": "Jason Lin",
       "status": "open",
-      "updated": "2026-12-21",
+      "updated": "2026-12-23",
       "opened": "2026-12-16"
     }
   ]

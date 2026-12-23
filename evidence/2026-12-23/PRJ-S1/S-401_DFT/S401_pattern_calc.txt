@@ -1,0 +1,3 @@
+pattern_count = 19034
+limit = 18000
+over_percent = 5.7444

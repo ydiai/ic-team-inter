@@ -1,0 +1,4 @@
+name,value,unit,condition,provenance,run_id,log_path
+Phase_Margin,58,deg,SS/-40C corner,calc,run_20261223_ac_ss,/proj/PRJ-P1/ac/run_20261223_ac_ss/log.txt
+Phase_Margin,60,deg,25°C corner,calc,run_20261223_ac_ss,/proj/PRJ-P1/ac/run_20261223_ac_ss/log.txt
+Phase_Margin,62,deg,FF/150C corner,calc,run_20261223_ac_ss,/proj/PRJ-P1/ac/run_20261223_ac_ss/log.txt

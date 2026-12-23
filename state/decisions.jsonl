@@ -211,3 +211,31 @@
 {"date": "2026-12-23", "kind": "assignment", "project_id": "PRJ-S1", "summary": ""}
 {"date": "2026-12-23", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=high", "detail": "Critical path: VCO PN impacts PLL jitter; LNA NF impacts system sensitivity."}
 {"date": "2026-12-23", "kind": "assignment", "project_id": "PRJ-R1", "summary": ""}
+{"date": "2026-12-23", "kind": "issue", "project_id": "PRJ-A1", "summary": "I-A1-01 → escalate", "detail": "PTAT resistor model still pending; request foundry PDK team to deliver by 2026-12-30."}
+{"date": "2026-12-23", "kind": "issue", "project_id": "PRJ-A1", "summary": "I-A1-02 → keep", "detail": "License queue already mitigated; monitor."}
+{"date": "2026-12-23", "kind": "task_verdict", "project_id": "PRJ-A1", "summary": "T-A1-POSTLAYOUT-01 rework", "detail": "Missing corner and Monte Carlo data; need evidence before acceptance."}
+{"date": "2026-12-23", "kind": "next_round", "project_id": "PRJ-A1", "summary": "T-A1-POSTLAYOUT-01 P0：Provide verified post-layout SS/-40C results and Monte Carlo statistics."}
+{"date": "2026-12-23", "kind": "issue", "project_id": "PRJ-D1", "summary": "I-D1-01 → keep", "detail": "License queue still unresolved; impacts CDC fix timeline."}
+{"date": "2026-12-23", "kind": "task_verdict", "project_id": "PRJ-D1", "summary": "D-202 rework", "detail": "Critical CDC/RDC violations remain; waiver sign‑off missing."}
+{"date": "2026-12-23", "kind": "task_verdict", "project_id": "PRJ-D1", "summary": "D-201 rework", "detail": "Coverage and regression targets not met; open bugs remain."}
+{"date": "2026-12-23", "kind": "next_round", "project_id": "PRJ-D1", "summary": "D-202 P0：Deliver run_20261224_cdc_signoff with CDC count=0, RDC count=0, and all waivers signed."}
+{"date": "2026-12-23", "kind": "next_round", "project_id": "PRJ-D1", "summary": "D-201 P1：Run additional corner stimuli to push coverage to 99.0% and achieve regression pass >=99.5%; close all open P0/P1 bugs."}
+{"date": "2026-12-23", "kind": "issue", "project_id": "PRJ-P1", "summary": "I-P1-01 → assign", "detail": "Assign to CAD team lead to provision spare license by 2026-12-24."}
+{"date": "2026-12-23", "kind": "task_verdict", "project_id": "PRJ-P1", "summary": "P-306 rework", "detail": "Metrics below spec and evidence missing."}
+{"date": "2026-12-23", "kind": "task_verdict", "project_id": "PRJ-P1", "summary": "P-301 rework", "detail": "Phase margin below spec; license blocker impacts analysis."}
+{"date": "2026-12-23", "kind": "next_round", "project_id": "PRJ-P1", "summary": "P-301 P0：Achieve Phase Margin >=55° at SS/-40C post‑layout and validate with Bode plot."}
+{"date": "2026-12-23", "kind": "next_round", "project_id": "PRJ-P1", "summary": "P-306 P0：Deliver SPMI access & coverage > spec with full evidence."}
+{"date": "2026-12-23", "kind": "issue", "project_id": "PRJ-S1", "summary": "I-S1-01 → assign", "detail": "Assign to CAD lead (Lee Ming) to expedite license allocation."}
+{"date": "2026-12-23", "kind": "task_verdict", "project_id": "PRJ-S1", "summary": "S-403_ECO rework", "detail": "License blocker prevents full regression; pattern count over limit."}
+{"date": "2026-12-23", "kind": "task_verdict", "project_id": "PRJ-S1", "summary": "S-401_DFT rework", "detail": "DFT pattern count exceeds spec; compression needed."}
+{"date": "2026-12-23", "kind": "next_round", "project_id": "PRJ-S1", "summary": "S-403_ECO P0：Finalize ECO insertion and achieve post‑ECO WNS improvement of at least 8ps across MCMM worst case."}
+{"date": "2026-12-23", "kind": "next_round", "project_id": "PRJ-S1", "summary": "S-401_DFT P1：Reduce pattern count to <=18000 and document compression efficiency."}
+{"date": "2026-12-23", "kind": "issue", "project_id": "PRJ-R1", "summary": "I-R1-01 → assign", "detail": "Assign CAD lead Chen to clear license queue and provision extra seat."}
+{"date": "2026-12-23", "kind": "task_verdict", "project_id": "PRJ-R1", "summary": "T-EM-001 rework", "detail": "Missing deliverables and blocker license queue."}
+{"date": "2026-12-23", "kind": "next_round", "project_id": "PRJ-R1", "summary": "T-EM-001 P0：Complete EM extraction sign‑off for LNA, VCO, PLL across SS/-40C, SS/125C, TT/27C corners."}
+{"date": "2026-12-23", "kind": "next_round", "project_id": "PRJ-R1", "summary": "T-EVM-002 P1：Update system EVM budget with extracted S‑parameters and phase noise data."}
+{"date": "2026-12-23", "kind": "budget", "project_id": "PRJ-A1", "summary": "effort=high", "detail": "Critical path: Bandgap TC and VREF IR margin must be fixed before layout freeze."}
+{"date": "2026-12-23", "kind": "budget", "project_id": "PRJ-D1", "summary": "effort=high", "detail": "P0 CDC/RDC 清理與 P1 UVM coverage 改善是路徑收斂關鍵，屬 critical path。"}
+{"date": "2026-12-23", "kind": "budget", "project_id": "PRJ-P1", "summary": "effort=high", "detail": "Critical path: Post‑layout loop signoff & transient signoff before tape‑out."}
+{"date": "2026-12-23", "kind": "budget", "project_id": "PRJ-S1", "summary": "effort=high", "detail": "Critical path (MCMM STA) and DFT pattern count blockers require immediate attention."}
+{"date": "2026-12-23", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=high", "detail": "Critical path: VCO PN impacts PLL jitter; LNA NF impacts system sensitivity."}

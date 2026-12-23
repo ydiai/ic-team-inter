@@ -1,0 +1,2 @@
+name,value,unit,condition,provenance,run_id,log_path
+Setup_WNS,-11.191,ps,MCMM worst-case,roleplay,run_20261223_ECO_S403,/proj/PRJ-S1/physical/signoff/logs/S403_ECO.log

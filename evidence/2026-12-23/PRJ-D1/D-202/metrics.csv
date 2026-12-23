@@ -1,0 +1,2 @@
+name,value,unit,condition,provenance,run_id,log_path
+CDC violations,5,count,post-fix,calc,run_20261223_cdc_fix,/proj/PRJ-D1/digital/logs/spyglass_cdc_20261223.log

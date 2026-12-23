@@ -1,0 +1,2 @@
+name,value,unit,condition,provenance,run_id,log_path
+UVM functional coverage,97.58,%,post-additional tests,calc,run_20261223_cov_fix,/proj/PRJ-D1/digital/logs/coverage_20261223.log

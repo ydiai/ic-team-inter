@@ -1,0 +1,1 @@
+run_id: run_20261223_spmi_access_ss\nlog_path: /proj/PRJ-P1/spmi/sim/run_20261223_spmi_access_ss/log.txt

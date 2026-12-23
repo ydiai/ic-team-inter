@@ -1,0 +1,1 @@
+run_id: run_20261223_ac_ss\nlog_path: /proj/PRJ-P1/ac/run_20261223_ac_ss/log.txt

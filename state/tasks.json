@@ -507,7 +507,7 @@
           "phase": "verification",
           "effort_days": 12.0,
           "progress": 70.7,
-          "status": "in_progress",
+          "status": "rework",
           "due": "2026-12-23",
           "deps": [],
           "specs": [
@@ -592,6 +592,15 @@
               "condition": "Jira",
               "run_id": "run_20261216_d201_mock",
               "log_path": "/proj/prj-d1/run/D-201/mock.log"
+            },
+            "UVM functional coverage": {
+              "value": 97.58,
+              "unit": "%",
+              "date": "2026-12-23",
+              "provenance": "calc",
+              "condition": "post-additional tests",
+              "run_id": "run_20261223_cov_fix",
+              "log_path": "/proj/PRJ-D1/digital/logs/coverage_20261223.log"
             }
           },
           "priority": "P1",
@@ -601,9 +610,14 @@
               "date": "2026-12-16",
               "progress": 70.7,
               "status": "in_progress"
+            },
+            {
+              "date": "2026-12-23",
+              "progress": 70.7,
+              "status": "in_progress"
             }
           ],
-          "rework_count": 0
+          "rework_count": 1
         },
         "D-202": {
           "id": "D-202",
@@ -611,8 +625,8 @@
           "title": "CDC / RDC sign-off（Spyglass）",
           "phase": "verification",
           "effort_days": 6.0,
-          "progress": 63.3,
-          "status": "in_progress",
+          "progress": 63.0,
+          "status": "rework",
           "due": "2026-12-21",
           "deps": [],
           "specs": [
@@ -665,6 +679,15 @@
               "condition": "每條 waiver 需 CDC owner 簽核",
               "run_id": "run_20261216_d202_mock",
               "log_path": "/proj/prj-d1/run/D-202/mock.log"
+            },
+            "CDC violations": {
+              "value": 5,
+              "unit": "count",
+              "date": "2026-12-23",
+              "provenance": "calc",
+              "condition": "post-fix",
+              "run_id": "run_20261223_cdc_fix",
+              "log_path": "/proj/PRJ-D1/digital/logs/spyglass_cdc_20261223.log"
             }
           },
           "priority": "P0",
@@ -674,9 +697,14 @@
               "date": "2026-12-16",
               "progress": 63.3,
               "status": "in_progress"
+            },
+            {
+              "date": "2026-12-23",
+              "progress": 63.3,
+              "status": "in_progress"
             }
           ],
-          "rework_count": 0
+          "rework_count": 1
         },
         "D-203": {
           "id": "D-203",
@@ -1046,7 +1074,7 @@
           "title": "Peak-current-mode 迴路：compensation + slope comp，跨 PVT 穩定度",
           "phase": "post-layout sim",
           "effort_days": 9.0,
-          "progress": 0.0,
+          "progress": 5.0,
           "status": "rework",
           "due": "2026-12-26",
           "deps": [],
@@ -1119,12 +1147,27 @@
               "condition": "前週基準值（kickoff 時匯入）",
               "run_id": "",
               "log_path": ""
+            },
+            "Phase_Margin": {
+              "value": 62,
+              "unit": "deg",
+              "date": "2026-12-23",
+              "provenance": "calc",
+              "condition": "FF/150C corner",
+              "run_id": "run_20261223_ac_ss",
+              "log_path": "/proj/PRJ-P1/ac/run_20261223_ac_ss/log.txt"
             }
           },
           "priority": "P0",
           "today_goal": "Run post‑layout AC analysis for SS/-40C, FF/150C, and 25°C corners; generate Bode plots and achieve phase margin >=55° at worst corner.",
-          "history": [],
-          "rework_count": 1
+          "history": [
+            {
+              "date": "2026-12-23",
+              "progress": 5.0,
+              "status": "in_progress"
+            }
+          ],
+          "rework_count": 2
         },
         "P-302": {
           "id": "P-302",
@@ -1497,7 +1540,7 @@
           "title": "SPMI slave / DVS controller / OTP trim readback 驗證（SV+UVM-lite）",
           "phase": "verification",
           "effort_days": 5.0,
-          "progress": 0.0,
+          "progress": 5.0,
           "status": "rework",
           "due": "2026-12-24",
           "deps": [],
@@ -1560,6 +1603,33 @@
               "condition": "ngspice behavioral RC, ideal",
               "run_id": "",
               "log_path": ""
+            },
+            "SPMI_access_rate": {
+              "value": 99.2,
+              "unit": "%",
+              "date": "2026-12-23",
+              "provenance": "calc",
+              "condition": "SS/-40C corner",
+              "run_id": "run_20261223_spmi_access_ss",
+              "log_path": "/proj/PRJ-P1/spmi/sim/run_20261223_spmi_access_ss/log.txt"
+            },
+            "SPMI_coverage": {
+              "value": 96.1,
+              "unit": "%",
+              "date": "2026-12-23",
+              "provenance": "calc",
+              "condition": "SS/-40C corner",
+              "run_id": "run_20261223_spmi_access_ss",
+              "log_path": "/proj/PRJ-P1/spmi/sim/run_20261223_spmi_access_ss/log.txt"
+            },
+            "SPMI_timing_violations": {
+              "value": 0,
+              "unit": "count",
+              "date": "2026-12-23",
+              "provenance": "calc",
+              "condition": "SS/-40C corner",
+              "run_id": "run_20261223_spmi_access_ss",
+              "log_path": "/proj/PRJ-P1/spmi/sim/run_20261223_spmi_access_ss/log.txt"
             }
           },
           "priority": "P0",
@@ -1569,9 +1639,14 @@
               "date": "2026-12-16",
               "progress": 75.6,
               "status": "in_progress"
+            },
+            {
+              "date": "2026-12-23",
+              "progress": 5.0,
+              "status": "in_progress"
             }
           ],
-          "rework_count": 1
+          "rework_count": 2
         }
       }
     },

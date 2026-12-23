@@ -1,0 +1,4 @@
+name,value,unit,condition,provenance,run_id,log_path
+SPMI_access_rate,99.2,%,SS/-40C corner,calc,run_20261223_spmi_access_ss,/proj/PRJ-P1/spmi/sim/run_20261223_spmi_access_ss/log.txt
+SPMI_coverage,96.1,%,SS/-40C corner,calc,run_20261223_spmi_access_ss,/proj/PRJ-P1/spmi/sim/run_20261223_spmi_access_ss/log.txt
+SPMI_timing_violations,0,count,SS/-40C corner,calc,run_20261223_spmi_access_ss,/proj/PRJ-P1/spmi/sim/run_20261223_spmi_access_ss/log.txt

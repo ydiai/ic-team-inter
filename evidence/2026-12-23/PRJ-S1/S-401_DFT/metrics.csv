@@ -1,0 +1,2 @@
+name,value,unit,condition,provenance,run_id,log_path
+Pattern_Count,19034,patterns,All corners,calc,run_20261223_DFT_S401,/proj/PRJ-S1/dfp/reports/S401_pattern.txt

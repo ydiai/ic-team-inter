@@ -1,0 +1,3 @@
+module tb_decoder; // simplified snippet
+  // ... stimulus for edge macroblock cases ...
+endmodule
