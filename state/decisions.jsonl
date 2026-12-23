@@ -201,3 +201,13 @@
 {"date": "2026-12-22", "kind": "assignment", "project_id": "PRJ-S1", "summary": ""}
 {"date": "2026-12-22", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=high", "detail": "P0 VCO Monte‑Carlo and P1 LNA Monte‑Carlo are critical path; license slot required immediately."}
 {"date": "2026-12-22", "kind": "assignment", "project_id": "PRJ-R1", "summary": ""}
+{"date": "2026-12-23", "kind": "budget", "project_id": "PRJ-A1", "summary": "effort=high", "detail": "Critical path: Bandgap TC and VREF IR margin must be fixed before layout freeze."}
+{"date": "2026-12-23", "kind": "assignment", "project_id": "PRJ-A1", "summary": ""}
+{"date": "2026-12-23", "kind": "budget", "project_id": "PRJ-D1", "summary": "effort=high", "detail": "P0 CDC/RDC 清理與 P1 UVM coverage 改善是路徑收斂關鍵，屬 critical path。"}
+{"date": "2026-12-23", "kind": "assignment", "project_id": "PRJ-D1", "summary": ""}
+{"date": "2026-12-23", "kind": "budget", "project_id": "PRJ-P1", "summary": "effort=high", "detail": "Critical path: Post‑layout loop signoff & transient signoff before tape‑out."}
+{"date": "2026-12-23", "kind": "assignment", "project_id": "PRJ-P1", "summary": ""}
+{"date": "2026-12-23", "kind": "budget", "project_id": "PRJ-S1", "summary": "effort=high", "detail": "Critical path (MCMM STA) and DFT pattern count blockers require immediate attention."}
+{"date": "2026-12-23", "kind": "assignment", "project_id": "PRJ-S1", "summary": ""}
+{"date": "2026-12-23", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=high", "detail": "Critical path: VCO PN impacts PLL jitter; LNA NF impacts system sensitivity."}
+{"date": "2026-12-23", "kind": "assignment", "project_id": "PRJ-R1", "summary": ""}

@@ -1,0 +1,205 @@
+{
+  "date": "2026-12-23",
+  "manager_assignment": {
+    "morning_brief": "【PRJ-A1】Post-layout signoff approaching, risk of bandgap TC and VREF IR margin failing.\n\n【PRJ-D1】RTL freeze 完成，關鍵在 CDC/RDC 清理與 UVM coverage 提升，時間緊迫。\n\n【PRJ-P1】Post‑layout loop & transient signoff is critical; risk of license queue delay.\n\n【PRJ-S1】S-403 MCMM STA signoff margin is critical; need to close WNS violations before tape-out.\n\n【PRJ-R1】Post‑layout EM extraction and VCO phase‑noise are critical; risk of schedule slip due to license queue.",
+    "projects": [
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "Critical path: Bandgap TC and VREF IR margin must be fixed before layout freeze."
+        },
+        "manager_actions": [
+          "Escalate license queue to CAD manager if >2 pending jobs.",
+          "Request updated PTAT model from foundry by EOD."
+        ],
+        "meetings": [
+          {
+            "agenda": "Status of Bandgap MC and VREF IR margin, license queue update.",
+            "attendees": [
+              "Kevin Chang",
+              "Layout Lead",
+              "CAD Lead",
+              "Foundry FAE"
+            ],
+            "time": "14:00",
+            "title": "Cross‑dept sync"
+          }
+        ],
+        "new_tasks": [],
+        "project_id": "PRJ-A1",
+        "rag": "R",
+        "rag_reason": "Overall schedule -1.1 person-days, critical bandgap TC and VREF IR margin.",
+        "yesterday_feedback": "A-103 missing Monte Carlo runs for SS/-40C corners; A-104 VREF IR drop still >100uV, no post-layout run ID provided."
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "P0 CDC/RDC 清理與 P1 UVM coverage 改善是路徑收斂關鍵，屬 critical path。"
+        },
+        "manager_actions": [
+          "要求 Ting Wu 在 09:15 前提交當日 CDC/RDC 初步統計表",
+          "召開 10:30 CDC waiver 同步會議 (Attendees: Ting Wu, CDC Owner, CAD_Team)"
+        ],
+        "meetings": [
+          {
+            "agenda": "確認未簽署 waiver 進度與同步器設計方案",
+            "attendees": [
+              "Ting Wu",
+              "CDC Owner",
+              "CAD_Team Lead"
+            ],
+            "time": "10:30",
+            "title": "CDC/RDC Waiver Sync"
+          },
+          {
+            "agenda": "檢視 coverage hole, 分配 test開發任務",
+            "attendees": [
+              "Ting Wu",
+              "Verification Lead"
+            ],
+            "time": "14:00",
+            "title": "UVM Coverage Review"
+          }
+        ],
+        "new_tasks": [],
+        "project_id": "PRJ-D1",
+        "rag": "Y",
+        "rag_reason": "CDC waiver 仍高，需立即收斂。",
+        "yesterday_feedback": "D-202 CDC/RDC 仍未達目標，現有 15.5891 CDC、5.5889 RDC、4.3772 無簽署 waiver；D-201 UVM coverage 96.95% 低於 97.5%，回歸通過率 98.82% 低於 99.0%。"
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "Critical path: Post‑layout loop signoff & transient signoff before tape‑out."
+        },
+        "manager_actions": [
+          "提醒 Eric 09:30 前提交缺失的 evidence",
+          "檢查 LSF queue 狀態，若超過 15 分鐘即啟動臨時 license 申請"
+        ],
+        "project_id": "PRJ-P1",
+        "rag": "R",
+        "rag_reason": "余裕 -9 人天，license 排隊為 blocker。",
+        "yesterday_feedback": "P-306 仍未達到 98% 訪問率與 95% 覆蓋率，且仍有 0.85 timing violations；P-301 相位裕度僅 49°，未達 55°。缺少 SS/-40C corner 的 run ID 與 log 路徑，證據不完整。"
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "Critical path (MCMM STA) and DFT pattern count blockers require immediate attention."
+        },
+        "manager_actions": [
+          "Escalate license queue I-S1-01 to CAD lead; request one extra FTE for STA buffer insertion."
+        ],
+        "meetings": [
+          {
+            "agenda": "Review WNS closure progress, assign buffer insertion tasks.",
+            "attendees": [
+              "Jason Lin",
+              "Brian Huang",
+              "PD Lead",
+              "CAD Lead"
+            ],
+            "time": "09:30",
+            "title": "STA Critical Path Sync"
+          },
+          {
+            "agenda": "Discuss pattern count reduction strategy and compression targets.",
+            "attendees": [
+              "Jason Lin",
+              "Brian Huang",
+              "Test Lead"
+            ],
+            "time": "14:00",
+            "title": "DFT Review"
+          }
+        ],
+        "new_tasks": [],
+        "project_id": "PRJ-S1",
+        "rag": "R",
+        "rag_reason": "Schedule margin -5.8 person-days, critical path overload.",
+        "yesterday_feedback": "S-403 still -11.191ps setup WNS; S-401 pattern count 19034 > 18000; both lack corner logs and run IDs."
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "Critical path: VCO PN impacts PLL jitter; LNA NF impacts system sensitivity."
+        },
+        "manager_actions": [
+          "Monitor license queue hourly; if >5 pending, re‑allocate CAD node."
+        ],
+        "meetings": [
+          {
+            "agenda": "Review VCO PN progress, discuss EM extraction bottleneck",
+            "attendees": [
+              "Tina Liu",
+              "Chen (CAD)",
+              "PMIC lead",
+              "Foundry FAE"
+            ],
+            "time": "15:00",
+            "title": "Cross‑team sync"
+          }
+        ],
+        "new_tasks": [],
+        "project_id": "PRJ-R1",
+        "rag": "R",
+        "rag_reason": "Schedule margin -0.3 days, high risk on VCO PN and LNA NF.",
+        "yesterday_feedback": "R-502 VCO PN at -117.85 dBc/Hz (target -121.38) and tuning range 25.45% (target >=26%); R-501 LNA NF 2.104 dB (target <=2.0 dB) and Gain 21.71 dB (target >=22 dB). Missing SS/125C corner data for both."
+      }
+    ],
+    "cross_project_notes": []
+  },
+  "assignment_notes": [
+    "PRJ-A1: 丟棄不存在的 task ['A-103-01', 'A-104-01']",
+    "PRJ-D1: 丟棄不存在的 task ['D-202-20231223-1', 'D-201-20231223-1']",
+    "PRJ-P1: 丟棄不存在的 task ['P-306-01', 'P-301-01']",
+    "PRJ-S1: 丟棄不存在的 task ['T-20261223-01-MCMMSTA', 'T-20261223-02-DFT']",
+    "PRJ-R1: 丟棄不存在的 task ['A-001', 'A-002']"
+  ],
+  "usage_manager_assign": {
+    "PRJ-A1": {
+      "input": 3766,
+      "output": 1159,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-D1": {
+      "input": 3505,
+      "output": 1471,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-P1": {
+      "input": 3926,
+      "output": 1108,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-S1": {
+      "input": 3250,
+      "output": 1237,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-R1": {
+      "input": 3872,
+      "output": 1275,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    }
+  }
+}
