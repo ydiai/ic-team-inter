@@ -239,3 +239,13 @@
 {"date": "2026-12-23", "kind": "budget", "project_id": "PRJ-P1", "summary": "effort=high", "detail": "Critical path: Post‑layout loop signoff & transient signoff before tape‑out."}
 {"date": "2026-12-23", "kind": "budget", "project_id": "PRJ-S1", "summary": "effort=high", "detail": "Critical path (MCMM STA) and DFT pattern count blockers require immediate attention."}
 {"date": "2026-12-23", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=high", "detail": "Critical path: VCO PN impacts PLL jitter; LNA NF impacts system sensitivity."}
+{"date": "2026-12-24", "kind": "budget", "project_id": "PRJ-A1", "summary": "effort=high", "detail": "关键指标 (TC, PSRR, ENOB) 必须在本周完成以免影响 Tape-out"}
+{"date": "2026-12-24", "kind": "assignment", "project_id": "PRJ-A1", "summary": ""}
+{"date": "2026-12-24", "kind": "budget", "project_id": "PRJ-D1", "summary": "effort=high", "detail": "P0 CDC sign‑off and P1 coverage closure are on the critical path to timing closure."}
+{"date": "2026-12-24", "kind": "assignment", "project_id": "PRJ-D1", "summary": "D-202(P0) Complete Spyglass CDC/RDC analysis with all violations cleared and waivers fully signed off.；D-201(P1) Raise UVM functional coverage to >=99.0% and regression pass rate to >=99.5% across required corners."}
+{"date": "2026-12-24", "kind": "budget", "project_id": "PRJ-P1", "summary": "effort=high", "detail": "Critical path: P-306 & P-301 are P0, license queue blocker, schedule margin negative."}
+{"date": "2026-12-24", "kind": "assignment", "project_id": "PRJ-P1", "summary": ""}
+{"date": "2026-12-24", "kind": "budget", "project_id": "PRJ-S1", "summary": "effort=high", "detail": "Critical path: MCMM STA signoff (P0) and DFT compression (P1) within 2 weeks."}
+{"date": "2026-12-24", "kind": "assignment", "project_id": "PRJ-S1", "summary": ""}
+{"date": "2026-12-24", "kind": "budget", "project_id": "PRJ-R1", "summary": "effort=high", "detail": "Critical path: EM extraction and system EVM budget affect post‑layout sign‑off deadline."}
+{"date": "2026-12-24", "kind": "assignment", "project_id": "PRJ-R1", "summary": ""}

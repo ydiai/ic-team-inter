@@ -1,0 +1,285 @@
+{
+  "date": "2026-12-24",
+  "manager_assignment": {
+    "morning_brief": "【PRJ-A1】Bandgap TC & PSRR still failing; Monte Carlo missing for SS/-40C; license queue risk.\n\n【PRJ-D1】VPU-CORE route stage tight on CDC sign‑off and coverage; risk of license queue delay.\n\n【PRJ-P1】Post‑layout loop signoff risk high; need phase‑margin and SPMI coverage evidence ASAP.\n\n【PRJ-S1】MCMM STA signoff and DFT pattern count are critical blockers; license queue must be cleared ASAP.\n\n【PRJ-R1】Post‑layout EM co‑sim sign‑off is at risk; need extraction data for all blocks and updated EVM budget.",
+    "projects": [
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "关键指标 (TC, PSRR, ENOB) 必须在本周完成以免影响 Tape-out"
+        },
+        "manager_actions": [
+          "Verify license queue status before 10:00",
+          "Escalate I‑A1-02 if queue not cleared by EOD"
+        ],
+        "meetings": [
+          {
+            "agenda": "Review post‑layout SS/-40C results & Monte Carlo progress; address license queue.",
+            "attendees": [
+              "Kevin Chang",
+              "Jason Lin",
+              "CAD Lead"
+            ],
+            "time": "09:30",
+            "title": "Weekly Sync – Analog Team"
+          }
+        ],
+        "project_id": "PRJ-A1",
+        "rag": "R",
+        "rag_reason": "余裕 -2 人天，关键指标未达标，license 队列风险",
+        "yesterday_feedback": "未收到 Kevin 的回报；缺少 run_20261223_postlayout_SS-40C、run_20261223_MC_25C、run_20261223_MC_-40C；License queue 未确认。"
+      },
+      {
+        "assignments": [
+          {
+            "acceptance_criteria": [
+              "CDC_unwaived count = 0 (all paths classified, synchronizer inserted where needed)",
+              "RDC_unwaived count = 0 (async reset crossings resolved)",
+              "Waiver_without_owner_signoff count = 0 (each waiver has owner signature, root‑cause doc, and handshake evidence)",
+              "Run log stored at /proj/PRJ-D1/digital/run_20261224_cdc_signoff.log"
+            ],
+            "deliverables": [
+              "/proj/PRJ-D1/digital/run_20261224_cdc_signoff.log",
+              "Confluence page PRJ-D1/CDC_Signoff_20261224 (evidence of waivers)"
+            ],
+            "eod_checkpoint": "All three counts = 0 in the log and Confluence page updated.",
+            "priority": "P0",
+            "risk_if_slip": "Timing closure delayed; may need to add extra RTL engineer and push timing sign‑off to 2027-02-05.",
+            "support": [
+              "CAD_Team for license",
+              "Layout_Team for any floorplan constraints"
+            ],
+            "task_id": "D-202",
+            "technical_guidance": [
+              "Use Spyglass v2026.2 with license; if license queue persists, request temporary pool from CAD_Team (I-D1-01).",
+              "Run: bsub -q spyglass -R \"select[mem>8000]\" -M 8000 -o /proj/PRJ-D1/digital/run_20261224_cdc_signoff.log run_spyglass_cdc.sh",
+              "For each CDC violation, add synchronizer cell from ULVT library and update constraints in ./constraints/cdc_constraints.sdc",
+              "Document owner, root‑cause, and handshake in Confluence page PRJ-D1/CDC_Signoff_20261224"
+            ],
+            "today_goal": "Complete Spyglass CDC/RDC analysis with all violations cleared and waivers fully signed off."
+          },
+          {
+            "acceptance_criteria": [
+              "Func_coverage >= 99.0% (including newly added corner stimuli)",
+              "Regression_pass_rate >= 99.5% on nightly 1,200‑test suite (3 seeds)",
+              "Open P0/P1 bugs = 0 in Jira",
+              "Run log at /proj/PRJ-D1/digital/run_20261224_uvm_regression.log"
+            ],
+            "deliverables": [
+              "/proj/PRJ-D1/digital/run_20261224_uvm_regression.log",
+              "Updated coverage report PDF at /proj/PRJ-D1/digital/coverage_20261224.pdf"
+            ],
+            "eod_checkpoint": "Coverage >=99.0% and pass rate >=99.5% confirmed in log; all P0/P1 bugs closed.",
+            "priority": "P1",
+            "risk_if_slip": "Potential delay to timing closure if bugs remain; may require additional regression cycles next week.",
+            "support": [
+              "Test_Team for stimulus generation",
+              "Jira_Admin for bulk bug transition"
+            ],
+            "task_id": "D-201",
+            "technical_guidance": [
+              "Generate missing corner stimuli for SS, -40C, low‑VDD (0.65V) using ./scripts/gen_corner_stimuli.sh",
+              "Execute regression: bsub -q uvm -R \"select[mem>16000]\" -M 16000 -o /proj/PRJ-D1/digital/run_20261224_uvm_regression.log run_uvm_regression.sh -seeds 3",
+              "Update coverage reports: ./tools/coverage_report.py -run /proj/PRJ-D1/digital/run_20261224_uvm_regression.log",
+              "Close bugs via Jira bulk transition; attach failing test logs."
+            ],
+            "today_goal": "Raise UVM functional coverage to >=99.0% and regression pass rate to >=99.5% across required corners."
+          }
+        ],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "P0 CDC sign‑off and P1 coverage closure are on the critical path to timing closure."
+        },
+        "meetings": [
+          {
+            "agenda": "Review remaining CDC/RDC violations, assign owners, confirm license availability.",
+            "attendees": [
+              "Ting Wu",
+              "CAD_Team Lead",
+              "Design Manager"
+            ],
+            "time": "09:30",
+            "title": "CDC Sign‑off Sync"
+          },
+          {
+            "agenda": "Present new corner stimuli, discuss remaining hole‑bins, assign test development.",
+            "attendees": [
+              "Ting Wu",
+              "Verification Lead",
+              "Test Engineer"
+            ],
+            "time": "14:00",
+            "title": "UVM Coverage Review"
+          }
+        ],
+        "project_id": "PRJ-D1",
+        "rag": "G",
+        "rag_reason": "Overall schedule margin +16.1 person‑days, but CDC and coverage are critical blockers.",
+        "yesterday_feedback": "D-202 still at CDC_unwaived 15.6, RDC_unwaived 5.6, Waiver_without_owner_signoff 4.4; D-201 coverage 96.95%, regression pass 98.82%, open P0/P1 bugs 2.35. License queue blocker noted."
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "Critical path: P-306 & P-301 are P0, license queue blocker, schedule margin negative."
+        },
+        "manager_actions": [
+          "Approve temporary CAD license usage immediately; document allocation in Confluence."
+        ],
+        "meetings": [
+          {
+            "agenda": "Allocate temporary CAD license for Eric, confirm LSF queue priority.",
+            "attendees": [
+              "Eric Chen",
+              "CAD Team Lead",
+              "Jason Lin"
+            ],
+            "time": "09:30",
+            "title": "License Queue Sync"
+          },
+          {
+            "agenda": "Review AC run results and Monte Carlo summary.",
+            "attendees": [
+              "Eric Chen",
+              "Analog Team Lead",
+              "FAE"
+            ],
+            "time": "15:00",
+            "title": "Post‑layout Loop Review"
+          }
+        ],
+        "project_id": "PRJ-P1",
+        "rag": "R",
+        "rag_reason": "Schedule margin -9 days, critical P0 tasks pending.",
+        "yesterday_feedback": "P-306 missing run_id/log for SS/-40C regression (97.77% access, 92.29% coverage); P-301 lacks authoritative post‑layout AC run ID, Monte Carlo not done, license queue still blocking."
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "Critical path: MCMM STA signoff (P0) and DFT compression (P1) within 2 weeks."
+        },
+        "manager_actions": [
+          "Escalate Fusion Compiler license request to CAD lead; request 2 additional slots until 01/05.",
+          "Approve spare‑cell budget for ECO (2 cells)."
+        ],
+        "meetings": [
+          {
+            "agenda": "Review ECO impact on WNS, license status, Monte Carlo plan.",
+            "attendees": [
+              "Jason Lin",
+              "Brian Huang",
+              "CAD Lead",
+              "Physical Design Lead"
+            ],
+            "time": "10:30",
+            "title": "MCMM STA Sync"
+          },
+          {
+            "agenda": "Pattern count reduction strategy, compression passes, license check.",
+            "attendees": [
+              "Jason Lin",
+              "Brian Huang",
+              "DFT Lead"
+            ],
+            "time": "15:00",
+            "title": "DFT Progress Review"
+          }
+        ],
+        "project_id": "PRJ-S1",
+        "rag": "R",
+        "rag_reason": "Schedule margin -6.6 days, license queue blocker.",
+        "yesterday_feedback": "S-403_ECO blocker license queue; need Monte Carlo analysis. S-401_DFT need extra compression passes and updated run logs."
+      },
+      {
+        "assignments": [],
+        "budget_allocation": {
+          "effort": "high",
+          "reason": "Critical path: EM extraction and system EVM budget affect post‑layout sign‑off deadline."
+        },
+        "manager_actions": [
+          "Escalate license queue to CAD manager for high‑priority access.",
+          "Monitor extraction progress via daily JIRA updates."
+        ],
+        "meetings": [
+          {
+            "agenda": "Review extraction run IDs, verify corner coverage, address license issues.",
+            "attendees": [
+              "Jason Lin",
+              "Tina Liu",
+              "Alice Chen",
+              "CAD Manager"
+            ],
+            "time": "10:30",
+            "title": "EM Extraction Sync"
+          },
+          {
+            "agenda": "Validate updated EVM numbers against system spec.",
+            "attendees": [
+              "Jason Lin",
+              "Tina Liu",
+              "System Architect"
+            ],
+            "time": "15:00",
+            "title": "EVM Budget Review"
+          }
+        ],
+        "new_tasks": [],
+        "project_id": "PRJ-R1",
+        "rag": "R",
+        "rag_reason": "Schedule margin -1.0 person‑day, blockers on extraction run IDs and license queue.",
+        "yesterday_feedback": "Tina must submit run_20261223_extraction_LNA_SS40C and upload logs; backup CAD resource assigned; license priority needed."
+      }
+    ],
+    "cross_project_notes": []
+  },
+  "assignment_notes": [
+    "PRJ-A1: 丟棄不存在的 task ['T-A1-POSTLAYOUT-01', 'T-A1-MC-01']",
+    "PRJ-P1: 丟棄不存在的 task ['T-001-P306', 'T-002-P301']",
+    "PRJ-S1: 丟棄不存在的 task ['T-403-ECO-20261224-01', 'T-401-DFT-20261224-01']",
+    "PRJ-R1: 丟棄不存在的 task ['T-EM-001', 'T-EVM-002']"
+  ],
+  "usage_manager_assign": {
+    "PRJ-A1": {
+      "input": 3998,
+      "output": 1214,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-D1": {
+      "input": 3860,
+      "output": 1297,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-P1": {
+      "input": 4161,
+      "output": 1345,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-S1": {
+      "input": 3560,
+      "output": 1226,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    },
+    "PRJ-R1": {
+      "input": 4082,
+      "output": 1266,
+      "cache_read": 0,
+      "providers": [
+        "groq"
+      ]
+    }
+  }
+}

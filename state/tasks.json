@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_updated": "2026-12-23",
+  "last_updated": "2026-12-24",
   "projects": {
     "PRJ-A1": {
       "tasks": {
@@ -604,7 +604,7 @@
             }
           },
           "priority": "P1",
-          "today_goal": "拆解 UVM coverage 與 regression 缺口：今日 EOD 前把 Func_coverage 由 96.9473% 推進到 >=97.5% interim 並產出剩餘 hole bin 清單（區分 unreachable 待 exclusion 簽核 vs testcase 未寫），Regression_pass_rate 由 98.8228% 推進到 >=99.0% interim（nightly 1,200 tests），Open_P0P1_bugs 由 2.346 逐條對應到 failing test 並給 owner/ETA，為 2026-12-23 due 達標 >=99.0% / >=99.5% / <=0 鋪路。",
+          "today_goal": "Raise UVM functional coverage to >=99.0% and regression pass rate to >=99.5% across required corners.",
           "history": [
             {
               "date": "2026-12-16",
@@ -691,7 +691,7 @@
             }
           },
           "priority": "P0",
-          "today_goal": "推進 Spyglass CDC/RDC sign-off：把 CDC_unwaived 由 15.5891、RDC_unwaived 由 5.5889 逐條分類（convergence/glitch/reconvergence、async reset crossing），今日 EOD 前收斂到 CDC <=5 count、RDC <=2 count 的 interim 水位，且今日審過的 waiver 之 Waiver_without_owner_signoff 必須 =0（每條具名 CDC owner + root cause + synchronizer/handshake 證據），為 2026-12-21 due、<=0 的 sign-off 清路。",
+          "today_goal": "Complete Spyglass CDC/RDC analysis with all violations cleared and waivers fully signed off.",
           "history": [
             {
               "date": "2026-12-16",
